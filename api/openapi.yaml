@@ -16840,7 +16840,8 @@ components:
           description: |
             Name of the Azure resource group to scope permissions to.
             When provided, restoring is limited to this specific resource group.
-            When omitted, permissions are scoped to the subscription.
+            When omitted, permissions are scoped to the subscription, or, when the account lists several resource groups,
+            to the groups in `resourceGroups`.
           example: my-resource-group
           type: string
         eonInternalResourceGroupName:

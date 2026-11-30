@@ -25,7 +25,7 @@ type AzureRestoreAccountAttributes struct {
 	TenantId string `json:"tenantId"`
 	// Cloud-provider-assigned ID of the Azure subscription.
 	SubscriptionId string `json:"subscriptionId"`
-	// Name of the Azure resource group to scope permissions to. When provided, restoring is limited to this specific resource group. When omitted, permissions are scoped to the subscription. 
+	// Name of the Azure resource group to scope permissions to. When provided, restoring is limited to this specific resource group. When omitted, permissions are scoped to the subscription, or, when the account lists several resource groups, to the groups in `resourceGroups`. 
 	ResourceGroupName *string `json:"resourceGroupName,omitempty"`
 	// Name of the Eon internal resource group for temporary restore resources. 
 	EonInternalResourceGroupName *string `json:"eonInternalResourceGroupName,omitempty"`
