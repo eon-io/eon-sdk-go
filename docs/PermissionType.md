@@ -221,6 +221,8 @@
 
 * `ERA_ACCESS_MANAGE` (value: `"era_access.manage"`)
 
+* `THREAT_CENTER_SETTINGS_MANAGE` (value: `"threat_center_settings.manage"`)
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

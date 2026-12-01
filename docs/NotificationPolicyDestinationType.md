@@ -1,0 +1,23 @@
+# NotificationPolicyDestinationType
+
+## Enum
+
+
+* `NOTIFICATION_POLICY_DESTINATION_TYPE_SLACK` (value: `"SLACK"`)
+
+* `NOTIFICATION_POLICY_DESTINATION_TYPE_EMAIL` (value: `"EMAIL"`)
+
+* `NOTIFICATION_POLICY_DESTINATION_TYPE_SNS` (value: `"SNS"`)
+
+* `NOTIFICATION_POLICY_DESTINATION_TYPE_SPLUNK` (value: `"SPLUNK"`)
+
+* `NOTIFICATION_POLICY_DESTINATION_TYPE_WEBHOOK` (value: `"WEBHOOK"`)
+
+* `NOTIFICATION_POLICY_DESTINATION_TYPE_SERVICE_NOW` (value: `"SERVICE_NOW"`)
+
+* `NOTIFICATION_POLICY_DESTINATION_TYPE_DATADOG` (value: `"DATADOG"`)
+
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

@@ -62,6 +62,7 @@ const (
 	MICROSOFT_365_BACKUP BackupJobType = "MICROSOFT_365_BACKUP"
 	AZURE_ENTRA_ID_BACKUP BackupJobType = "AZURE_ENTRA_ID_BACKUP"
 	OKTA_BACKUP BackupJobType = "OKTA_BACKUP"
+	AWS_AGENTCORE_BACKUP BackupJobType = "AWS_AGENTCORE_BACKUP"
 )
 
 // All allowed values of BackupJobType enum
@@ -108,6 +109,7 @@ var AllowedBackupJobTypeEnumValues = []BackupJobType{
 	"MICROSOFT_365_BACKUP",
 	"AZURE_ENTRA_ID_BACKUP",
 	"OKTA_BACKUP",
+	"AWS_AGENTCORE_BACKUP",
 }
 
 func (v *BackupJobType) UnmarshalJSON(src []byte) error {

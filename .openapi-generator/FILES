@@ -20,6 +20,7 @@ api_list_aws_subnets_v2.go
 api_list_aws_vpcs.go
 api_list_encryption_keys.go
 api_list_s3_buckets.go
+api_notification_policies.go
 api_resources.go
 api_restore_templates.go
 api_snapshots.go
@@ -155,6 +156,8 @@ docs/CreateFindingExclusionRequest.md
 docs/CreateFindingExclusionResponse.md
 docs/CreateIdpGroupRequest.md
 docs/CreateIdpGroupResponse.md
+docs/CreateNotificationPolicyRequest.md
+docs/CreateNotificationPolicyResponse.md
 docs/CreateRestoreTemplateRequest.md
 docs/CreateRestoreTemplateResponse.md
 docs/CreateRoleRequest.md
@@ -172,6 +175,7 @@ docs/DataClassesFilters.md
 docs/DatabaseDestination.md
 docs/DatabaseSnapshotsAPI.md
 docs/DayOfWeek.md
+docs/DeleteNotificationPolicyResponse.md
 docs/DestinationDetails.md
 docs/DisconnectRestoreAccountResponse.md
 docs/DisconnectRestoreAwsOrganizationalUnitResponse.md
@@ -246,6 +250,7 @@ docs/GetBackupPolicyResponse.md
 docs/GetFindingExclusionResponse.md
 docs/GetIdpGroupResponse.md
 docs/GetMPARequestResponse.md
+docs/GetNotificationPolicyResponse.md
 docs/GetObjectStoreScanMethodResponse.md
 docs/GetResourceResponse.md
 docs/GetRestoreAccountConnectivityConfigResponse.md
@@ -306,6 +311,7 @@ docs/ListInstanceTypesResponse.md
 docs/ListInventoryRequest.md
 docs/ListInventorySnapshotsRequest.md
 docs/ListInventorySnapshotsResponse.md
+docs/ListNotificationPoliciesResponse.md
 docs/ListOperators.md
 docs/ListPermissionsResponse.md
 docs/ListResourcesResponse.md
@@ -337,6 +343,22 @@ docs/MeteringDimension.md
 docs/MinRetentionRule.md
 docs/MonthlyConfig.md
 docs/NetworkInterfaceConfig.md
+docs/NotificationEventType.md
+docs/NotificationPoliciesAPI.md
+docs/NotificationPolicy.md
+docs/NotificationPolicyDestination.md
+docs/NotificationPolicyDestinationDatadog.md
+docs/NotificationPolicyDestinationEmail.md
+docs/NotificationPolicyDestinationServiceNow.md
+docs/NotificationPolicyDestinationSlack.md
+docs/NotificationPolicyDestinationSns.md
+docs/NotificationPolicyDestinationSplunk.md
+docs/NotificationPolicyDestinationType.md
+docs/NotificationPolicyDestinationWebhook.md
+docs/NotificationPolicyServiceNowAuthMethod.md
+docs/NotificationPolicyServiceNowBasicCredentials.md
+docs/NotificationPolicyServiceNowOAuthClientCredentials.md
+docs/NotificationPolicyWebhookHeader.md
 docs/NumberOfCopiesRule.md
 docs/NumericOperators.md
 docs/Oauth2TokenResponse.md
@@ -490,6 +512,7 @@ docs/TagKeysCondition.md
 docs/TagKeysFilters.md
 docs/TakeSnapshotRequest.md
 docs/TakeSnapshotResponse.md
+docs/TestNotificationPolicyResponse.md
 docs/TimeFrame.md
 docs/TimeOfDay.md
 docs/TimeOfYear.md
@@ -508,6 +531,8 @@ docs/UpdateGcpRestoreAccountAttributes.md
 docs/UpdateGcpSourceAccountAttributes.md
 docs/UpdateIdpGroupRequest.md
 docs/UpdateIdpGroupResponse.md
+docs/UpdateNotificationPolicyRequest.md
+docs/UpdateNotificationPolicyResponse.md
 docs/UpdateObjectStoreScanMethodRequest.md
 docs/UpdateObjectStoreScanMethodResponse.md
 docs/UpdateObjectStoreScanMethodSetting.md
@@ -767,6 +792,8 @@ model_create_finding_exclusion_request.go
 model_create_finding_exclusion_response.go
 model_create_idp_group_request.go
 model_create_idp_group_response.go
+model_create_notification_policy_request.go
+model_create_notification_policy_response.go
 model_create_restore_template_request.go
 model_create_restore_template_response.go
 model_create_role_request.go
@@ -782,6 +809,7 @@ model_data_classes_details.go
 model_data_classes_filters.go
 model_database_destination.go
 model_day_of_week.go
+model_delete_notification_policy_response.go
 model_destination_details.go
 model_disconnect_restore_account_response.go
 model_disconnect_restore_aws_organizational_unit_response.go
@@ -855,6 +883,7 @@ model_get_backup_policy_response.go
 model_get_finding_exclusion_response.go
 model_get_idp_group_response.go
 model_get_mpa_request_response.go
+model_get_notification_policy_response.go
 model_get_object_store_scan_method_response.go
 model_get_resource_response.go
 model_get_restore_account_connectivity_config_response.go
@@ -908,6 +937,7 @@ model_list_instance_types_response.go
 model_list_inventory_request.go
 model_list_inventory_snapshots_request.go
 model_list_inventory_snapshots_response.go
+model_list_notification_policies_response.go
 model_list_operators.go
 model_list_permissions_response.go
 model_list_resources_response.go
@@ -938,6 +968,21 @@ model_mpa_request_status.go
 model_mpa_review.go
 model_mpa_submit_action.go
 model_network_interface_config.go
+model_notification_event_type.go
+model_notification_policy.go
+model_notification_policy_destination.go
+model_notification_policy_destination_datadog.go
+model_notification_policy_destination_email.go
+model_notification_policy_destination_service_now.go
+model_notification_policy_destination_slack.go
+model_notification_policy_destination_sns.go
+model_notification_policy_destination_splunk.go
+model_notification_policy_destination_type.go
+model_notification_policy_destination_webhook.go
+model_notification_policy_service_now_auth_method.go
+model_notification_policy_service_now_basic_credentials.go
+model_notification_policy_service_now_o_auth_client_credentials.go
+model_notification_policy_webhook_header.go
 model_number_of_copies_rule.go
 model_numeric_operators.go
 model_oauth2_token_response.go
@@ -1088,6 +1133,7 @@ model_tag_keys_condition.go
 model_tag_keys_filters.go
 model_take_snapshot_request.go
 model_take_snapshot_response.go
+model_test_notification_policy_response.go
 model_time_frame.go
 model_time_of_day.go
 model_time_of_year.go
@@ -1106,6 +1152,8 @@ model_update_gcp_restore_account_attributes.go
 model_update_gcp_source_account_attributes.go
 model_update_idp_group_request.go
 model_update_idp_group_response.go
+model_update_notification_policy_request.go
+model_update_notification_policy_response.go
 model_update_object_store_scan_method_request.go
 model_update_object_store_scan_method_response.go
 model_update_object_store_scan_method_setting.go
@@ -1260,6 +1308,7 @@ test/api_list_aws_subnets_v2_test.go
 test/api_list_aws_vpcs_test.go
 test/api_list_encryption_keys_test.go
 test/api_list_s3_buckets_test.go
+test/api_notification_policies_test.go
 test/api_resources_test.go
 test/api_restore_templates_test.go
 test/api_snapshots_test.go

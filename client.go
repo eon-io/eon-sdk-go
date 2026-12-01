@@ -85,6 +85,8 @@ type APIClient struct {
 
 	ListS3BucketsAPI *ListS3BucketsAPIService
 
+	NotificationPoliciesAPI *NotificationPoliciesAPIService
+
 	ResourcesAPI *ResourcesAPIService
 
 	RestoreTemplatesAPI *RestoreTemplatesAPIService
@@ -128,6 +130,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.ListAwsVpcsAPI = (*ListAwsVpcsAPIService)(&c.common)
 	c.ListEncryptionKeysAPI = (*ListEncryptionKeysAPIService)(&c.common)
 	c.ListS3BucketsAPI = (*ListS3BucketsAPIService)(&c.common)
+	c.NotificationPoliciesAPI = (*NotificationPoliciesAPIService)(&c.common)
 	c.ResourcesAPI = (*ResourcesAPIService)(&c.common)
 	c.RestoreTemplatesAPI = (*RestoreTemplatesAPIService)(&c.common)
 	c.SnapshotsAPI = (*SnapshotsAPIService)(&c.common)

@@ -129,6 +129,7 @@ const (
 	ERA_VIEW PermissionType = "era.view"
 	ERA_COMPANIES_MANAGE PermissionType = "era_companies.manage"
 	ERA_ACCESS_MANAGE PermissionType = "era_access.manage"
+	THREAT_CENTER_SETTINGS_MANAGE PermissionType = "threat_center_settings.manage"
 )
 
 // All allowed values of PermissionType enum
@@ -242,6 +243,7 @@ var AllowedPermissionTypeEnumValues = []PermissionType{
 	"era.view",
 	"era_companies.manage",
 	"era_access.manage",
+	"threat_center_settings.manage",
 }
 
 func (v *PermissionType) UnmarshalJSON(src []byte) error {

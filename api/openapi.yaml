@@ -1256,6 +1256,508 @@ paths:
       - read:restore
       x-audit-log:
         excluded: true
+  /v1/projects/{projectId}/notification-policies:
+    post:
+      description: "Description: Creates a notification policy."
+      operationId: createNotificationPolicy
+      parameters:
+      - description: |
+          ID of the project whose notification policies you want to create.
+          You can get your project ID from the [API Credentials](https://console.eon.io/global-management/api-credentials) page in your global management console.
+        example: 6b3ea428-f6a4-5bb5-8fb2-e4d5d2d920ce
+        explode: false
+        in: path
+        name: projectId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateNotificationPolicyRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateNotificationPolicyResponse'
+          description: Notification policy created.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Request isn't valid.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Notification policy already exists.
+        "1XX":
+          description: Informational
+        "3XX":
+          description: Redirect
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Client Error
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+      summary: Create Notification Policy
+      tags:
+      - notificationPolicies
+      x-internal: false
+      x-sensitive-payload: true
+      x-permissions:
+      - create:notification_policies
+      x-audit-log:
+        action: create
+        entityRefs:
+        - entityType: notification_policy
+          in: resBody
+          key: notificationPolicy.id
+      x-data-access:
+        excluded: true
+  /v1/projects/{projectId}/notification-policies/list:
+    post:
+      description: "Description: Retrieves a list of notification policies in the\
+        \ specified project."
+      operationId: listNotificationPolicies
+      parameters:
+      - description: |
+          ID of the project whose notification policies you want to retrieve.
+          You can get your project ID from the [API Credentials](https://console.eon.io/global-management/api-credentials) page in your global management console.
+        example: 6b3ea428-f6a4-5bb5-8fb2-e4d5d2d920ce
+        explode: false
+        in: path
+        name: projectId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - allowEmptyValue: true
+        description: |
+          Cursor that points to the first record of the next page of results.
+          Get this value from the previous response.
+          To preserve the results in the same order, use the same filters in the first request as all subsequent requests.
+        example: Yjk3ODZjNjktZTIwZC00NjAxLWE1MzktZjg2NGExM2IxYTZlfDE=
+        explode: true
+        in: query
+        name: pageToken
+        required: false
+        schema:
+          format: tobedefined
+          type: string
+        style: form
+      - description: Maximum number of items to return in the response.
+        example: 10
+        explode: true
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          default: 50
+          minimum: 1
+          type: integer
+        style: form
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ListNotificationPoliciesRequest'
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListNotificationPoliciesResponse'
+          description: Notification policies retrieved.
+        "1XX":
+          description: Informational
+        "3XX":
+          description: Redirect
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Client Error
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+      summary: List Notification Policies
+      tags:
+      - notificationPolicies
+      x-internal: false
+      x-permissions:
+      - read:notification_policies
+      x-audit-log:
+        excluded: true
+      x-data-access:
+        excluded: true
+  /v1/projects/{projectId}/notification-policies/{notificationPolicyId}:
+    delete:
+      description: "Description: Deletes a notification policy."
+      operationId: deleteNotificationPolicy
+      parameters:
+      - description: |
+          ID of the project whose notification policies you want to delete.
+          You can get your project ID from the [API Credentials](https://console.eon.io/global-management/api-credentials) page in your global management console.
+        example: 6b3ea428-f6a4-5bb5-8fb2-e4d5d2d920ce
+        explode: false
+        in: path
+        name: projectId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: ID of the notification policy to delete.
+        example: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
+        explode: false
+        in: path
+        name: notificationPolicyId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: |
+          ID of an approved action request.
+          Applicable only when the method is protected by an action approval policy and the action request has been approved.&nbsp;
+
+
+          When used, the current API request must match the original request parameters.
+          The approved action request can be executed only by the original requester.
+        explode: false
+        in: header
+        name: X-Action-Approval-Request-Id
+        required: false
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteNotificationPolicyResponse'
+          description: Notification policy deleted.
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MPAInterceptedResponse'
+          description: |
+            An action request was created in an initial state.
+            The action request needs to be submitted for approval by passing its ID to [Submit Action Approval Request](api:POST/v1/projects/{projectId}/action-approvals/my-requests/{requestId}/submit).
+
+            Applicable only when the method is protected by an [action approval policy].
+
+            [action approval policy]: /api/using-the-api/action-approvals
+        "404":
+          description: "Notification policy wasn't found, or the action approval request\
+            \ id in X-Action-Approval-Request-Id was not found."
+          x-docs-public-description: Notification policy wasn't found.
+        "1XX":
+          description: Informational
+        "3XX":
+          description: Redirect
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Client Error
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+      summary: Delete Notification Policy
+      tags:
+      - notificationPolicies
+      x-internal: false
+      x-permissions:
+      - delete:notification_policies
+      x-audit-log:
+        action: delete
+        entityRefs:
+        - entityType: notification_policy
+          in: path
+          key: notificationPolicyId
+      x-mpa:
+        operation: MPA_OPERATION_DELETE_NOTIFICATION_POLICY
+        target:
+          entityType: notification_policy
+          in: path
+          key: notificationPolicyId
+      x-data-access:
+        excluded: true
+    get:
+      description: "Description: Retrieves a notification policy."
+      operationId: getNotificationPolicy
+      parameters:
+      - description: |
+          ID of the project whose notification policies you want to retrieve.
+          You can get your project ID from the [API Credentials](https://console.eon.io/global-management/api-credentials) page in your global management console.
+        example: 6b3ea428-f6a4-5bb5-8fb2-e4d5d2d920ce
+        explode: false
+        in: path
+        name: projectId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: ID of the notification policy to retrieve.
+        example: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
+        explode: false
+        in: path
+        name: notificationPolicyId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetNotificationPolicyResponse'
+          description: Notification policy retrieved.
+        "404":
+          description: Notification policy wasn't found.
+        "1XX":
+          description: Informational
+        "3XX":
+          description: Redirect
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Client Error
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+      summary: Get Notification Policy
+      tags:
+      - notificationPolicies
+      x-internal: false
+      x-permissions:
+      - read:notification_policies
+      x-audit-log:
+        excluded: true
+      x-data-access:
+        excluded: true
+    put:
+      description: |
+        Description: Updates a notification policy.
+
+        This operation replaces the entire notification policy object, except for credentials.
+        Omitted fields are cleared or reset to their defaults.
+        Omitted credentials keep their stored values.
+        Each credential field states when you must send it again, for example when the URL changes.
+      operationId: updateNotificationPolicy
+      parameters:
+      - description: |
+          ID of the project whose notification policies you want to update.
+          You can get your project ID from the [API Credentials](https://console.eon.io/global-management/api-credentials) page in your global management console.
+        example: 6b3ea428-f6a4-5bb5-8fb2-e4d5d2d920ce
+        explode: false
+        in: path
+        name: projectId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: ID of the notification policy to update.
+        example: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
+        explode: false
+        in: path
+        name: notificationPolicyId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: |
+          ID of an approved action request.
+          Applicable only when the method is protected by an action approval policy and the action request has been approved.&nbsp;
+
+
+          When used, the current API request must match the original request parameters.
+          The approved action request can be executed only by the original requester.
+        explode: false
+        in: header
+        name: X-Action-Approval-Request-Id
+        required: false
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateNotificationPolicyRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateNotificationPolicyResponse'
+          description: Notification policy updated.
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MPAInterceptedResponse'
+          description: |
+            An action request was created in an initial state.
+            The action request needs to be submitted for approval by passing its ID to [Submit Action Approval Request](api:POST/v1/projects/{projectId}/action-approvals/my-requests/{requestId}/submit).
+
+            Applicable only when the method is protected by an [action approval policy].
+
+            [action approval policy]: /api/using-the-api/action-approvals
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Request isn't valid.
+        "404":
+          description: "Notification policy wasn't found, or the action approval request\
+            \ id in X-Action-Approval-Request-Id was not found."
+          x-docs-public-description: Notification policy wasn't found.
+        "1XX":
+          description: Informational
+        "3XX":
+          description: Redirect
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Client Error
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+      summary: Update Notification Policy
+      tags:
+      - notificationPolicies
+      x-internal: false
+      x-sensitive-payload: true
+      x-permissions:
+      - update:notification_policies
+      x-audit-log:
+        action: update
+        entityRefs:
+        - entityType: notification_policy
+          in: path
+          key: notificationPolicyId
+      x-mpa:
+        operation: MPA_OPERATION_UPDATE_NOTIFICATION_POLICY
+        target:
+          entityType: notification_policy
+          in: path
+          key: notificationPolicyId
+      x-data-access:
+        excluded: true
+  /v1/projects/{projectId}/notification-policies/{notificationPolicyId}/test:
+    post:
+      description: "Description: Sends a test notification to the destination of a\
+        \ notification policy."
+      operationId: testNotificationPolicy
+      parameters:
+      - description: |
+          ID of the project whose notification policies you want to test.
+          You can get your project ID from the [API Credentials](https://console.eon.io/global-management/api-credentials) page in your global management console.
+        example: 6b3ea428-f6a4-5bb5-8fb2-e4d5d2d920ce
+        explode: false
+        in: path
+        name: projectId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: ID of the notification policy to test.
+        example: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
+        explode: false
+        in: path
+        name: notificationPolicyId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestNotificationPolicyResponse'
+          description: Test notification sent.
+        "404":
+          description: Notification policy wasn't found.
+        "1XX":
+          description: Informational
+        "3XX":
+          description: Redirect
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Client Error
+        "5XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error
+      summary: Test Notification Policy
+      tags:
+      - notificationPolicies
+      x-internal: false
+      x-permissions:
+      - update:notification_policies
+      x-audit-log:
+        action: trigger
+        entityRefs:
+        - entityType: notification_policy
+          in: path
+          key: notificationPolicyId
+      x-data-access:
+        excluded: true
   /v1/permissions:
     get:
       description: "Description: Retrieves a list of user permissions."
@@ -12250,6 +12752,1235 @@ components:
             Options that are present in `instanceTypes` but absent from this list are not available for instant restore in the availability zone.
           type: object
       type: object
+    NotificationPolicyDestinationType:
+      description: |
+        Destination type.
+        Determines which object in `destination` is used.
+      enum:
+      - SLACK
+      - EMAIL
+      - SNS
+      - SPLUNK
+      - WEBHOOK
+      - SERVICE_NOW
+      - DATADOG
+      example: SLACK
+      type: string
+      x-enum-varnames:
+      - NOTIFICATION_POLICY_DESTINATION_TYPE_SLACK
+      - NOTIFICATION_POLICY_DESTINATION_TYPE_EMAIL
+      - NOTIFICATION_POLICY_DESTINATION_TYPE_SNS
+      - NOTIFICATION_POLICY_DESTINATION_TYPE_SPLUNK
+      - NOTIFICATION_POLICY_DESTINATION_TYPE_WEBHOOK
+      - NOTIFICATION_POLICY_DESTINATION_TYPE_SERVICE_NOW
+      - NOTIFICATION_POLICY_DESTINATION_TYPE_DATADOG
+    NotificationPolicyDestinationSlack:
+      description: |
+        Slack destination.
+        Used only when `type` is `SLACK`.
+      example:
+        channel: C0123456789
+        token: token
+      nullable: true
+      properties:
+        channel:
+          description: ID of the Slack channel to send notifications to.
+          example: C0123456789
+          type: string
+        token:
+          description: |
+            Slack bot user OAuth token.
+            Required on create. On update, omit to keep the current token.
+          type: string
+          writeOnly: true
+      required:
+      - channel
+      type: object
+    NotificationPolicyDestinationEmail:
+      description: |
+        Email destination.
+        Used only when `type` is `EMAIL`.
+      example:
+        emails:
+        - soc@example.com
+      nullable: true
+      properties:
+        emails:
+          description: Email addresses to send notifications to.
+          example:
+          - soc@example.com
+          items:
+            format: email
+            type: string
+          maxItems: 15
+          minItems: 1
+          type: array
+      required:
+      - emails
+      type: object
+    NotificationPolicyDestinationSns:
+      description: |
+        Amazon SNS destination.
+        Used only when `type` is `SNS`.
+      example:
+        topicArn: arn:aws:sns:us-east-1:123456789012:eon-notifications
+      nullable: true
+      properties:
+        topicArn:
+          description: ARN of the SNS topic to send notifications to.
+          example: arn:aws:sns:us-east-1:123456789012:eon-notifications
+          type: string
+      required:
+      - topicArn
+      type: object
+    NotificationPolicyDestinationSplunk:
+      description: |
+        Splunk destination.
+        Used only when `type` is `SPLUNK`.
+      example:
+        url: https://splunk.example.com:8088/services/collector
+        token: token
+      nullable: true
+      properties:
+        url:
+          description: |
+            URL of the Splunk HTTP Event Collector (HEC) endpoint.
+            Changing it on update requires sending `token` again.
+          example: https://splunk.example.com:8088/services/collector
+          format: uri
+          type: string
+        token:
+          description: |
+            Splunk HEC token.
+            Required on create, and on update when `url` changes. Otherwise, omit on update to keep the current token.
+          type: string
+          writeOnly: true
+      required:
+      - url
+      type: object
+    NotificationPolicyWebhookHeader:
+      description: |
+        Custom header sent with each webhook request.
+        Responses return the header's `name` only.
+      example:
+        name: Authorization
+        value: value
+      properties:
+        name:
+          description: |
+            Header name, such as `Authorization`. Names are case-insensitive and must be unique.
+            A name must be a valid HTTP header name: letters, digits and `!#$%&'*+-.^_`|~`, with no spaces.
+          example: Authorization
+          type: string
+        value:
+          description: |
+            Header value: printable ASCII characters and tabs.
+            Required on create, for a new header and when `url` changes. Otherwise, omit on update to keep the current value of the header with this `name`.
+          minLength: 1
+          type: string
+          writeOnly: true
+      required:
+      - name
+      type: object
+      x-nullable: true
+    NotificationPolicyDestinationWebhook:
+      description: |
+        Webhook destination.
+        Used only when `type` is `WEBHOOK`.
+      example:
+        headers:
+        - name: Authorization
+          value: value
+        - name: Authorization
+          value: value
+        url: https://hooks.example.com/eon
+      nullable: true
+      properties:
+        url:
+          description: |
+            URL of the webhook endpoint.
+            Changing it on update requires a `value` for every header.
+          example: https://hooks.example.com/eon
+          format: uri
+          type: string
+        headers:
+          description: |
+            Custom headers to send with each request, such as `Authorization`. Header values are write-only.
+            On update, the list replaces the current headers, like any other field: a header in the list without a `value` keeps its current value, and a header left out is removed. Omitting `headers` removes them all.
+            When `url` changes, every header needs a `value`.
+          items:
+            $ref: '#/components/schemas/NotificationPolicyWebhookHeader'
+          type: array
+      required:
+      - url
+      type: object
+    NotificationPolicyServiceNowAuthMethod:
+      description: |
+        How Eon authenticates to ServiceNow, and which credentials object is used: `basic` or `oauthClientCredentials`.
+      enum:
+      - BASIC
+      - OAUTH_CLIENT_CREDENTIALS
+      example: OAUTH_CLIENT_CREDENTIALS
+      type: string
+      x-enum-varnames:
+      - NOTIFICATION_POLICY_SERVICE_NOW_AUTH_METHOD_BASIC
+      - NOTIFICATION_POLICY_SERVICE_NOW_AUTH_METHOD_OAUTH_CLIENT_CREDENTIALS
+    NotificationPolicyServiceNowBasicCredentials:
+      description: |
+        Username and password of a ServiceNow API user.
+        Used only when `authMethod` is `BASIC`.
+        Required on create, and on update when `authMethod` or `instanceUrl` changes. Otherwise, omit on update to keep the current credentials.
+      example:
+        password: password
+        username: username
+      nullable: true
+      properties:
+        username:
+          description: ServiceNow API username.
+          type: string
+          writeOnly: true
+        password:
+          description: ServiceNow API password.
+          type: string
+          writeOnly: true
+      required:
+      - password
+      - username
+      type: object
+    NotificationPolicyServiceNowOAuthClientCredentials:
+      description: |
+        OAuth client credentials of a ServiceNow application that allows the client credentials grant.
+        Used only when `authMethod` is `OAUTH_CLIENT_CREDENTIALS`.
+        Required on create, and on update when `authMethod` or `instanceUrl` changes. Otherwise, omit on update to keep the current credentials.
+      example:
+        clientId: clientId
+        clientSecret: clientSecret
+      nullable: true
+      properties:
+        clientId:
+          description: ServiceNow OAuth client ID.
+          type: string
+          writeOnly: true
+        clientSecret:
+          description: ServiceNow OAuth client secret.
+          type: string
+          writeOnly: true
+      required:
+      - clientId
+      - clientSecret
+      type: object
+    NotificationPolicyDestinationServiceNow:
+      description: |
+        ServiceNow destination.
+        Used only when `type` is `SERVICE_NOW`.
+        `authMethod` is required in requests. A response omits it when the stored credentials can't be read.
+      example:
+        oauthClientCredentials:
+          clientId: clientId
+          clientSecret: clientSecret
+        authMethod: OAUTH_CLIENT_CREDENTIALS
+        basic:
+          password: password
+          username: username
+        instanceUrl: https://mycompany.service-now.com
+      nullable: true
+      properties:
+        instanceUrl:
+          description: |
+            ServiceNow instance URL.
+            Changing it on update requires sending the credentials for `authMethod` again.
+          example: https://mycompany.service-now.com
+          format: uri
+          type: string
+        authMethod:
+          $ref: '#/components/schemas/NotificationPolicyServiceNowAuthMethod'
+        basic:
+          $ref: '#/components/schemas/NotificationPolicyServiceNowBasicCredentials'
+        oauthClientCredentials:
+          $ref: '#/components/schemas/NotificationPolicyServiceNowOAuthClientCredentials'
+      required:
+      - instanceUrl
+      type: object
+    NotificationPolicyDestinationDatadog:
+      description: |
+        Datadog destination.
+        Used only when `type` is `DATADOG`.
+      example:
+        site: datadoghq.com
+        apiKey: apiKey
+      nullable: true
+      properties:
+        site:
+          description: "Datadog site, such as `datadoghq.com`, `us5.datadoghq.com`\
+            \ or `datadoghq.eu`."
+          example: datadoghq.com
+          type: string
+        apiKey:
+          description: |
+            Datadog API key.
+            Required on create. On update, omit to keep the current key.
+          type: string
+          writeOnly: true
+      required:
+      - site
+      type: object
+    NotificationPolicyDestination:
+      description: |
+        Where notifications are sent.
+        Set `type`, and set only the object that matches it.
+      example:
+        serviceNow:
+          oauthClientCredentials:
+            clientId: clientId
+            clientSecret: clientSecret
+          authMethod: OAUTH_CLIENT_CREDENTIALS
+          basic:
+            password: password
+            username: username
+          instanceUrl: https://mycompany.service-now.com
+        webhook:
+          headers:
+          - name: Authorization
+            value: value
+          - name: Authorization
+            value: value
+          url: https://hooks.example.com/eon
+        slack:
+          channel: C0123456789
+          token: token
+        datadog:
+          site: datadoghq.com
+          apiKey: apiKey
+        sns:
+          topicArn: arn:aws:sns:us-east-1:123456789012:eon-notifications
+        splunk:
+          url: https://splunk.example.com:8088/services/collector
+          token: token
+        type: SLACK
+        email:
+          emails:
+          - soc@example.com
+      properties:
+        type:
+          $ref: '#/components/schemas/NotificationPolicyDestinationType'
+        slack:
+          $ref: '#/components/schemas/NotificationPolicyDestinationSlack'
+        email:
+          $ref: '#/components/schemas/NotificationPolicyDestinationEmail'
+        sns:
+          $ref: '#/components/schemas/NotificationPolicyDestinationSns'
+        splunk:
+          $ref: '#/components/schemas/NotificationPolicyDestinationSplunk'
+        webhook:
+          $ref: '#/components/schemas/NotificationPolicyDestinationWebhook'
+        serviceNow:
+          $ref: '#/components/schemas/NotificationPolicyDestinationServiceNow'
+        datadog:
+          $ref: '#/components/schemas/NotificationPolicyDestinationDatadog'
+      required:
+      - type
+      type: object
+      x-nullable: true
+    NotificationEventType:
+      description: |
+        Event that triggers a notification, such as `BACKUP_JOB_FAILED` or `RESTORE_JOB_SUCCEEDED`.
+        New values are added over time, so handle values you don't recognize.
+      enum:
+      - BACKUP_JOB_FAILED
+      - BACKUP_JOB_SUCCEEDED
+      - RESTORE_JOB_SUCCEEDED
+      - RESTORE_JOB_FAILED
+      - BACKUP_POLICY_APPLIED
+      - BACKUP_POLICY_UNAPPLIED
+      - BACKUP_POLICY_CREATED
+      - BACKUP_POLICY_UPDATED
+      - BACKUP_POLICY_DELETED
+      - BACKUP_VAULT_CREATED
+      - BACKUP_VAULT_DELETED
+      - CLOUD_ACCOUNT_CREATED
+      - CLOUD_ACCOUNT_UPDATED
+      - CLOUD_ACCOUNT_DELETED
+      - CLOUD_ACCOUNT_DEACTIVATED
+      - CLOUD_ACCOUNT_ACTIVATED
+      - CLOUD_ACCOUNT_ACCESS_LOST
+      - RANSOMWARE_DETECTED_IN_RESOURCE
+      - RANSOMWARE_DETECTED_IN_SNAPSHOT
+      - RANSOMWARE_INFECTION_REMEDIATED
+      - RESOURCE_EXCLUDED_FROM_RANSOMWARE_DETECTION
+      - RANSOMWARE_DETECTION_EXCLUSION_CANCELED
+      - VIOLATIONS_DETECTED_ON_RESOURCES
+      - HIGH_SEVERITY_VIOLATIONS_DETECTED_ON_RESOURCES
+      - MEDIUM_SEVERITY_VIOLATIONS_DETECTED_ON_RESOURCES
+      - LOW_SEVERITY_VIOLATIONS_DETECTED_ON_RESOURCES
+      - VIOLATIONS_RESOLVED_ON_RESOURCES
+      - ISSUE_MUTED_ON_RESOURCE
+      - ISSUE_UNMUTED_ON_RESOURCE
+      - AUDIT_LOG_CREATED
+      - JOB_METRICS_REPORT_FAILED
+      - SNAPSHOT_USER_PROTECTED
+      - SNAPSHOT_USER_UNPROTECTED
+      - CLASSIFICATION_JOB_FAILED
+      - CREDITS_USAGE_THRESHOLD_75
+      - CREDITS_USAGE_THRESHOLD_90
+      - CREDITS_USAGE_THRESHOLD_95
+      - CREDITS_MONTHLY_USAGE_80
+      - CREDITS_MONTHLY_USAGE_90
+      - CREDITS_MONTHLY_USAGE_100
+      - MALWARE_DETECTED_IN_SNAPSHOT
+      - DATA_ANOMALY_DETECTED_IN_SNAPSHOT
+      - MALWARE_REMEDIATED
+      - DATA_ANOMALY_REMEDIATED
+      - MPA_REQUEST_PENDING_APPROVAL
+      - MPA_REQUEST_APPROVED
+      - MPA_REQUEST_DENIED
+      - MPA_REQUEST_PARTIALLY_APPROVED
+      - MPA_REQUEST_EXECUTED
+      - MPA_REQUEST_EXPIRED
+      - MPA_REQUEST_CANCELLED
+      - GDSG_SLA_BREACHED
+      - GDSG_SYSTEM_INACCESSIBLE
+      - GDSG_WORKER_FAILURE
+      - CLASSIFICATION_POLICY_CREATED
+      - CLASSIFICATION_POLICY_UPDATED
+      - CLASSIFICATION_POLICY_DELETED
+      - CLASSIFICATION_POLICY_APPLIED
+      - CLASSIFICATION_POLICY_UNAPPLIED
+      - AI_DATA_RISK_DETECTED_IN_SNAPSHOT
+      - DATA_EXPOSURE_RISK_DETECTED_IN_SNAPSHOT
+      - AI_DATA_RISK_REMEDIATED
+      - DATA_EXPOSURE_RISK_REMEDIATED
+      - VULNERABLE_APPLICATION_DETECTED_IN_SNAPSHOT
+      - VULNERABLE_APPLICATION_REMEDIATED
+      - BACKUP_JOB_SKIPPED
+      - BACKUP_JOB_PARTIAL
+      - RESOURCE_BLOCKER_ADDED
+      - CLASSIFICATION_JOB_SKIPPED
+      - BACKUP_JOB_REJECTED
+      - RESTORE_JOB_REJECTED
+      - CLASSIFICATION_JOB_REJECTED
+      example: BACKUP_JOB_FAILED
+      type: string
+      x-extensible-enum: true
+      x-enum-varnames:
+      - NOTIFICATION_EVENT_TYPE_BACKUP_JOB_FAILED
+      - NOTIFICATION_EVENT_TYPE_BACKUP_JOB_SUCCEEDED
+      - NOTIFICATION_EVENT_TYPE_RESTORE_JOB_SUCCEEDED
+      - NOTIFICATION_EVENT_TYPE_RESTORE_JOB_FAILED
+      - NOTIFICATION_EVENT_TYPE_BACKUP_POLICY_APPLIED
+      - NOTIFICATION_EVENT_TYPE_BACKUP_POLICY_UNAPPLIED
+      - NOTIFICATION_EVENT_TYPE_BACKUP_POLICY_CREATED
+      - NOTIFICATION_EVENT_TYPE_BACKUP_POLICY_UPDATED
+      - NOTIFICATION_EVENT_TYPE_BACKUP_POLICY_DELETED
+      - NOTIFICATION_EVENT_TYPE_BACKUP_VAULT_CREATED
+      - NOTIFICATION_EVENT_TYPE_BACKUP_VAULT_DELETED
+      - NOTIFICATION_EVENT_TYPE_CLOUD_ACCOUNT_CREATED
+      - NOTIFICATION_EVENT_TYPE_CLOUD_ACCOUNT_UPDATED
+      - NOTIFICATION_EVENT_TYPE_CLOUD_ACCOUNT_DELETED
+      - NOTIFICATION_EVENT_TYPE_CLOUD_ACCOUNT_DEACTIVATED
+      - NOTIFICATION_EVENT_TYPE_CLOUD_ACCOUNT_ACTIVATED
+      - NOTIFICATION_EVENT_TYPE_CLOUD_ACCOUNT_ACCESS_LOST
+      - NOTIFICATION_EVENT_TYPE_RANSOMWARE_DETECTED_IN_RESOURCE
+      - NOTIFICATION_EVENT_TYPE_RANSOMWARE_DETECTED_IN_SNAPSHOT
+      - NOTIFICATION_EVENT_TYPE_RANSOMWARE_INFECTION_REMEDIATED
+      - NOTIFICATION_EVENT_TYPE_RESOURCE_EXCLUDED_FROM_RANSOMWARE_DETECTION
+      - NOTIFICATION_EVENT_TYPE_RANSOMWARE_DETECTION_EXCLUSION_CANCELED
+      - NOTIFICATION_EVENT_TYPE_VIOLATIONS_DETECTED_ON_RESOURCES
+      - NOTIFICATION_EVENT_TYPE_HIGH_SEVERITY_VIOLATIONS_DETECTED_ON_RESOURCES
+      - NOTIFICATION_EVENT_TYPE_MEDIUM_SEVERITY_VIOLATIONS_DETECTED_ON_RESOURCES
+      - NOTIFICATION_EVENT_TYPE_LOW_SEVERITY_VIOLATIONS_DETECTED_ON_RESOURCES
+      - NOTIFICATION_EVENT_TYPE_VIOLATIONS_RESOLVED_ON_RESOURCES
+      - NOTIFICATION_EVENT_TYPE_ISSUE_MUTED_ON_RESOURCE
+      - NOTIFICATION_EVENT_TYPE_ISSUE_UNMUTED_ON_RESOURCE
+      - NOTIFICATION_EVENT_TYPE_AUDIT_LOG_CREATED
+      - NOTIFICATION_EVENT_TYPE_JOB_METRICS_REPORT_FAILED
+      - NOTIFICATION_EVENT_TYPE_SNAPSHOT_USER_PROTECTED
+      - NOTIFICATION_EVENT_TYPE_SNAPSHOT_USER_UNPROTECTED
+      - NOTIFICATION_EVENT_TYPE_CLASSIFICATION_JOB_FAILED
+      - NOTIFICATION_EVENT_TYPE_CREDITS_USAGE_THRESHOLD_75
+      - NOTIFICATION_EVENT_TYPE_CREDITS_USAGE_THRESHOLD_90
+      - NOTIFICATION_EVENT_TYPE_CREDITS_USAGE_THRESHOLD_95
+      - NOTIFICATION_EVENT_TYPE_CREDITS_MONTHLY_USAGE_80
+      - NOTIFICATION_EVENT_TYPE_CREDITS_MONTHLY_USAGE_90
+      - NOTIFICATION_EVENT_TYPE_CREDITS_MONTHLY_USAGE_100
+      - NOTIFICATION_EVENT_TYPE_MALWARE_DETECTED_IN_SNAPSHOT
+      - NOTIFICATION_EVENT_TYPE_DATA_ANOMALY_DETECTED_IN_SNAPSHOT
+      - NOTIFICATION_EVENT_TYPE_MALWARE_REMEDIATED
+      - NOTIFICATION_EVENT_TYPE_DATA_ANOMALY_REMEDIATED
+      - NOTIFICATION_EVENT_TYPE_MPA_REQUEST_PENDING_APPROVAL
+      - NOTIFICATION_EVENT_TYPE_MPA_REQUEST_APPROVED
+      - NOTIFICATION_EVENT_TYPE_MPA_REQUEST_DENIED
+      - NOTIFICATION_EVENT_TYPE_MPA_REQUEST_PARTIALLY_APPROVED
+      - NOTIFICATION_EVENT_TYPE_MPA_REQUEST_EXECUTED
+      - NOTIFICATION_EVENT_TYPE_MPA_REQUEST_EXPIRED
+      - NOTIFICATION_EVENT_TYPE_MPA_REQUEST_CANCELLED
+      - NOTIFICATION_EVENT_TYPE_GDSG_SLA_BREACHED
+      - NOTIFICATION_EVENT_TYPE_GDSG_SYSTEM_INACCESSIBLE
+      - NOTIFICATION_EVENT_TYPE_GDSG_WORKER_FAILURE
+      - NOTIFICATION_EVENT_TYPE_CLASSIFICATION_POLICY_CREATED
+      - NOTIFICATION_EVENT_TYPE_CLASSIFICATION_POLICY_UPDATED
+      - NOTIFICATION_EVENT_TYPE_CLASSIFICATION_POLICY_DELETED
+      - NOTIFICATION_EVENT_TYPE_CLASSIFICATION_POLICY_APPLIED
+      - NOTIFICATION_EVENT_TYPE_CLASSIFICATION_POLICY_UNAPPLIED
+      - NOTIFICATION_EVENT_TYPE_AI_DATA_RISK_DETECTED_IN_SNAPSHOT
+      - NOTIFICATION_EVENT_TYPE_DATA_EXPOSURE_RISK_DETECTED_IN_SNAPSHOT
+      - NOTIFICATION_EVENT_TYPE_AI_DATA_RISK_REMEDIATED
+      - NOTIFICATION_EVENT_TYPE_DATA_EXPOSURE_RISK_REMEDIATED
+      - NOTIFICATION_EVENT_TYPE_VULNERABLE_APPLICATION_DETECTED_IN_SNAPSHOT
+      - NOTIFICATION_EVENT_TYPE_VULNERABLE_APPLICATION_REMEDIATED
+      - NOTIFICATION_EVENT_TYPE_BACKUP_JOB_SKIPPED
+      - NOTIFICATION_EVENT_TYPE_BACKUP_JOB_PARTIAL
+      - NOTIFICATION_EVENT_TYPE_RESOURCE_BLOCKER_ADDED
+      - NOTIFICATION_EVENT_TYPE_CLASSIFICATION_JOB_SKIPPED
+      - NOTIFICATION_EVENT_TYPE_BACKUP_JOB_REJECTED
+      - NOTIFICATION_EVENT_TYPE_RESTORE_JOB_REJECTED
+      - NOTIFICATION_EVENT_TYPE_CLASSIFICATION_JOB_REJECTED
+      x-docs-internal-enum:
+      - GDSG_SLA_BREACHED
+      - GDSG_SYSTEM_INACCESSIBLE
+      - GDSG_WORKER_FAILURE
+      - CLOUD_ACCOUNT_UPDATED
+      - CLOUD_ACCOUNT_DELETED
+      - SNAPSHOT_USER_PROTECTED
+      - SNAPSHOT_USER_UNPROTECTED
+      - VIOLATIONS_DETECTED_ON_RESOURCES
+      - AUDIT_LOG_CREATED
+    CreateNotificationPolicyRequest:
+      additionalProperties: false
+      example:
+        name: SOC Slack alerts
+        destination:
+          serviceNow:
+            oauthClientCredentials:
+              clientId: clientId
+              clientSecret: clientSecret
+            authMethod: OAUTH_CLIENT_CREDENTIALS
+            basic:
+              password: password
+              username: username
+            instanceUrl: https://mycompany.service-now.com
+          webhook:
+            headers:
+            - name: Authorization
+              value: value
+            - name: Authorization
+              value: value
+            url: https://hooks.example.com/eon
+          slack:
+            channel: C0123456789
+            token: token
+          datadog:
+            site: datadoghq.com
+            apiKey: apiKey
+          sns:
+            topicArn: arn:aws:sns:us-east-1:123456789012:eon-notifications
+          splunk:
+            url: https://splunk.example.com:8088/services/collector
+            token: token
+          type: SLACK
+          email:
+            emails:
+            - soc@example.com
+        eventTypes:
+        - BACKUP_JOB_FAILED
+        - RESTORE_JOB_FAILED
+        enabled: true
+      properties:
+        name:
+          description: Notification policy display name.
+          example: SOC Slack alerts
+          type: string
+        enabled:
+          default: true
+          description: Whether the notification policy is enabled.
+          example: true
+          type: boolean
+        destination:
+          $ref: '#/components/schemas/NotificationPolicyDestination'
+        eventTypes:
+          description: Events that trigger a notification.
+          example:
+          - BACKUP_JOB_FAILED
+          - RESTORE_JOB_FAILED
+          items:
+            $ref: '#/components/schemas/NotificationEventType'
+          minItems: 1
+          type: array
+      required:
+      - destination
+      - eventTypes
+      - name
+      type: object
+    NotificationPolicy:
+      example:
+        name: SOC Slack alerts
+        destination:
+          serviceNow:
+            oauthClientCredentials:
+              clientId: clientId
+              clientSecret: clientSecret
+            authMethod: OAUTH_CLIENT_CREDENTIALS
+            basic:
+              password: password
+              username: username
+            instanceUrl: https://mycompany.service-now.com
+          webhook:
+            headers:
+            - name: Authorization
+              value: value
+            - name: Authorization
+              value: value
+            url: https://hooks.example.com/eon
+          slack:
+            channel: C0123456789
+            token: token
+          datadog:
+            site: datadoghq.com
+            apiKey: apiKey
+          sns:
+            topicArn: arn:aws:sns:us-east-1:123456789012:eon-notifications
+          splunk:
+            url: https://splunk.example.com:8088/services/collector
+            token: token
+          type: SLACK
+          email:
+            emails:
+            - soc@example.com
+        id: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
+        eventTypes:
+        - BACKUP_JOB_FAILED
+        - RESTORE_JOB_FAILED
+        enabled: true
+      properties:
+        id:
+          description: Notification policy ID.
+          example: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
+          type: string
+        name:
+          description: Notification policy display name.
+          example: SOC Slack alerts
+          type: string
+        enabled:
+          description: Whether the notification policy is enabled.
+          example: true
+          type: boolean
+        destination:
+          $ref: '#/components/schemas/NotificationPolicyDestination'
+        eventTypes:
+          description: Events that trigger a notification.
+          example:
+          - BACKUP_JOB_FAILED
+          - RESTORE_JOB_FAILED
+          items:
+            $ref: '#/components/schemas/NotificationEventType'
+          minItems: 1
+          type: array
+      required:
+      - destination
+      - enabled
+      - eventTypes
+      - id
+      - name
+      type: object
+      x-nullable: true
+    CreateNotificationPolicyResponse:
+      example:
+        notificationPolicy:
+          name: SOC Slack alerts
+          destination:
+            serviceNow:
+              oauthClientCredentials:
+                clientId: clientId
+                clientSecret: clientSecret
+              authMethod: OAUTH_CLIENT_CREDENTIALS
+              basic:
+                password: password
+                username: username
+              instanceUrl: https://mycompany.service-now.com
+            webhook:
+              headers:
+              - name: Authorization
+                value: value
+              - name: Authorization
+                value: value
+              url: https://hooks.example.com/eon
+            slack:
+              channel: C0123456789
+              token: token
+            datadog:
+              site: datadoghq.com
+              apiKey: apiKey
+            sns:
+              topicArn: arn:aws:sns:us-east-1:123456789012:eon-notifications
+            splunk:
+              url: https://splunk.example.com:8088/services/collector
+              token: token
+            type: SLACK
+            email:
+              emails:
+              - soc@example.com
+          id: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
+          eventTypes:
+          - BACKUP_JOB_FAILED
+          - RESTORE_JOB_FAILED
+          enabled: true
+      properties:
+        notificationPolicy:
+          $ref: '#/components/schemas/NotificationPolicy'
+      required:
+      - notificationPolicy
+      type: object
+    ListNotificationPoliciesRequest:
+      description: Reserved for future filters and sorts. Send an empty object.
+      properties: {}
+      type: object
+    ListNotificationPoliciesResponse:
+      example:
+        nextToken: Y2NiMGYyZmMtYjYyZi00OTc5LTgzNjQtYmQ2YjEyYzdjZTNifDE=
+        notificationPolicies:
+        - name: SOC Slack alerts
+          destination:
+            serviceNow:
+              oauthClientCredentials:
+                clientId: clientId
+                clientSecret: clientSecret
+              authMethod: OAUTH_CLIENT_CREDENTIALS
+              basic:
+                password: password
+                username: username
+              instanceUrl: https://mycompany.service-now.com
+            webhook:
+              headers:
+              - name: Authorization
+                value: value
+              - name: Authorization
+                value: value
+              url: https://hooks.example.com/eon
+            slack:
+              channel: C0123456789
+              token: token
+            datadog:
+              site: datadoghq.com
+              apiKey: apiKey
+            sns:
+              topicArn: arn:aws:sns:us-east-1:123456789012:eon-notifications
+            splunk:
+              url: https://splunk.example.com:8088/services/collector
+              token: token
+            type: SLACK
+            email:
+              emails:
+              - soc@example.com
+          id: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
+          eventTypes:
+          - BACKUP_JOB_FAILED
+          - RESTORE_JOB_FAILED
+          enabled: true
+        - name: SOC Slack alerts
+          destination:
+            serviceNow:
+              oauthClientCredentials:
+                clientId: clientId
+                clientSecret: clientSecret
+              authMethod: OAUTH_CLIENT_CREDENTIALS
+              basic:
+                password: password
+                username: username
+              instanceUrl: https://mycompany.service-now.com
+            webhook:
+              headers:
+              - name: Authorization
+                value: value
+              - name: Authorization
+                value: value
+              url: https://hooks.example.com/eon
+            slack:
+              channel: C0123456789
+              token: token
+            datadog:
+              site: datadoghq.com
+              apiKey: apiKey
+            sns:
+              topicArn: arn:aws:sns:us-east-1:123456789012:eon-notifications
+            splunk:
+              url: https://splunk.example.com:8088/services/collector
+              token: token
+            type: SLACK
+            email:
+              emails:
+              - soc@example.com
+          id: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
+          eventTypes:
+          - BACKUP_JOB_FAILED
+          - RESTORE_JOB_FAILED
+          enabled: true
+        totalCount: 12
+      properties:
+        notificationPolicies:
+          items:
+            $ref: '#/components/schemas/NotificationPolicy'
+          type: array
+        nextToken:
+          description: |
+            Cursor that points to the first record of the next page of results.
+            Pass this value in the next request.
+          example: Y2NiMGYyZmMtYjYyZi00OTc5LTgzNjQtYmQ2YjEyYzdjZTNifDE=
+          type: string
+        totalCount:
+          description: Total number of notification policies that matched the filter
+            options.
+          example: 12
+          type: integer
+      required:
+      - notificationPolicies
+      type: object
+    GetNotificationPolicyResponse:
+      example:
+        notificationPolicy:
+          name: SOC Slack alerts
+          destination:
+            serviceNow:
+              oauthClientCredentials:
+                clientId: clientId
+                clientSecret: clientSecret
+              authMethod: OAUTH_CLIENT_CREDENTIALS
+              basic:
+                password: password
+                username: username
+              instanceUrl: https://mycompany.service-now.com
+            webhook:
+              headers:
+              - name: Authorization
+                value: value
+              - name: Authorization
+                value: value
+              url: https://hooks.example.com/eon
+            slack:
+              channel: C0123456789
+              token: token
+            datadog:
+              site: datadoghq.com
+              apiKey: apiKey
+            sns:
+              topicArn: arn:aws:sns:us-east-1:123456789012:eon-notifications
+            splunk:
+              url: https://splunk.example.com:8088/services/collector
+              token: token
+            type: SLACK
+            email:
+              emails:
+              - soc@example.com
+          id: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
+          eventTypes:
+          - BACKUP_JOB_FAILED
+          - RESTORE_JOB_FAILED
+          enabled: true
+      properties:
+        notificationPolicy:
+          $ref: '#/components/schemas/NotificationPolicy'
+      required:
+      - notificationPolicy
+      type: object
+    UpdateNotificationPolicyRequest:
+      additionalProperties: false
+      example:
+        name: SOC Slack alerts
+        destination:
+          serviceNow:
+            oauthClientCredentials:
+              clientId: clientId
+              clientSecret: clientSecret
+            authMethod: OAUTH_CLIENT_CREDENTIALS
+            basic:
+              password: password
+              username: username
+            instanceUrl: https://mycompany.service-now.com
+          webhook:
+            headers:
+            - name: Authorization
+              value: value
+            - name: Authorization
+              value: value
+            url: https://hooks.example.com/eon
+          slack:
+            channel: C0123456789
+            token: token
+          datadog:
+            site: datadoghq.com
+            apiKey: apiKey
+          sns:
+            topicArn: arn:aws:sns:us-east-1:123456789012:eon-notifications
+          splunk:
+            url: https://splunk.example.com:8088/services/collector
+            token: token
+          type: SLACK
+          email:
+            emails:
+            - soc@example.com
+        eventTypes:
+        - BACKUP_JOB_FAILED
+        - RESTORE_JOB_FAILED
+        enabled: true
+      properties:
+        name:
+          description: Notification policy display name.
+          example: SOC Slack alerts
+          type: string
+        enabled:
+          default: true
+          description: Whether the notification policy is enabled.
+          example: true
+          type: boolean
+        destination:
+          $ref: '#/components/schemas/NotificationPolicyDestination'
+        eventTypes:
+          description: Events that trigger a notification.
+          example:
+          - BACKUP_JOB_FAILED
+          - RESTORE_JOB_FAILED
+          items:
+            $ref: '#/components/schemas/NotificationEventType'
+          minItems: 1
+          type: array
+      required:
+      - destination
+      - eventTypes
+      - name
+      type: object
+    MPAOperationType:
+      description: |
+        Operation that requires action approval before it can be completed.
+        `MPA_OPERATION_TYPE_UNSPECIFIED` is supported only in responses.
+      enum:
+      - MPA_OPERATION_TYPE_UNSPECIFIED
+      - MPA_OPERATION_ADD_RESTORE_ACCOUNT
+      - MPA_OPERATION_RESTORE_RESOURCE
+      - MPA_OPERATION_UPDATE_BACKUP_POLICY
+      - MPA_OPERATION_DELETE_BACKUP_POLICY
+      - MPA_OPERATION_REMOVE_SNAPSHOT_HOLD
+      - MPA_OPERATION_CREATE_BACKUP_POLICY
+      - MPA_OPERATION_UPDATE_NOTIFICATION_POLICY
+      - MPA_OPERATION_DELETE_NOTIFICATION_POLICY
+      - MPA_OPERATION_UPDATE_INGESTION_PIPELINE
+      example: MPA_OPERATION_DELETE_BACKUP_POLICY
+      type: string
+      x-extensible-enum: true
+      x-docs-internal-enum:
+      - MPA_OPERATION_REMOVE_SNAPSHOT_HOLD
+      - MPA_OPERATION_UPDATE_NOTIFICATION_POLICY
+      - MPA_OPERATION_DELETE_NOTIFICATION_POLICY
+      - MPA_OPERATION_UPDATE_INGESTION_PIPELINE
+      x-enum-varnames:
+      - MPA_OPERATION_TYPE_UNSPECIFIED
+      - MPA_OPERATION_TYPE_MPA_OPERATION_ADD_RESTORE_ACCOUNT
+      - MPA_OPERATION_TYPE_MPA_OPERATION_RESTORE_RESOURCE
+      - MPA_OPERATION_TYPE_MPA_OPERATION_UPDATE_BACKUP_POLICY
+      - MPA_OPERATION_TYPE_MPA_OPERATION_DELETE_BACKUP_POLICY
+      - MPA_OPERATION_TYPE_MPA_OPERATION_REMOVE_SNAPSHOT_HOLD
+      - MPA_OPERATION_TYPE_MPA_OPERATION_CREATE_BACKUP_POLICY
+      - MPA_OPERATION_TYPE_MPA_OPERATION_UPDATE_NOTIFICATION_POLICY
+      - MPA_OPERATION_TYPE_MPA_OPERATION_DELETE_NOTIFICATION_POLICY
+      - MPA_OPERATION_TYPE_MPA_OPERATION_UPDATE_INGESTION_PIPELINE
+    MPARequestStatus:
+      description: |
+        Action request status.
+        For an explanation of statuses, see [Action Request Statuses](/data-protection/account-administration/access-management/action-approvals/action-request-statuses).
+        `MPA_REQUEST_STATUS_UNSPECIFIED` is supported only in responses.
+      enum:
+      - MPA_REQUEST_STATUS_UNSPECIFIED
+      - CREATED
+      - PENDING_APPROVAL
+      - APPROVED
+      - DENIED
+      - EXPIRED_PENDING_APPROVAL
+      - EXPIRED_APPROVED
+      - EXECUTED
+      - CANCELED_PENDING_APPROVAL
+      - CANCELED_APPROVED
+      - DISCARDED
+      example: PENDING_APPROVAL
+      type: string
+      x-enum-varnames:
+      - MPA_REQUEST_STATUS_UNSPECIFIED
+      - MPA_REQUEST_STATUS_CREATED
+      - MPA_REQUEST_STATUS_PENDING_APPROVAL
+      - MPA_REQUEST_STATUS_APPROVED
+      - MPA_REQUEST_STATUS_DENIED
+      - MPA_REQUEST_STATUS_EXPIRED_PENDING_APPROVAL
+      - MPA_REQUEST_STATUS_EXPIRED_APPROVED
+      - MPA_REQUEST_STATUS_EXECUTED
+      - MPA_REQUEST_STATUS_CANCELLED_PENDING_APPROVAL
+      - MPA_REQUEST_STATUS_CANCELLED_APPROVED
+      - MPA_REQUEST_STATUS_DISCARDED
+    MPARequestPolicyDetail:
+      example:
+        approverIdpId: 018f3b3f-4818-7c31-a0d7-2e02f2f83a31
+        requiredApprovals: 2
+        approverProviderGroupId: platform-admins
+        executionWindowHours: 4
+        description: Require approval before deleting backup policies.
+        approvalWindowHours: 24
+        currentApprovals: 1
+      properties:
+        requiredApprovals:
+          description: Count of approvals the rule requires.
+          example: 2
+          type: integer
+        currentApprovals:
+          description: Count of qualifying approvals received.
+          example: 1
+          type: integer
+        executionWindowHours:
+          description: "After all required approvals are received, number of hours\
+            \ the requester has to complete the action."
+          example: 4
+          type: integer
+        approvalWindowHours:
+          description: "After submitting the action request, number of hours allowed\
+            \ for gathering all required approvals."
+          example: 24
+          type: integer
+        description:
+          description: Rule description.
+          example: Require approval before deleting backup policies.
+          type: string
+        approverIdpId:
+          description: |
+            Eon-assigned ID of the SAML identity provider the approver group belongs to.
+            Used in combination with `approverProviderGroupId`.
+          example: 018f3b3f-4818-7c31-a0d7-2e02f2f83a31
+          format: uuid
+          nullable: true
+          type: string
+        approverProviderGroupId:
+          description: |
+            Identity-provider-assigned ID of the group.
+            Used in combination with `approverIdpId`.
+          example: platform-admins
+          nullable: true
+          type: string
+      required:
+      - approvalWindowHours
+      - currentApprovals
+      - executionWindowHours
+      - mpaPolicyId
+      - requiredApprovals
+      type: object
+      x-nullable: true
+    MPARequest:
+      description: Action request details.
+      example:
+        requesterEmail: requester@example.com
+        resolvedTime: 2026-05-05T02:10:12Z
+        requesterName: Riley Chen
+        approvalExpirationTime: 2026-05-05T03:00:05Z
+        executionExpirationTime: 2026-05-05T07:00:05Z
+        createdTime: 2026-05-04T23:00:05Z
+        comment: Removing a backup policy that has been replaced.
+        id: 018f3b3f-4818-7c31-a0d7-2e02f2f83a10
+        policyDetails:
+        - approverIdpId: 018f3b3f-4818-7c31-a0d7-2e02f2f83a31
+          requiredApprovals: 2
+          approverProviderGroupId: platform-admins
+          executionWindowHours: 4
+          description: Require approval before deleting backup policies.
+          approvalWindowHours: 24
+          currentApprovals: 1
+        - approverIdpId: 018f3b3f-4818-7c31-a0d7-2e02f2f83a31
+          requiredApprovals: 2
+          approverProviderGroupId: platform-admins
+          executionWindowHours: 4
+          description: Require approval before deleting backup policies.
+          approvalWindowHours: 24
+          currentApprovals: 1
+        operation: MPA_OPERATION_DELETE_BACKUP_POLICY
+        status: PENDING_APPROVAL
+      properties:
+        id:
+          description: ID of the action request.
+          example: 018f3b3f-4818-7c31-a0d7-2e02f2f83a10
+          format: uuid
+          type: string
+        operation:
+          $ref: '#/components/schemas/MPAOperationType'
+        requesterEmail:
+          description: Email address of the requester.
+          example: requester@example.com
+          type: string
+        requesterName:
+          description: Display name of the requester at the time the request was created.
+          example: Riley Chen
+          type: string
+        comment:
+          description: Comment from the requester explaining why they want to perform
+            the action.
+          example: Removing a backup policy that has been replaced.
+          type: string
+        status:
+          $ref: '#/components/schemas/MPARequestStatus'
+        policyDetails:
+          description: |
+            List of the action request's approval rules.
+            Each item contains the rule's configuration and approval progress.
+          items:
+            $ref: '#/components/schemas/MPARequestPolicyDetail'
+          type: array
+        approvalExpirationTime:
+          description: |
+            Deadline for gathering approvals.
+            Omitted before the request is submitted or after it's discarded.
+          example: 2026-05-05T03:00:05Z
+          format: date-time
+          nullable: true
+          type: string
+        executionExpirationTime:
+          description: |
+            Deadline for completing the approved action.
+            Set when the request is approved.
+          example: 2026-05-05T07:00:05Z
+          format: date-time
+          nullable: true
+          type: string
+        resolvedTime:
+          description: |
+            Date and time the request reached a terminal state, such as executed, expired, canceled, denied, or discarded.
+            Omitted while the request is still active.
+          example: 2026-05-05T02:10:12Z
+          format: date-time
+          nullable: true
+          type: string
+        createdTime:
+          description: Date and time the approval request was created.
+          example: 2026-05-04T23:00:05Z
+          format: date-time
+          type: string
+      required:
+      - createdTime
+      - id
+      - operation
+      - policyDetails
+      - requestMethod
+      - requestPath
+      - requesterEmail
+      - requesterId
+      - status
+      type: object
+      x-nullable: true
+    UpdateNotificationPolicyResponse:
+      example:
+        notificationPolicy:
+          name: SOC Slack alerts
+          destination:
+            serviceNow:
+              oauthClientCredentials:
+                clientId: clientId
+                clientSecret: clientSecret
+              authMethod: OAUTH_CLIENT_CREDENTIALS
+              basic:
+                password: password
+                username: username
+              instanceUrl: https://mycompany.service-now.com
+            webhook:
+              headers:
+              - name: Authorization
+                value: value
+              - name: Authorization
+                value: value
+              url: https://hooks.example.com/eon
+            slack:
+              channel: C0123456789
+              token: token
+            datadog:
+              site: datadoghq.com
+              apiKey: apiKey
+            sns:
+              topicArn: arn:aws:sns:us-east-1:123456789012:eon-notifications
+            splunk:
+              url: https://splunk.example.com:8088/services/collector
+              token: token
+            type: SLACK
+            email:
+              emails:
+              - soc@example.com
+          id: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
+          eventTypes:
+          - BACKUP_JOB_FAILED
+          - RESTORE_JOB_FAILED
+          enabled: true
+        actionApprovalRequest:
+          requesterEmail: requester@example.com
+          resolvedTime: 2026-05-05T02:10:12Z
+          requesterName: Riley Chen
+          approvalExpirationTime: 2026-05-05T03:00:05Z
+          executionExpirationTime: 2026-05-05T07:00:05Z
+          createdTime: 2026-05-04T23:00:05Z
+          comment: Removing a backup policy that has been replaced.
+          id: 018f3b3f-4818-7c31-a0d7-2e02f2f83a10
+          policyDetails:
+          - approverIdpId: 018f3b3f-4818-7c31-a0d7-2e02f2f83a31
+            requiredApprovals: 2
+            approverProviderGroupId: platform-admins
+            executionWindowHours: 4
+            description: Require approval before deleting backup policies.
+            approvalWindowHours: 24
+            currentApprovals: 1
+          - approverIdpId: 018f3b3f-4818-7c31-a0d7-2e02f2f83a31
+            requiredApprovals: 2
+            approverProviderGroupId: platform-admins
+            executionWindowHours: 4
+            description: Require approval before deleting backup policies.
+            approvalWindowHours: 24
+            currentApprovals: 1
+          operation: MPA_OPERATION_DELETE_BACKUP_POLICY
+          status: PENDING_APPROVAL
+      properties:
+        notificationPolicy:
+          $ref: '#/components/schemas/NotificationPolicy'
+        actionApprovalRequest:
+          $ref: '#/components/schemas/MPARequest'
+      type: object
+    DeleteNotificationPolicyResponse:
+      example:
+        actionApprovalRequest:
+          requesterEmail: requester@example.com
+          resolvedTime: 2026-05-05T02:10:12Z
+          requesterName: Riley Chen
+          approvalExpirationTime: 2026-05-05T03:00:05Z
+          executionExpirationTime: 2026-05-05T07:00:05Z
+          createdTime: 2026-05-04T23:00:05Z
+          comment: Removing a backup policy that has been replaced.
+          id: 018f3b3f-4818-7c31-a0d7-2e02f2f83a10
+          policyDetails:
+          - approverIdpId: 018f3b3f-4818-7c31-a0d7-2e02f2f83a31
+            requiredApprovals: 2
+            approverProviderGroupId: platform-admins
+            executionWindowHours: 4
+            description: Require approval before deleting backup policies.
+            approvalWindowHours: 24
+            currentApprovals: 1
+          - approverIdpId: 018f3b3f-4818-7c31-a0d7-2e02f2f83a31
+            requiredApprovals: 2
+            approverProviderGroupId: platform-admins
+            executionWindowHours: 4
+            description: Require approval before deleting backup policies.
+            approvalWindowHours: 24
+            currentApprovals: 1
+          operation: MPA_OPERATION_DELETE_BACKUP_POLICY
+          status: PENDING_APPROVAL
+      properties:
+        actionApprovalRequest:
+          $ref: '#/components/schemas/MPARequest'
+      type: object
+    TestNotificationPolicyResponse:
+      example:
+        message: Test notification sent successfully
+      properties:
+        message:
+          description: Confirmation that the test notification was sent.
+          example: Test notification sent successfully
+          type: string
+      required:
+      - message
+      type: object
     PermissionType:
       description: User permission.
       enum:
@@ -12362,6 +14093,7 @@ components:
       - era.view
       - era_companies.manage
       - era_access.manage
+      - threat_center_settings.manage
       example: inventory.view
       type: string
       x-extensible-enum: true
@@ -12429,6 +14161,7 @@ components:
       - era.view
       - era_companies.manage
       - era_access.manage
+      - threat_center_settings.manage
     Permission:
       example:
         permissionType: inventory.view
@@ -16338,225 +18071,6 @@ components:
       - roleArn
       - status
       type: object
-    MPAOperationType:
-      description: |
-        Operation that requires action approval before it can be completed.
-        `MPA_OPERATION_TYPE_UNSPECIFIED` is supported only in responses.
-      enum:
-      - MPA_OPERATION_TYPE_UNSPECIFIED
-      - MPA_OPERATION_ADD_RESTORE_ACCOUNT
-      - MPA_OPERATION_RESTORE_RESOURCE
-      - MPA_OPERATION_UPDATE_BACKUP_POLICY
-      - MPA_OPERATION_DELETE_BACKUP_POLICY
-      - MPA_OPERATION_REMOVE_SNAPSHOT_HOLD
-      - MPA_OPERATION_CREATE_BACKUP_POLICY
-      - MPA_OPERATION_UPDATE_NOTIFICATION_POLICY
-      - MPA_OPERATION_DELETE_NOTIFICATION_POLICY
-      - MPA_OPERATION_UPDATE_INGESTION_PIPELINE
-      example: MPA_OPERATION_DELETE_BACKUP_POLICY
-      type: string
-      x-extensible-enum: true
-      x-docs-internal-enum:
-      - MPA_OPERATION_REMOVE_SNAPSHOT_HOLD
-      - MPA_OPERATION_UPDATE_NOTIFICATION_POLICY
-      - MPA_OPERATION_DELETE_NOTIFICATION_POLICY
-      - MPA_OPERATION_UPDATE_INGESTION_PIPELINE
-      x-enum-varnames:
-      - MPA_OPERATION_TYPE_UNSPECIFIED
-      - MPA_OPERATION_TYPE_MPA_OPERATION_ADD_RESTORE_ACCOUNT
-      - MPA_OPERATION_TYPE_MPA_OPERATION_RESTORE_RESOURCE
-      - MPA_OPERATION_TYPE_MPA_OPERATION_UPDATE_BACKUP_POLICY
-      - MPA_OPERATION_TYPE_MPA_OPERATION_DELETE_BACKUP_POLICY
-      - MPA_OPERATION_TYPE_MPA_OPERATION_REMOVE_SNAPSHOT_HOLD
-      - MPA_OPERATION_TYPE_MPA_OPERATION_CREATE_BACKUP_POLICY
-      - MPA_OPERATION_TYPE_MPA_OPERATION_UPDATE_NOTIFICATION_POLICY
-      - MPA_OPERATION_TYPE_MPA_OPERATION_DELETE_NOTIFICATION_POLICY
-      - MPA_OPERATION_TYPE_MPA_OPERATION_UPDATE_INGESTION_PIPELINE
-    MPARequestStatus:
-      description: |
-        Action request status.
-        For an explanation of statuses, see [Action Request Statuses](/data-protection/account-administration/access-management/action-approvals/action-request-statuses).
-        `MPA_REQUEST_STATUS_UNSPECIFIED` is supported only in responses.
-      enum:
-      - MPA_REQUEST_STATUS_UNSPECIFIED
-      - CREATED
-      - PENDING_APPROVAL
-      - APPROVED
-      - DENIED
-      - EXPIRED_PENDING_APPROVAL
-      - EXPIRED_APPROVED
-      - EXECUTED
-      - CANCELED_PENDING_APPROVAL
-      - CANCELED_APPROVED
-      - DISCARDED
-      example: PENDING_APPROVAL
-      type: string
-      x-enum-varnames:
-      - MPA_REQUEST_STATUS_UNSPECIFIED
-      - MPA_REQUEST_STATUS_CREATED
-      - MPA_REQUEST_STATUS_PENDING_APPROVAL
-      - MPA_REQUEST_STATUS_APPROVED
-      - MPA_REQUEST_STATUS_DENIED
-      - MPA_REQUEST_STATUS_EXPIRED_PENDING_APPROVAL
-      - MPA_REQUEST_STATUS_EXPIRED_APPROVED
-      - MPA_REQUEST_STATUS_EXECUTED
-      - MPA_REQUEST_STATUS_CANCELLED_PENDING_APPROVAL
-      - MPA_REQUEST_STATUS_CANCELLED_APPROVED
-      - MPA_REQUEST_STATUS_DISCARDED
-    MPARequestPolicyDetail:
-      example:
-        approverIdpId: 018f3b3f-4818-7c31-a0d7-2e02f2f83a31
-        requiredApprovals: 2
-        approverProviderGroupId: platform-admins
-        executionWindowHours: 4
-        description: Require approval before deleting backup policies.
-        approvalWindowHours: 24
-        currentApprovals: 1
-      properties:
-        requiredApprovals:
-          description: Count of approvals the rule requires.
-          example: 2
-          type: integer
-        currentApprovals:
-          description: Count of qualifying approvals received.
-          example: 1
-          type: integer
-        executionWindowHours:
-          description: "After all required approvals are received, number of hours\
-            \ the requester has to complete the action."
-          example: 4
-          type: integer
-        approvalWindowHours:
-          description: "After submitting the action request, number of hours allowed\
-            \ for gathering all required approvals."
-          example: 24
-          type: integer
-        description:
-          description: Rule description.
-          example: Require approval before deleting backup policies.
-          type: string
-        approverIdpId:
-          description: |
-            Eon-assigned ID of the SAML identity provider the approver group belongs to.
-            Used in combination with `approverProviderGroupId`.
-          example: 018f3b3f-4818-7c31-a0d7-2e02f2f83a31
-          format: uuid
-          nullable: true
-          type: string
-        approverProviderGroupId:
-          description: |
-            Identity-provider-assigned ID of the group.
-            Used in combination with `approverIdpId`.
-          example: platform-admins
-          nullable: true
-          type: string
-      required:
-      - approvalWindowHours
-      - currentApprovals
-      - executionWindowHours
-      - mpaPolicyId
-      - requiredApprovals
-      type: object
-      x-nullable: true
-    MPARequest:
-      description: Action request details.
-      example:
-        requesterEmail: requester@example.com
-        resolvedTime: 2026-05-05T02:10:12Z
-        requesterName: Riley Chen
-        approvalExpirationTime: 2026-05-05T03:00:05Z
-        executionExpirationTime: 2026-05-05T07:00:05Z
-        createdTime: 2026-05-04T23:00:05Z
-        comment: Removing a backup policy that has been replaced.
-        id: 018f3b3f-4818-7c31-a0d7-2e02f2f83a10
-        policyDetails:
-        - approverIdpId: 018f3b3f-4818-7c31-a0d7-2e02f2f83a31
-          requiredApprovals: 2
-          approverProviderGroupId: platform-admins
-          executionWindowHours: 4
-          description: Require approval before deleting backup policies.
-          approvalWindowHours: 24
-          currentApprovals: 1
-        - approverIdpId: 018f3b3f-4818-7c31-a0d7-2e02f2f83a31
-          requiredApprovals: 2
-          approverProviderGroupId: platform-admins
-          executionWindowHours: 4
-          description: Require approval before deleting backup policies.
-          approvalWindowHours: 24
-          currentApprovals: 1
-        operation: MPA_OPERATION_DELETE_BACKUP_POLICY
-        status: PENDING_APPROVAL
-      properties:
-        id:
-          description: ID of the action request.
-          example: 018f3b3f-4818-7c31-a0d7-2e02f2f83a10
-          format: uuid
-          type: string
-        operation:
-          $ref: '#/components/schemas/MPAOperationType'
-        requesterEmail:
-          description: Email address of the requester.
-          example: requester@example.com
-          type: string
-        requesterName:
-          description: Display name of the requester at the time the request was created.
-          example: Riley Chen
-          type: string
-        comment:
-          description: Comment from the requester explaining why they want to perform
-            the action.
-          example: Removing a backup policy that has been replaced.
-          type: string
-        status:
-          $ref: '#/components/schemas/MPARequestStatus'
-        policyDetails:
-          description: |
-            List of the action request's approval rules.
-            Each item contains the rule's configuration and approval progress.
-          items:
-            $ref: '#/components/schemas/MPARequestPolicyDetail'
-          type: array
-        approvalExpirationTime:
-          description: |
-            Deadline for gathering approvals.
-            Omitted before the request is submitted or after it's discarded.
-          example: 2026-05-05T03:00:05Z
-          format: date-time
-          nullable: true
-          type: string
-        executionExpirationTime:
-          description: |
-            Deadline for completing the approved action.
-            Set when the request is approved.
-          example: 2026-05-05T07:00:05Z
-          format: date-time
-          nullable: true
-          type: string
-        resolvedTime:
-          description: |
-            Date and time the request reached a terminal state, such as executed, expired, canceled, denied, or discarded.
-            Omitted while the request is still active.
-          example: 2026-05-05T02:10:12Z
-          format: date-time
-          nullable: true
-          type: string
-        createdTime:
-          description: Date and time the approval request was created.
-          example: 2026-05-04T23:00:05Z
-          format: date-time
-          type: string
-      required:
-      - createdTime
-      - id
-      - operation
-      - policyDetails
-      - requestMethod
-      - requestPath
-      - requesterEmail
-      - requesterId
-      - status
-      type: object
-      x-nullable: true
     ConnectRestoreAwsOrganizationalUnitResponse:
       example:
         actionApprovalRequest:
@@ -18211,6 +19725,7 @@ components:
       - MICROSOFT_365_BACKUP
       - AZURE_ENTRA_ID_BACKUP
       - OKTA_BACKUP
+      - AWS_AGENTCORE_BACKUP
       example: AWS_EC2_BACKUP
       type: string
       x-extensible-enum: true
@@ -18234,6 +19749,7 @@ components:
       - AZURE_ENTRA_ID_BACKUP
       - CLAUDE_ENTERPRISE_BACKUP
       - OKTA_BACKUP
+      - AWS_AGENTCORE_BACKUP
     BackupJobTypeFilters:
       additionalProperties: false
       example:
@@ -31347,6 +32863,7 @@ components:
       - OBJECT_MONTHS
       - SEATS
       - ECU
+      - TOKENS
       x-enum-varnames:
       - USAGE_UNIT_BYTE_MONTHS
       - USAGE_UNIT_BYTES
@@ -31753,6 +33270,8 @@ components:
       - VSPHERE_VM_METERING_DIMENSION
       - ERA_API_READ_METERING_DIMENSION
       - ERA_API_WRITE_METERING_DIMENSION
+      - ERA_AGENT_INPUT_TOKENS_METERING_DIMENSION
+      - ERA_AGENT_OUTPUT_TOKENS_METERING_DIMENSION
     Cost:
       example:
         amount: 150.75
