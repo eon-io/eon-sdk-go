@@ -13244,6 +13244,17 @@ components:
       - SNAPSHOT_USER_UNPROTECTED
       - VIOLATIONS_DETECTED_ON_RESOURCES
       - AUDIT_LOG_CREATED
+    NotificationPolicyEvent:
+      additionalProperties: false
+      description: |
+        Event that triggers a notification, with the settings for that event.
+        More settings for each event are added over time.
+      properties:
+        type:
+          $ref: '#/components/schemas/NotificationEventType'
+      required:
+      - type
+      type: object
     CreateNotificationPolicyRequest:
       additionalProperties: false
       example:
@@ -13280,10 +13291,10 @@ components:
           email:
             emails:
             - soc@example.com
-        eventTypes:
-        - BACKUP_JOB_FAILED
-        - RESTORE_JOB_FAILED
         enabled: true
+        events:
+        - type: BACKUP_JOB_FAILED
+        - type: RESTORE_JOB_FAILED
       properties:
         name:
           description: Notification policy display name.
@@ -13296,18 +13307,19 @@ components:
           type: boolean
         destination:
           $ref: '#/components/schemas/NotificationPolicyDestination'
-        eventTypes:
-          description: Events that trigger a notification.
+        events:
+          description: |
+            Events that trigger a notification. Each event type can appear only once.
           example:
-          - BACKUP_JOB_FAILED
-          - RESTORE_JOB_FAILED
+          - type: BACKUP_JOB_FAILED
+          - type: RESTORE_JOB_FAILED
           items:
-            $ref: '#/components/schemas/NotificationEventType'
+            $ref: '#/components/schemas/NotificationPolicyEvent'
           minItems: 1
           type: array
       required:
       - destination
-      - eventTypes
+      - events
       - name
       type: object
     NotificationPolicy:
@@ -13346,10 +13358,10 @@ components:
             emails:
             - soc@example.com
         id: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
-        eventTypes:
-        - BACKUP_JOB_FAILED
-        - RESTORE_JOB_FAILED
         enabled: true
+        events:
+        - type: BACKUP_JOB_FAILED
+        - type: RESTORE_JOB_FAILED
       properties:
         id:
           description: Notification policy ID.
@@ -13365,19 +13377,20 @@ components:
           type: boolean
         destination:
           $ref: '#/components/schemas/NotificationPolicyDestination'
-        eventTypes:
-          description: Events that trigger a notification.
+        events:
+          description: |
+            Events that trigger a notification. Each event type can appear only once.
           example:
-          - BACKUP_JOB_FAILED
-          - RESTORE_JOB_FAILED
+          - type: BACKUP_JOB_FAILED
+          - type: RESTORE_JOB_FAILED
           items:
-            $ref: '#/components/schemas/NotificationEventType'
+            $ref: '#/components/schemas/NotificationPolicyEvent'
           minItems: 1
           type: array
       required:
       - destination
       - enabled
-      - eventTypes
+      - events
       - id
       - name
       type: object
@@ -13419,10 +13432,10 @@ components:
               emails:
               - soc@example.com
           id: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
-          eventTypes:
-          - BACKUP_JOB_FAILED
-          - RESTORE_JOB_FAILED
           enabled: true
+          events:
+          - type: BACKUP_JOB_FAILED
+          - type: RESTORE_JOB_FAILED
       properties:
         notificationPolicy:
           $ref: '#/components/schemas/NotificationPolicy'
@@ -13471,10 +13484,10 @@ components:
               emails:
               - soc@example.com
           id: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
-          eventTypes:
-          - BACKUP_JOB_FAILED
-          - RESTORE_JOB_FAILED
           enabled: true
+          events:
+          - type: BACKUP_JOB_FAILED
+          - type: RESTORE_JOB_FAILED
         - name: SOC Slack alerts
           destination:
             serviceNow:
@@ -13509,10 +13522,10 @@ components:
               emails:
               - soc@example.com
           id: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
-          eventTypes:
-          - BACKUP_JOB_FAILED
-          - RESTORE_JOB_FAILED
           enabled: true
+          events:
+          - type: BACKUP_JOB_FAILED
+          - type: RESTORE_JOB_FAILED
         totalCount: 12
       properties:
         notificationPolicies:
@@ -13570,10 +13583,10 @@ components:
               emails:
               - soc@example.com
           id: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
-          eventTypes:
-          - BACKUP_JOB_FAILED
-          - RESTORE_JOB_FAILED
           enabled: true
+          events:
+          - type: BACKUP_JOB_FAILED
+          - type: RESTORE_JOB_FAILED
       properties:
         notificationPolicy:
           $ref: '#/components/schemas/NotificationPolicy'
@@ -13616,10 +13629,10 @@ components:
           email:
             emails:
             - soc@example.com
-        eventTypes:
-        - BACKUP_JOB_FAILED
-        - RESTORE_JOB_FAILED
         enabled: true
+        events:
+        - type: BACKUP_JOB_FAILED
+        - type: RESTORE_JOB_FAILED
       properties:
         name:
           description: Notification policy display name.
@@ -13632,18 +13645,19 @@ components:
           type: boolean
         destination:
           $ref: '#/components/schemas/NotificationPolicyDestination'
-        eventTypes:
-          description: Events that trigger a notification.
+        events:
+          description: |
+            Events that trigger a notification. Each event type can appear only once.
           example:
-          - BACKUP_JOB_FAILED
-          - RESTORE_JOB_FAILED
+          - type: BACKUP_JOB_FAILED
+          - type: RESTORE_JOB_FAILED
           items:
-            $ref: '#/components/schemas/NotificationEventType'
+            $ref: '#/components/schemas/NotificationPolicyEvent'
           minItems: 1
           type: array
       required:
       - destination
-      - eventTypes
+      - events
       - name
       type: object
     MPAOperationType:
@@ -13902,10 +13916,10 @@ components:
               emails:
               - soc@example.com
           id: 2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57
-          eventTypes:
-          - BACKUP_JOB_FAILED
-          - RESTORE_JOB_FAILED
           enabled: true
+          events:
+          - type: BACKUP_JOB_FAILED
+          - type: RESTORE_JOB_FAILED
         actionApprovalRequest:
           requesterEmail: requester@example.com
           resolvedTime: 2026-05-05T02:10:12Z
@@ -20591,6 +20605,7 @@ components:
       - GCP_CLOUD_SQL_RECORD_RESTORE
       - GCP_SQL_VM_RECORD_RESTORE
       - GCP_SQL_VM_PITR_RESTORE
+      - AWS_SQL_VM_DATABASE_EXPORT
       - GCP_BIGQUERY_DATASET_RESTORE
       - GCP_BIGQUERY_RECORD_RESTORE
       - GCP_BIGQUERY_NATIVE_RESTORE_DATASET
@@ -20631,6 +20646,7 @@ components:
       - GCP_SQL_VM_INSTANCE_RESTORE
       - GCP_SQL_VM_RECORD_RESTORE
       - GCP_SQL_VM_PITR_RESTORE
+      - AWS_SQL_VM_DATABASE_EXPORT
       - AWS_KEYSPACES_TABLE_RESTORE
       - AWS_KEYSPACES_RECORD_RESTORE
       - AWS_CASSANDRA_CLUSTER_RESTORE
@@ -27957,11 +27973,13 @@ components:
           example: us-east-1
           type: string
         instanceType:
-          description: Instance type to use for the restored instance.
+          description: Instance type to use for the restored instance. Required for
+            an instance restore.
           example: t3.micro
           type: string
         subnetId:
-          description: Subnet ID to associate with the restored instance.
+          description: Subnet ID to associate with the restored instance. Required
+            for an instance restore.
           example: subnet-01234567890123456
           type: string
         securityGroupIds:
@@ -28001,9 +28019,7 @@ components:
             If set to `false`, the instance remains in a stopped state.
           type: boolean
       required:
-      - instanceType
       - region
-      - subnetId
       - volumeRestoreParameters
       type: object
     AwsEc2InstanceRestoreDestination:

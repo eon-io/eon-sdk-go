@@ -26,8 +26,8 @@ type UpdateNotificationPolicyRequest struct {
 	// Whether the notification policy is enabled.
 	Enabled *bool `json:"enabled,omitempty"`
 	Destination NullableNotificationPolicyDestination `json:"destination"`
-	// Events that trigger a notification.
-	EventTypes []NotificationEventType `json:"eventTypes"`
+	// Events that trigger a notification. Each event type can appear only once. 
+	Events []NotificationPolicyEvent `json:"events"`
 }
 
 type _UpdateNotificationPolicyRequest UpdateNotificationPolicyRequest
@@ -36,13 +36,13 @@ type _UpdateNotificationPolicyRequest UpdateNotificationPolicyRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateNotificationPolicyRequest(name string, destination NullableNotificationPolicyDestination, eventTypes []NotificationEventType) *UpdateNotificationPolicyRequest {
+func NewUpdateNotificationPolicyRequest(name string, destination NullableNotificationPolicyDestination, events []NotificationPolicyEvent) *UpdateNotificationPolicyRequest {
 	this := UpdateNotificationPolicyRequest{}
 	this.Name = name
 	var enabled bool = true
 	this.Enabled = &enabled
 	this.Destination = destination
-	this.EventTypes = eventTypes
+	this.Events = events
 	return &this
 }
 
@@ -138,28 +138,28 @@ func (o *UpdateNotificationPolicyRequest) SetDestination(v NotificationPolicyDes
 	o.Destination.Set(&v)
 }
 
-// GetEventTypes returns the EventTypes field value
-func (o *UpdateNotificationPolicyRequest) GetEventTypes() []NotificationEventType {
+// GetEvents returns the Events field value
+func (o *UpdateNotificationPolicyRequest) GetEvents() []NotificationPolicyEvent {
 	if o == nil {
-		var ret []NotificationEventType
+		var ret []NotificationPolicyEvent
 		return ret
 	}
 
-	return o.EventTypes
+	return o.Events
 }
 
-// GetEventTypesOk returns a tuple with the EventTypes field value
+// GetEventsOk returns a tuple with the Events field value
 // and a boolean to check if the value has been set.
-func (o *UpdateNotificationPolicyRequest) GetEventTypesOk() ([]NotificationEventType, bool) {
+func (o *UpdateNotificationPolicyRequest) GetEventsOk() ([]NotificationPolicyEvent, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.EventTypes, true
+	return o.Events, true
 }
 
-// SetEventTypes sets field value
-func (o *UpdateNotificationPolicyRequest) SetEventTypes(v []NotificationEventType) {
-	o.EventTypes = v
+// SetEvents sets field value
+func (o *UpdateNotificationPolicyRequest) SetEvents(v []NotificationPolicyEvent) {
+	o.Events = v
 }
 
 func (o UpdateNotificationPolicyRequest) MarshalJSON() ([]byte, error) {
@@ -177,7 +177,7 @@ func (o UpdateNotificationPolicyRequest) ToMap() (map[string]interface{}, error)
 		toSerialize["enabled"] = o.Enabled
 	}
 	toSerialize["destination"] = o.Destination.Get()
-	toSerialize["eventTypes"] = o.EventTypes
+	toSerialize["events"] = o.Events
 	return toSerialize, nil
 }
 
@@ -188,7 +188,7 @@ func (o *UpdateNotificationPolicyRequest) UnmarshalJSON(data []byte) (err error)
 	requiredProperties := []string{
 		"name",
 		"destination",
-		"eventTypes",
+		"events",
 	}
 
 	allProperties := make(map[string]interface{})

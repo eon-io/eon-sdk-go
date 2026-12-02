@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **Name** | **string** | Notification policy display name. | 
 **Enabled** | Pointer to **bool** | Whether the notification policy is enabled. | [optional] [default to true]
 **Destination** | [**NullableNotificationPolicyDestination**](NotificationPolicyDestination.md) |  | 
-**EventTypes** | [**[]NotificationEventType**](NotificationEventType.md) | Events that trigger a notification. | 
+**Events** | [**[]NotificationPolicyEvent**](NotificationPolicyEvent.md) | Events that trigger a notification. Each event type can appear only once.  | 
 
 ## Methods
 
 ### NewUpdateNotificationPolicyRequest
 
-`func NewUpdateNotificationPolicyRequest(name string, destination NullableNotificationPolicyDestination, eventTypes []NotificationEventType, ) *UpdateNotificationPolicyRequest`
+`func NewUpdateNotificationPolicyRequest(name string, destination NullableNotificationPolicyDestination, events []NotificationPolicyEvent, ) *UpdateNotificationPolicyRequest`
 
 NewUpdateNotificationPolicyRequest instantiates a new UpdateNotificationPolicyRequest object
 This constructor will assign default values to properties that have it defined,
@@ -103,24 +103,24 @@ SetDestination sets Destination field to given value.
 `func (o *UpdateNotificationPolicyRequest) UnsetDestination()`
 
 UnsetDestination ensures that no value is present for Destination, not even an explicit nil
-### GetEventTypes
+### GetEvents
 
-`func (o *UpdateNotificationPolicyRequest) GetEventTypes() []NotificationEventType`
+`func (o *UpdateNotificationPolicyRequest) GetEvents() []NotificationPolicyEvent`
 
-GetEventTypes returns the EventTypes field if non-nil, zero value otherwise.
+GetEvents returns the Events field if non-nil, zero value otherwise.
 
-### GetEventTypesOk
+### GetEventsOk
 
-`func (o *UpdateNotificationPolicyRequest) GetEventTypesOk() (*[]NotificationEventType, bool)`
+`func (o *UpdateNotificationPolicyRequest) GetEventsOk() (*[]NotificationPolicyEvent, bool)`
 
-GetEventTypesOk returns a tuple with the EventTypes field if it's non-nil, zero value otherwise
+GetEventsOk returns a tuple with the Events field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetEventTypes
+### SetEvents
 
-`func (o *UpdateNotificationPolicyRequest) SetEventTypes(v []NotificationEventType)`
+`func (o *UpdateNotificationPolicyRequest) SetEvents(v []NotificationPolicyEvent)`
 
-SetEventTypes sets EventTypes field to given value.
+SetEvents sets Events field to given value.
 
 
 

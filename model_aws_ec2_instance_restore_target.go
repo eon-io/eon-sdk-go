@@ -23,10 +23,10 @@ var _ MappedNullable = &AwsEc2InstanceRestoreTarget{}
 type AwsEc2InstanceRestoreTarget struct {
 	// Region to restore the instance to.
 	Region string `json:"region"`
-	// Instance type to use for the restored instance.
-	InstanceType string `json:"instanceType"`
-	// Subnet ID to associate with the restored instance.
-	SubnetId string `json:"subnetId"`
+	// Instance type to use for the restored instance. Required for an instance restore.
+	InstanceType *string `json:"instanceType,omitempty"`
+	// Subnet ID to associate with the restored instance. Required for an instance restore.
+	SubnetId *string `json:"subnetId,omitempty"`
 	// List of security group IDs to associate with the restored instance.
 	SecurityGroupIds []string `json:"securityGroupIds,omitempty"`
 	// Primary private IPv4 address for the restored instance. Must fall within the selected subnet's CIDR range. Omit to let AWS auto-assign an address. 
@@ -46,11 +46,9 @@ type _AwsEc2InstanceRestoreTarget AwsEc2InstanceRestoreTarget
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAwsEc2InstanceRestoreTarget(region string, instanceType string, subnetId string, volumeRestoreParameters []RestoreInstanceVolumeInput) *AwsEc2InstanceRestoreTarget {
+func NewAwsEc2InstanceRestoreTarget(region string, volumeRestoreParameters []RestoreInstanceVolumeInput) *AwsEc2InstanceRestoreTarget {
 	this := AwsEc2InstanceRestoreTarget{}
 	this.Region = region
-	this.InstanceType = instanceType
-	this.SubnetId = subnetId
 	this.VolumeRestoreParameters = volumeRestoreParameters
 	var startInstanceAfterRestore bool = true
 	this.StartInstanceAfterRestore = &startInstanceAfterRestore
@@ -91,52 +89,68 @@ func (o *AwsEc2InstanceRestoreTarget) SetRegion(v string) {
 	o.Region = v
 }
 
-// GetInstanceType returns the InstanceType field value
+// GetInstanceType returns the InstanceType field value if set, zero value otherwise.
 func (o *AwsEc2InstanceRestoreTarget) GetInstanceType() string {
-	if o == nil {
+	if o == nil || IsNil(o.InstanceType) {
 		var ret string
 		return ret
 	}
-
-	return o.InstanceType
+	return *o.InstanceType
 }
 
-// GetInstanceTypeOk returns a tuple with the InstanceType field value
+// GetInstanceTypeOk returns a tuple with the InstanceType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AwsEc2InstanceRestoreTarget) GetInstanceTypeOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.InstanceType) {
 		return nil, false
 	}
-	return &o.InstanceType, true
+	return o.InstanceType, true
 }
 
-// SetInstanceType sets field value
+// HasInstanceType returns a boolean if a field has been set.
+func (o *AwsEc2InstanceRestoreTarget) HasInstanceType() bool {
+	if o != nil && !IsNil(o.InstanceType) {
+		return true
+	}
+
+	return false
+}
+
+// SetInstanceType gets a reference to the given string and assigns it to the InstanceType field.
 func (o *AwsEc2InstanceRestoreTarget) SetInstanceType(v string) {
-	o.InstanceType = v
+	o.InstanceType = &v
 }
 
-// GetSubnetId returns the SubnetId field value
+// GetSubnetId returns the SubnetId field value if set, zero value otherwise.
 func (o *AwsEc2InstanceRestoreTarget) GetSubnetId() string {
-	if o == nil {
+	if o == nil || IsNil(o.SubnetId) {
 		var ret string
 		return ret
 	}
-
-	return o.SubnetId
+	return *o.SubnetId
 }
 
-// GetSubnetIdOk returns a tuple with the SubnetId field value
+// GetSubnetIdOk returns a tuple with the SubnetId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AwsEc2InstanceRestoreTarget) GetSubnetIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SubnetId) {
 		return nil, false
 	}
-	return &o.SubnetId, true
+	return o.SubnetId, true
 }
 
-// SetSubnetId sets field value
+// HasSubnetId returns a boolean if a field has been set.
+func (o *AwsEc2InstanceRestoreTarget) HasSubnetId() bool {
+	if o != nil && !IsNil(o.SubnetId) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubnetId gets a reference to the given string and assigns it to the SubnetId field.
 func (o *AwsEc2InstanceRestoreTarget) SetSubnetId(v string) {
-	o.SubnetId = v
+	o.SubnetId = &v
 }
 
 // GetSecurityGroupIds returns the SecurityGroupIds field value if set, zero value otherwise.
@@ -334,8 +348,12 @@ func (o AwsEc2InstanceRestoreTarget) MarshalJSON() ([]byte, error) {
 func (o AwsEc2InstanceRestoreTarget) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["region"] = o.Region
-	toSerialize["instanceType"] = o.InstanceType
-	toSerialize["subnetId"] = o.SubnetId
+	if !IsNil(o.InstanceType) {
+		toSerialize["instanceType"] = o.InstanceType
+	}
+	if !IsNil(o.SubnetId) {
+		toSerialize["subnetId"] = o.SubnetId
+	}
 	if !IsNil(o.SecurityGroupIds) {
 		toSerialize["securityGroupIds"] = o.SecurityGroupIds
 	}
@@ -361,8 +379,6 @@ func (o *AwsEc2InstanceRestoreTarget) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"region",
-		"instanceType",
-		"subnetId",
 		"volumeRestoreParameters",
 	}
 

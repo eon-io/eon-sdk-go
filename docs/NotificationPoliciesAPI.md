@@ -35,7 +35,7 @@ import (
 
 func main() {
 	projectId := "6b3ea428-f6a4-5bb5-8fb2-e4d5d2d920ce" // string | ID of the project whose notification policies you want to create. You can get your project ID from the [API Credentials](https://console.eon.io/global-management/api-credentials) page in your global management console. 
-	createNotificationPolicyRequest := *openapiclient.NewCreateNotificationPolicyRequest("SOC Slack alerts", "TODO", []openapiclient.NotificationEventType{openapiclient.NotificationEventType("BACKUP_JOB_FAILED")}) // CreateNotificationPolicyRequest | 
+	createNotificationPolicyRequest := *openapiclient.NewCreateNotificationPolicyRequest("SOC Slack alerts", "TODO", []openapiclient.NotificationPolicyEvent{*openapiclient.NewNotificationPolicyEvent(openapiclient.NotificationEventType("BACKUP_JOB_FAILED"))}) // CreateNotificationPolicyRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -405,7 +405,7 @@ import (
 func main() {
 	projectId := "6b3ea428-f6a4-5bb5-8fb2-e4d5d2d920ce" // string | ID of the project whose notification policies you want to update. You can get your project ID from the [API Credentials](https://console.eon.io/global-management/api-credentials) page in your global management console. 
 	notificationPolicyId := "2c7f3a9e-5b1d-4e8f-a6c2-9d0b1e3f4a57" // string | ID of the notification policy to update.
-	updateNotificationPolicyRequest := *openapiclient.NewUpdateNotificationPolicyRequest("SOC Slack alerts", "TODO", []openapiclient.NotificationEventType{openapiclient.NotificationEventType("BACKUP_JOB_FAILED")}) // UpdateNotificationPolicyRequest | 
+	updateNotificationPolicyRequest := *openapiclient.NewUpdateNotificationPolicyRequest("SOC Slack alerts", "TODO", []openapiclient.NotificationPolicyEvent{*openapiclient.NewNotificationPolicyEvent(openapiclient.NotificationEventType("BACKUP_JOB_FAILED"))}) // UpdateNotificationPolicyRequest | 
 	xActionApprovalRequestId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | ID of an approved action request. Applicable only when the method is protected by an action approval policy and the action request has been approved.&nbsp;   When used, the current API request must match the original request parameters. The approved action request can be executed only by the original requester.  (optional)
 
 	configuration := openapiclient.NewConfiguration()

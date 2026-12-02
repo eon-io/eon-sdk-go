@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Region** | **string** | Region to restore the instance to. | 
-**InstanceType** | **string** | Instance type to use for the restored instance. | 
-**SubnetId** | **string** | Subnet ID to associate with the restored instance. | 
+**InstanceType** | Pointer to **string** | Instance type to use for the restored instance. Required for an instance restore. | [optional] 
+**SubnetId** | Pointer to **string** | Subnet ID to associate with the restored instance. Required for an instance restore. | [optional] 
 **SecurityGroupIds** | Pointer to **[]string** | List of security group IDs to associate with the restored instance. | [optional] 
 **PrivateIpAddress** | Pointer to **string** | Primary private IPv4 address for the restored instance. Must fall within the selected subnet&#39;s CIDR range. Omit to let AWS auto-assign an address.  | [optional] 
 **RestoreServerNetworkParams** | Pointer to [**AwsRestoreServerNetworkParams**](AwsRestoreServerNetworkParams.md) |  | [optional] 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewAwsEc2InstanceRestoreTarget
 
-`func NewAwsEc2InstanceRestoreTarget(region string, instanceType string, subnetId string, volumeRestoreParameters []RestoreInstanceVolumeInput, ) *AwsEc2InstanceRestoreTarget`
+`func NewAwsEc2InstanceRestoreTarget(region string, volumeRestoreParameters []RestoreInstanceVolumeInput, ) *AwsEc2InstanceRestoreTarget`
 
 NewAwsEc2InstanceRestoreTarget instantiates a new AwsEc2InstanceRestoreTarget object
 This constructor will assign default values to properties that have it defined,
@@ -72,6 +72,11 @@ and a boolean to check if the value has been set.
 
 SetInstanceType sets InstanceType field to given value.
 
+### HasInstanceType
+
+`func (o *AwsEc2InstanceRestoreTarget) HasInstanceType() bool`
+
+HasInstanceType returns a boolean if a field has been set.
 
 ### GetSubnetId
 
@@ -92,6 +97,11 @@ and a boolean to check if the value has been set.
 
 SetSubnetId sets SubnetId field to given value.
 
+### HasSubnetId
+
+`func (o *AwsEc2InstanceRestoreTarget) HasSubnetId() bool`
+
+HasSubnetId returns a boolean if a field has been set.
 
 ### GetSecurityGroupIds
 
