@@ -84,6 +84,7 @@ const (
 	SAAS_BACKUP_SCOPE_MANAGE PermissionType = "saas_backup_scope.manage"
 	SAAS_MAIL_SEARCH PermissionType = "saas_mail.search"
 	SAAS_CONTACTS_SEARCH PermissionType = "saas_contacts.search"
+	SAAS_CALENDAR_SEARCH PermissionType = "saas_calendar.search"
 	SAAS_USER_DRIVE_SEARCH PermissionType = "saas_user_drive.search"
 	SAAS_GROUP_DATA_SEARCH PermissionType = "saas_group_data.search"
 	SAAS_SHARED_DRIVE_SEARCH PermissionType = "saas_shared_drive.search"
@@ -198,6 +199,7 @@ var AllowedPermissionTypeEnumValues = []PermissionType{
 	"saas_backup_scope.manage",
 	"saas_mail.search",
 	"saas_contacts.search",
+	"saas_calendar.search",
 	"saas_user_drive.search",
 	"saas_group_data.search",
 	"saas_shared_drive.search",

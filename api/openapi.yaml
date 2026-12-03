@@ -14062,6 +14062,7 @@ components:
       - saas_backup_scope.manage
       - saas_mail.search
       - saas_contacts.search
+      - saas_calendar.search
       - saas_user_drive.search
       - saas_group_data.search
       - saas_shared_drive.search
@@ -14133,6 +14134,7 @@ components:
       - saas_backup_scope.manage
       - saas_mail.search
       - saas_contacts.search
+      - saas_calendar.search
       - saas_user_drive.search
       - saas_group_data.search
       - saas_shared_drive.search

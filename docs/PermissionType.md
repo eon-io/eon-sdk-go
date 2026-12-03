@@ -131,6 +131,8 @@
 
 * `SAAS_CONTACTS_SEARCH` (value: `"saas_contacts.search"`)
 
+* `SAAS_CALENDAR_SEARCH` (value: `"saas_calendar.search"`)
+
 * `SAAS_USER_DRIVE_SEARCH` (value: `"saas_user_drive.search"`)
 
 * `SAAS_GROUP_DATA_SEARCH` (value: `"saas_group_data.search"`)
