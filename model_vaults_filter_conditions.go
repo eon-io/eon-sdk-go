@@ -24,7 +24,9 @@ type VaultsFilterConditions struct {
 	Region *VaultRegionFilters `json:"region,omitempty"`
 	Status *VaultStatusFilters `json:"status,omitempty"`
 	VaultType *VaultTypeFilters `json:"vaultType,omitempty"`
+	// Deprecated
 	Labels *VaultLabelFilters `json:"labels,omitempty"`
+	Tags NullableTagFilters `json:"tags,omitempty"`
 }
 
 // NewVaultsFilterConditions instantiates a new VaultsFilterConditions object
@@ -205,6 +207,7 @@ func (o *VaultsFilterConditions) SetVaultType(v VaultTypeFilters) {
 }
 
 // GetLabels returns the Labels field value if set, zero value otherwise.
+// Deprecated
 func (o *VaultsFilterConditions) GetLabels() VaultLabelFilters {
 	if o == nil || IsNil(o.Labels) {
 		var ret VaultLabelFilters
@@ -215,6 +218,7 @@ func (o *VaultsFilterConditions) GetLabels() VaultLabelFilters {
 
 // GetLabelsOk returns a tuple with the Labels field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *VaultsFilterConditions) GetLabelsOk() (*VaultLabelFilters, bool) {
 	if o == nil || IsNil(o.Labels) {
 		return nil, false
@@ -232,8 +236,51 @@ func (o *VaultsFilterConditions) HasLabels() bool {
 }
 
 // SetLabels gets a reference to the given VaultLabelFilters and assigns it to the Labels field.
+// Deprecated
 func (o *VaultsFilterConditions) SetLabels(v VaultLabelFilters) {
 	o.Labels = &v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *VaultsFilterConditions) GetTags() TagFilters {
+	if o == nil || IsNil(o.Tags.Get()) {
+		var ret TagFilters
+		return ret
+	}
+	return *o.Tags.Get()
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *VaultsFilterConditions) GetTagsOk() (*TagFilters, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Tags.Get(), o.Tags.IsSet()
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *VaultsFilterConditions) HasTags() bool {
+	if o != nil && o.Tags.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given NullableTagFilters and assigns it to the Tags field.
+func (o *VaultsFilterConditions) SetTags(v TagFilters) {
+	o.Tags.Set(&v)
+}
+// SetTagsNil sets the value for Tags to be an explicit nil
+func (o *VaultsFilterConditions) SetTagsNil() {
+	o.Tags.Set(nil)
+}
+
+// UnsetTags ensures that no value is present for Tags, not even an explicit nil
+func (o *VaultsFilterConditions) UnsetTags() {
+	o.Tags.Unset()
 }
 
 func (o VaultsFilterConditions) MarshalJSON() ([]byte, error) {
@@ -263,6 +310,9 @@ func (o VaultsFilterConditions) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Labels) {
 		toSerialize["labels"] = o.Labels
+	}
+	if o.Tags.IsSet() {
+		toSerialize["tags"] = o.Tags.Get()
 	}
 	return toSerialize, nil
 }

@@ -20264,8 +20264,11 @@ components:
           a new one.
         status: ACTIVE
         labels:
-        - platform
-        - cost-center 1234
+        - cost-center
+        - team
+        tags:
+          team: platform
+          cost-center: "1234"
       properties:
         id:
           description: Vault ID.
@@ -20308,15 +20311,31 @@ components:
           type: string
           x-internal: false
         labels:
+          deprecated: true
           description: |
-            List of labels for filtering and searching for vaults.
-            Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
+            Deprecated: use `tags`.
+            The keys of `tags`, sorted.
           example:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
           items:
             type: string
           type: array
+          x-internal: false
+        tags:
+          additionalProperties:
+            maxLength: 256
+            type: string
+          description: |
+            Key-value metadata for filtering and searching for vaults.
+            Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
+            Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`.
+            Values can be empty and are up to 256 characters.
+          example:
+            team: platform
+            cost-center: "1234"
+          maxProperties: 50
+          type: object
           x-internal: false
       required:
       - id
@@ -20372,8 +20391,11 @@ components:
             and create a new one.
           status: ACTIVE
           labels:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
+          tags:
+            team: platform
+            cost-center: "1234"
         backupType: AWS_EC2_BACKUP
       properties:
         jobExecutionDetails:
@@ -20437,8 +20459,11 @@ components:
               this vault and create a new one.
             status: ACTIVE
             labels:
-            - platform
-            - cost-center 1234
+            - cost-center
+            - team
+            tags:
+              team: platform
+              cost-center: "1234"
           backupType: AWS_EC2_BACKUP
         - resourceDetails:
             providerResourceId: db-IPQ7PQ3Q7UMA2LIGOOSUV3B5XU
@@ -20483,8 +20508,11 @@ components:
               this vault and create a new one.
             status: ACTIVE
             labels:
-            - platform
-            - cost-center 1234
+            - cost-center
+            - team
+            tags:
+              team: platform
+              cost-center: "1234"
           backupType: AWS_EC2_BACKUP
         totalCount: 2347
       properties:
@@ -20553,8 +20581,11 @@ components:
               this vault and create a new one.
             status: ACTIVE
             labels:
-            - platform
-            - cost-center 1234
+            - cost-center
+            - team
+            tags:
+              team: platform
+              cost-center: "1234"
           backupType: AWS_EC2_BACKUP
       properties:
         job:
@@ -21041,8 +21072,11 @@ components:
             and create a new one.
           status: ACTIVE
           labels:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
+          tags:
+            team: platform
+            cost-center: "1234"
       properties:
         jobExecutionDetails:
           $ref: '#/components/schemas/JobExecutionDetails'
@@ -21127,8 +21161,11 @@ components:
               this vault and create a new one.
             status: ACTIVE
             labels:
-            - platform
-            - cost-center 1234
+            - cost-center
+            - team
+            tags:
+              team: platform
+              cost-center: "1234"
         - restoreType: AWS_EC2_INSTANCE_RESTORE
           destinationDetails:
             restoreAccountId: 146586e8-f69a-5148-9d7b-7c3a6b006048
@@ -21191,8 +21228,11 @@ components:
               this vault and create a new one.
             status: ACTIVE
             labels:
-            - platform
-            - cost-center 1234
+            - cost-center
+            - team
+            tags:
+              team: platform
+              cost-center: "1234"
         totalCount: 188
       properties:
         jobs:
@@ -21279,8 +21319,11 @@ components:
               this vault and create a new one.
             status: ACTIVE
             labels:
-            - platform
-            - cost-center 1234
+            - cost-center
+            - team
+            tags:
+              team: platform
+              cost-center: "1234"
       properties:
         job:
           $ref: '#/components/schemas/RestoreJob'
@@ -23868,8 +23911,11 @@ components:
           - db-FE4MOD3UCIYIQKXF3UVTCB55FA
         enabled: true
         labels:
-        - platform
-        - cost-center 1234
+        - cost-center
+        - team
+        tags:
+          team: platform
+          cost-center: "1234"
       properties:
         name:
           description: Backup policy display name.
@@ -23885,15 +23931,32 @@ components:
         backupPlan:
           $ref: '#/components/schemas/BackupPolicyPlan'
         labels:
+          deprecated: true
           description: |
-            List of labels for filtering and searching for backup policies.
-            Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
+            Deprecated: use `tags`.
+            Tag keys to set, each with an empty value.
+            You can't set both `labels` and `tags`.
           example:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
           items:
             type: string
           type: array
+          x-internal: false
+        tags:
+          additionalProperties:
+            maxLength: 256
+            type: string
+          description: |
+            Key-value metadata for filtering and searching for backup policies.
+            Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
+            Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`.
+            Values can be empty and are up to 256 characters.
+          example:
+            team: platform
+            cost-center: "1234"
+          maxProperties: 50
+          type: object
           x-internal: false
       required:
       - backupPlan
@@ -24259,8 +24322,11 @@ components:
           - db-FE4MOD3UCIYIQKXF3UVTCB55FA
         enabled: true
         labels:
-        - platform
-        - cost-center 1234
+        - cost-center
+        - team
+        tags:
+          team: platform
+          cost-center: "1234"
       properties:
         id:
           description: Backup policy ID.
@@ -24279,15 +24345,31 @@ components:
         backupPlan:
           $ref: '#/components/schemas/BackupPolicyPlan'
         labels:
+          deprecated: true
           description: |
-            List of labels for filtering and searching for backup policies.
-            Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
+            Deprecated: use `tags`.
+            The keys of `tags`, sorted.
           example:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
           items:
             type: string
           type: array
+          x-internal: false
+        tags:
+          additionalProperties:
+            maxLength: 256
+            type: string
+          description: |
+            Key-value metadata for filtering and searching for backup policies.
+            Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
+            Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`.
+            Values can be empty and are up to 256 characters.
+          example:
+            team: platform
+            cost-center: "1234"
+          maxProperties: 50
+          type: object
           x-internal: false
       required:
       - backupPlan
@@ -24656,8 +24738,11 @@ components:
             - db-FE4MOD3UCIYIQKXF3UVTCB55FA
           enabled: true
           labels:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
+          tags:
+            team: platform
+            cost-center: "1234"
         actionApprovalRequest:
           requesterEmail: requester@example.com
           resolvedTime: 2026-05-05T02:10:12Z
@@ -24692,6 +24777,7 @@ components:
       type: object
     BackupPolicyLabelFilters:
       additionalProperties: false
+      deprecated: true
       description: |
         Filter conditions for the `labels` list.
         Labels are matched as exact strings.
@@ -24724,6 +24810,67 @@ components:
             type: string
           type: array
       type: object
+    TagFilterItem:
+      additionalProperties: false
+      description: |
+        A tag to match.
+        Without `value`, matches any tag with this key, whatever its value.
+        With `value`, matches only when the key holds exactly this value. An empty string matches an empty value.
+      properties:
+        key:
+          description: "Tag key, matched exactly. A key that contains `=` can be matched\
+            \ only without `value`."
+          example: team
+          minLength: 1
+          type: string
+        value:
+          description: "Tag value, matched exactly. Omit, or set to null, to match\
+            \ any value of the key."
+          example: platform
+          nullable: true
+          type: string
+      required:
+      - key
+      type: object
+      x-nullable: true
+    TagFilters:
+      additionalProperties: false
+      description: |
+        Filter conditions for the `tags` object.
+        If you set more than one operator, an item must satisfy all of them.
+        An item with no tags fails `containsAnyOf` and passes `containsNoneOf`.
+      example:
+        containsNoneOf:
+        - key: environment
+          value: test
+        containsAnyOf:
+        - key: team
+          value: platform
+        - key: cost-center
+      properties:
+        containsAnyOf:
+          description: Matches if the item has at least one of these tags.
+          example:
+          - key: team
+            value: platform
+          - key: cost-center
+          items:
+            $ref: '#/components/schemas/TagFilterItem'
+          maxItems: 50
+          minItems: 1
+          type: array
+        containsNoneOf:
+          description: Matches if the item has none of these tags.
+          example:
+          - key: environment
+            value: test
+          items:
+            $ref: '#/components/schemas/TagFilterItem'
+          maxItems: 50
+          minItems: 1
+          type: array
+      type: object
+      x-nullable: true
     BackupPolicyFilterConditions:
       additionalProperties: false
       description: |
@@ -24740,9 +24887,19 @@ components:
           containsAnyOf:
           - containsAnyOf
           - containsAnyOf
+        tags:
+          containsNoneOf:
+          - key: environment
+            value: test
+          containsAnyOf:
+          - key: team
+            value: platform
+          - key: cost-center
       properties:
         labels:
           $ref: '#/components/schemas/BackupPolicyLabelFilters'
+        tags:
+          $ref: '#/components/schemas/TagFilters'
       type: object
     ListBackupPoliciesRequest:
       example:
@@ -24757,6 +24914,14 @@ components:
             containsAnyOf:
             - containsAnyOf
             - containsAnyOf
+          tags:
+            containsNoneOf:
+            - key: environment
+              value: test
+            containsAnyOf:
+            - key: team
+              value: platform
+            - key: cost-center
       properties:
         filters:
           $ref: '#/components/schemas/BackupPolicyFilterConditions'
@@ -25122,8 +25287,11 @@ components:
             - db-FE4MOD3UCIYIQKXF3UVTCB55FA
           enabled: true
           labels:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
+          tags:
+            team: platform
+            cost-center: "1234"
         - name: Production with PII
           backupPlan:
             backupPolicyType: STANDARD
@@ -25481,8 +25649,11 @@ components:
             - db-FE4MOD3UCIYIQKXF3UVTCB55FA
           enabled: true
           labels:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
+          tags:
+            team: platform
+            cost-center: "1234"
         totalCount: 2347
       properties:
         backupPolicies:
@@ -25860,8 +26031,11 @@ components:
             - db-FE4MOD3UCIYIQKXF3UVTCB55FA
           enabled: true
           labels:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
+          tags:
+            team: platform
+            cost-center: "1234"
       properties:
         backupPolicy:
           $ref: '#/components/schemas/BackupPolicy'
@@ -26226,8 +26400,11 @@ components:
           - db-FE4MOD3UCIYIQKXF3UVTCB55FA
         enabled: true
         labels:
-        - platform
-        - cost-center 1234
+        - cost-center
+        - team
+        tags:
+          team: platform
+          cost-center: "1234"
       properties:
         name:
           description: Backup policy display name.
@@ -26243,15 +26420,33 @@ components:
         backupPlan:
           $ref: '#/components/schemas/BackupPolicyPlan'
         labels:
+          deprecated: true
           description: |
-            List of labels for filtering and searching for backup policies.
-            Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
+            Deprecated: use `tags`.
+            Tag keys to set. Keys the policy already has keep their values, new keys get an empty value, and other keys are removed.
+            You can't set both `labels` and `tags`.
           example:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
           items:
             type: string
           type: array
+          x-internal: false
+        tags:
+          additionalProperties:
+            maxLength: 256
+            type: string
+          description: |
+            Key-value metadata for filtering and searching for backup policies.
+            Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
+            Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`.
+            Values can be empty and are up to 256 characters.
+            Replaces the policy's tags. If you omit both `tags` and `labels`, the policy's tags are removed.
+          example:
+            team: platform
+            cost-center: "1234"
+          maxProperties: 50
+          type: object
           x-internal: false
       required:
       - backupPlan
@@ -26618,8 +26813,11 @@ components:
             - db-FE4MOD3UCIYIQKXF3UVTCB55FA
           enabled: true
           labels:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
+          tags:
+            team: platform
+            cost-center: "1234"
         actionApprovalRequest:
           requesterEmail: requester@example.com
           resolvedTime: 2026-05-05T02:10:12Z
@@ -26690,8 +26888,11 @@ components:
             encryptionKey: arn:aws:kms:us-east-1:123456789012:key/4692190d-ae52-56fe-9937-6aa2c4e3df62
         region: eu-central-1
         labels:
-        - platform
-        - cost-center 1234
+        - cost-center
+        - team
+        tags:
+          team: platform
+          cost-center: "1234"
       properties:
         name:
           description: Vault display name.
@@ -26704,15 +26905,32 @@ components:
         vaultAttributes:
           $ref: '#/components/schemas/VaultProviderAttributesInput'
         labels:
+          deprecated: true
           description: |
-            List of labels for filtering and searching for vaults.
-            Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
+            Deprecated: use `tags`.
+            Tag keys to set, each with an empty value.
+            You can't set both `labels` and `tags`.
           example:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
           items:
             type: string
           type: array
+          x-internal: false
+        tags:
+          additionalProperties:
+            maxLength: 256
+            type: string
+          description: |
+            Key-value metadata for filtering and searching for vaults.
+            Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
+            Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`.
+            Values can be empty and are up to 256 characters.
+          example:
+            team: platform
+            cost-center: "1234"
+          maxProperties: 50
+          type: object
           x-internal: false
       required:
       - name
@@ -26739,8 +26957,11 @@ components:
             and create a new one.
           status: ACTIVE
           labels:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
+          tags:
+            team: platform
+            cost-center: "1234"
       properties:
         vault:
           $ref: '#/components/schemas/BackupVault'
@@ -26767,8 +26988,11 @@ components:
             and create a new one.
           status: ACTIVE
           labels:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
+          tags:
+            team: platform
+            cost-center: "1234"
       properties:
         vault:
           $ref: '#/components/schemas/BackupVault'
@@ -26779,23 +27003,44 @@ components:
       example:
         name: My new vault name
         labels:
-        - platform
-        - cost-center 1234
+        - cost-center
+        - team
+        tags:
+          team: platform
+          cost-center: "1234"
       properties:
         name:
           description: Vault display name.
           example: My new vault name
           type: string
         labels:
+          deprecated: true
           description: |
-            List of labels for filtering and searching for vaults.
-            Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
+            Deprecated: use `tags`.
+            Tag keys to set. Keys the vault already has keep their values, new keys get an empty value, and other keys are removed.
+            You can't set both `labels` and `tags`.
           example:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
           items:
             type: string
           type: array
+          x-internal: false
+        tags:
+          additionalProperties:
+            maxLength: 256
+            type: string
+          description: |
+            Key-value metadata for filtering and searching for vaults.
+            Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
+            Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`.
+            Values can be empty and are up to 256 characters.
+            Omit to keep the vault's tags. To remove all tags, send an empty object.
+          example:
+            team: platform
+            cost-center: "1234"
+          maxProperties: 50
+          type: object
           x-internal: false
       required:
       - name
@@ -26820,8 +27065,11 @@ components:
             and create a new one.
           status: ACTIVE
           labels:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
+          tags:
+            team: platform
+            cost-center: "1234"
       properties:
         vault:
           $ref: '#/components/schemas/BackupVault'
@@ -26927,6 +27175,7 @@ components:
       type: object
     VaultLabelFilters:
       additionalProperties: false
+      deprecated: true
       description: |
         Filter conditions for the `labels` list.
         Labels are matched as exact strings.
@@ -27000,6 +27249,14 @@ components:
           containsAnyOf:
           - containsAnyOf
           - containsAnyOf
+        tags:
+          containsNoneOf:
+          - key: environment
+            value: test
+          containsAnyOf:
+          - key: team
+            value: platform
+          - key: cost-center
       properties:
         name:
           $ref: '#/components/schemas/FreeTextFilters'
@@ -27013,6 +27270,8 @@ components:
           $ref: '#/components/schemas/VaultTypeFilters'
         labels:
           $ref: '#/components/schemas/VaultLabelFilters'
+        tags:
+          $ref: '#/components/schemas/TagFilters'
       type: object
     ListVaultsRequest:
       example:
@@ -27052,6 +27311,14 @@ components:
             containsAnyOf:
             - containsAnyOf
             - containsAnyOf
+          tags:
+            containsNoneOf:
+            - key: environment
+              value: test
+            containsAnyOf:
+            - key: team
+              value: platform
+            - key: cost-center
       properties:
         filters:
           $ref: '#/components/schemas/VaultsFilterConditions'
@@ -27077,8 +27344,11 @@ components:
             and create a new one.
           status: ACTIVE
           labels:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
+          tags:
+            team: platform
+            cost-center: "1234"
         - creationFailureReason: ACCESS_DENIED
           providerAccountId: "123412341234"
           name: AWS US East 1
@@ -27096,8 +27366,11 @@ components:
             and create a new one.
           status: ACTIVE
           labels:
-          - platform
-          - cost-center 1234
+          - cost-center
+          - team
+          tags:
+            team: platform
+            cost-center: "1234"
         totalCount: 188
       properties:
         vaults:

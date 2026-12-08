@@ -19,7 +19,9 @@ var _ MappedNullable = &BackupPolicyFilterConditions{}
 
 // BackupPolicyFilterConditions Filter conditions. If omitted, no filtering is applied. 
 type BackupPolicyFilterConditions struct {
+	// Deprecated
 	Labels *BackupPolicyLabelFilters `json:"labels,omitempty"`
+	Tags NullableTagFilters `json:"tags,omitempty"`
 }
 
 // NewBackupPolicyFilterConditions instantiates a new BackupPolicyFilterConditions object
@@ -40,6 +42,7 @@ func NewBackupPolicyFilterConditionsWithDefaults() *BackupPolicyFilterConditions
 }
 
 // GetLabels returns the Labels field value if set, zero value otherwise.
+// Deprecated
 func (o *BackupPolicyFilterConditions) GetLabels() BackupPolicyLabelFilters {
 	if o == nil || IsNil(o.Labels) {
 		var ret BackupPolicyLabelFilters
@@ -50,6 +53,7 @@ func (o *BackupPolicyFilterConditions) GetLabels() BackupPolicyLabelFilters {
 
 // GetLabelsOk returns a tuple with the Labels field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *BackupPolicyFilterConditions) GetLabelsOk() (*BackupPolicyLabelFilters, bool) {
 	if o == nil || IsNil(o.Labels) {
 		return nil, false
@@ -67,8 +71,51 @@ func (o *BackupPolicyFilterConditions) HasLabels() bool {
 }
 
 // SetLabels gets a reference to the given BackupPolicyLabelFilters and assigns it to the Labels field.
+// Deprecated
 func (o *BackupPolicyFilterConditions) SetLabels(v BackupPolicyLabelFilters) {
 	o.Labels = &v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BackupPolicyFilterConditions) GetTags() TagFilters {
+	if o == nil || IsNil(o.Tags.Get()) {
+		var ret TagFilters
+		return ret
+	}
+	return *o.Tags.Get()
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BackupPolicyFilterConditions) GetTagsOk() (*TagFilters, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Tags.Get(), o.Tags.IsSet()
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *BackupPolicyFilterConditions) HasTags() bool {
+	if o != nil && o.Tags.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given NullableTagFilters and assigns it to the Tags field.
+func (o *BackupPolicyFilterConditions) SetTags(v TagFilters) {
+	o.Tags.Set(&v)
+}
+// SetTagsNil sets the value for Tags to be an explicit nil
+func (o *BackupPolicyFilterConditions) SetTagsNil() {
+	o.Tags.Set(nil)
+}
+
+// UnsetTags ensures that no value is present for Tags, not even an explicit nil
+func (o *BackupPolicyFilterConditions) UnsetTags() {
+	o.Tags.Unset()
 }
 
 func (o BackupPolicyFilterConditions) MarshalJSON() ([]byte, error) {
@@ -83,6 +130,9 @@ func (o BackupPolicyFilterConditions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Labels) {
 		toSerialize["labels"] = o.Labels
+	}
+	if o.Tags.IsSet() {
+		toSerialize["tags"] = o.Tags.Get()
 	}
 	return toSerialize, nil
 }

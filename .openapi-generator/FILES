@@ -506,6 +506,8 @@ docs/SubnetConfig.md
 docs/SubnetFilters.md
 docs/SubnetPerAvailabilityZone.md
 docs/SubnetsCondition.md
+docs/TagFilterItem.md
+docs/TagFilters.md
 docs/TagKeyValue.md
 docs/TagKeyValuesCondition.md
 docs/TagKeyValuesFilters.md
@@ -1128,6 +1130,8 @@ model_subnet_config.go
 model_subnet_filters.go
 model_subnet_per_availability_zone.go
 model_subnets_condition.go
+model_tag_filter_item.go
+model_tag_filters.go
 model_tag_key_value.go
 model_tag_key_values_condition.go
 model_tag_key_values_filters.go

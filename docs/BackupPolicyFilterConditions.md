@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Labels** | Pointer to [**BackupPolicyLabelFilters**](BackupPolicyLabelFilters.md) |  | [optional] 
+**Tags** | Pointer to [**NullableTagFilters**](TagFilters.md) |  | [optional] 
 
 ## Methods
 
@@ -50,6 +51,41 @@ SetLabels sets Labels field to given value.
 
 HasLabels returns a boolean if a field has been set.
 
+### GetTags
+
+`func (o *BackupPolicyFilterConditions) GetTags() TagFilters`
+
+GetTags returns the Tags field if non-nil, zero value otherwise.
+
+### GetTagsOk
+
+`func (o *BackupPolicyFilterConditions) GetTagsOk() (*TagFilters, bool)`
+
+GetTagsOk returns a tuple with the Tags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTags
+
+`func (o *BackupPolicyFilterConditions) SetTags(v TagFilters)`
+
+SetTags sets Tags field to given value.
+
+### HasTags
+
+`func (o *BackupPolicyFilterConditions) HasTags() bool`
+
+HasTags returns a boolean if a field has been set.
+
+### SetTagsNil
+
+`func (o *BackupPolicyFilterConditions) SetTagsNil(b bool)`
+
+ SetTagsNil sets the value for Tags to be an explicit nil
+
+### UnsetTags
+`func (o *BackupPolicyFilterConditions) UnsetTags()`
+
+UnsetTags ensures that no value is present for Tags, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

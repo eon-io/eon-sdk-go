@@ -14,7 +14,8 @@ Name | Type | Description | Notes
 **Status** | Pointer to [**VaultStatus**](VaultStatus.md) |  | [optional] 
 **CreationFailureReason** | Pointer to [**BackupVaultCreationFailureReason**](BackupVaultCreationFailureReason.md) |  | [optional] 
 **CreationErrorMessage** | Pointer to **string** | Explanation of why the vault creation failed and what to do about it. Set only for a vault whose creation failed.  | [optional] 
-**Labels** | Pointer to **[]string** | List of labels for filtering and searching for vaults. Doesn&#39;t affect backup behavior, access control, or the tags Eon sets on your cloud resources.  | [optional] 
+**Labels** | Pointer to **[]string** | Deprecated: use &#x60;tags&#x60;. The keys of &#x60;tags&#x60;, sorted.  | [optional] 
+**Tags** | Pointer to **map[string]string** | Key-value metadata for filtering and searching for vaults. Doesn&#39;t affect backup behavior, access control, or the tags Eon sets on your cloud resources. Up to 50 tags. Keys are 1-128 characters and can&#39;t start with &#x60;eon:&#x60;. Values can be empty and are up to 256 characters.  | [optional] 
 
 ## Methods
 
@@ -274,6 +275,31 @@ SetLabels sets Labels field to given value.
 `func (o *BackupVault) HasLabels() bool`
 
 HasLabels returns a boolean if a field has been set.
+
+### GetTags
+
+`func (o *BackupVault) GetTags() map[string]string`
+
+GetTags returns the Tags field if non-nil, zero value otherwise.
+
+### GetTagsOk
+
+`func (o *BackupVault) GetTagsOk() (*map[string]string, bool)`
+
+GetTagsOk returns a tuple with the Tags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTags
+
+`func (o *BackupVault) SetTags(v map[string]string)`
+
+SetTags sets Tags field to given value.
+
+### HasTags
+
+`func (o *BackupVault) HasTags() bool`
+
+HasTags returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

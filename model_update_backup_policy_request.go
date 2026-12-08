@@ -27,8 +27,11 @@ type UpdateBackupPolicyRequest struct {
 	Enabled *bool `json:"enabled,omitempty"`
 	ResourceSelector BackupPolicyResourceSelector `json:"resourceSelector"`
 	BackupPlan BackupPolicyPlan `json:"backupPlan"`
-	// List of labels for filtering and searching for backup policies. Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources. 
+	// Deprecated: use `tags`. Tag keys to set. Keys the policy already has keep their values, new keys get an empty value, and other keys are removed. You can't set both `labels` and `tags`. 
+	// Deprecated
 	Labels []string `json:"labels,omitempty"`
+	// Key-value metadata for filtering and searching for backup policies. Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources. Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`. Values can be empty and are up to 256 characters. Replaces the policy's tags. If you omit both `tags` and `labels`, the policy's tags are removed. 
+	Tags *map[string]string `json:"tags,omitempty"`
 }
 
 type _UpdateBackupPolicyRequest UpdateBackupPolicyRequest
@@ -162,6 +165,7 @@ func (o *UpdateBackupPolicyRequest) SetBackupPlan(v BackupPolicyPlan) {
 }
 
 // GetLabels returns the Labels field value if set, zero value otherwise.
+// Deprecated
 func (o *UpdateBackupPolicyRequest) GetLabels() []string {
 	if o == nil || IsNil(o.Labels) {
 		var ret []string
@@ -172,6 +176,7 @@ func (o *UpdateBackupPolicyRequest) GetLabels() []string {
 
 // GetLabelsOk returns a tuple with the Labels field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *UpdateBackupPolicyRequest) GetLabelsOk() ([]string, bool) {
 	if o == nil || IsNil(o.Labels) {
 		return nil, false
@@ -189,8 +194,41 @@ func (o *UpdateBackupPolicyRequest) HasLabels() bool {
 }
 
 // SetLabels gets a reference to the given []string and assigns it to the Labels field.
+// Deprecated
 func (o *UpdateBackupPolicyRequest) SetLabels(v []string) {
 	o.Labels = v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *UpdateBackupPolicyRequest) GetTags() map[string]string {
+	if o == nil || IsNil(o.Tags) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBackupPolicyRequest) GetTagsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.Tags) {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *UpdateBackupPolicyRequest) HasTags() bool {
+	if o != nil && !IsNil(o.Tags) {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given map[string]string and assigns it to the Tags field.
+func (o *UpdateBackupPolicyRequest) SetTags(v map[string]string) {
+	o.Tags = &v
 }
 
 func (o UpdateBackupPolicyRequest) MarshalJSON() ([]byte, error) {
@@ -211,6 +249,9 @@ func (o UpdateBackupPolicyRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["backupPlan"] = o.BackupPlan
 	if !IsNil(o.Labels) {
 		toSerialize["labels"] = o.Labels
+	}
+	if !IsNil(o.Tags) {
+		toSerialize["tags"] = o.Tags
 	}
 	return toSerialize, nil
 }

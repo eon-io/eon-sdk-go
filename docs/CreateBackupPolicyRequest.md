@@ -8,7 +8,8 @@ Name | Type | Description | Notes
 **Enabled** | Pointer to **bool** | Whether the backup policy is enabled. | [optional] [default to true]
 **ResourceSelector** | [**BackupPolicyResourceSelector**](BackupPolicyResourceSelector.md) |  | 
 **BackupPlan** | [**BackupPolicyPlan**](BackupPolicyPlan.md) |  | 
-**Labels** | Pointer to **[]string** | List of labels for filtering and searching for backup policies. Doesn&#39;t affect backup behavior, access control, or the tags Eon sets on your cloud resources.  | [optional] 
+**Labels** | Pointer to **[]string** | Deprecated: use &#x60;tags&#x60;. Tag keys to set, each with an empty value. You can&#39;t set both &#x60;labels&#x60; and &#x60;tags&#x60;.  | [optional] 
+**Tags** | Pointer to **map[string]string** | Key-value metadata for filtering and searching for backup policies. Doesn&#39;t affect backup behavior, access control, or the tags Eon sets on your cloud resources. Up to 50 tags. Keys are 1-128 characters and can&#39;t start with &#x60;eon:&#x60;. Values can be empty and are up to 256 characters.  | [optional] 
 
 ## Methods
 
@@ -138,6 +139,31 @@ SetLabels sets Labels field to given value.
 `func (o *CreateBackupPolicyRequest) HasLabels() bool`
 
 HasLabels returns a boolean if a field has been set.
+
+### GetTags
+
+`func (o *CreateBackupPolicyRequest) GetTags() map[string]string`
+
+GetTags returns the Tags field if non-nil, zero value otherwise.
+
+### GetTagsOk
+
+`func (o *CreateBackupPolicyRequest) GetTagsOk() (*map[string]string, bool)`
+
+GetTagsOk returns a tuple with the Tags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTags
+
+`func (o *CreateBackupPolicyRequest) SetTags(v map[string]string)`
+
+SetTags sets Tags field to given value.
+
+### HasTags
+
+`func (o *CreateBackupPolicyRequest) HasTags() bool`
+
+HasTags returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

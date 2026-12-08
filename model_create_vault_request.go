@@ -26,8 +26,11 @@ type CreateVaultRequest struct {
 	// Region where the vault is hosted.
 	Region string `json:"region"`
 	VaultAttributes VaultProviderAttributesInput `json:"vaultAttributes"`
-	// List of labels for filtering and searching for vaults. Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources. 
+	// Deprecated: use `tags`. Tag keys to set, each with an empty value. You can't set both `labels` and `tags`. 
+	// Deprecated
 	Labels []string `json:"labels,omitempty"`
+	// Key-value metadata for filtering and searching for vaults. Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources. Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`. Values can be empty and are up to 256 characters. 
+	Tags *map[string]string `json:"tags,omitempty"`
 }
 
 type _CreateVaultRequest CreateVaultRequest
@@ -125,6 +128,7 @@ func (o *CreateVaultRequest) SetVaultAttributes(v VaultProviderAttributesInput) 
 }
 
 // GetLabels returns the Labels field value if set, zero value otherwise.
+// Deprecated
 func (o *CreateVaultRequest) GetLabels() []string {
 	if o == nil || IsNil(o.Labels) {
 		var ret []string
@@ -135,6 +139,7 @@ func (o *CreateVaultRequest) GetLabels() []string {
 
 // GetLabelsOk returns a tuple with the Labels field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *CreateVaultRequest) GetLabelsOk() ([]string, bool) {
 	if o == nil || IsNil(o.Labels) {
 		return nil, false
@@ -152,8 +157,41 @@ func (o *CreateVaultRequest) HasLabels() bool {
 }
 
 // SetLabels gets a reference to the given []string and assigns it to the Labels field.
+// Deprecated
 func (o *CreateVaultRequest) SetLabels(v []string) {
 	o.Labels = v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *CreateVaultRequest) GetTags() map[string]string {
+	if o == nil || IsNil(o.Tags) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVaultRequest) GetTagsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.Tags) {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *CreateVaultRequest) HasTags() bool {
+	if o != nil && !IsNil(o.Tags) {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given map[string]string and assigns it to the Tags field.
+func (o *CreateVaultRequest) SetTags(v map[string]string) {
+	o.Tags = &v
 }
 
 func (o CreateVaultRequest) MarshalJSON() ([]byte, error) {
@@ -171,6 +209,9 @@ func (o CreateVaultRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["vaultAttributes"] = o.VaultAttributes
 	if !IsNil(o.Labels) {
 		toSerialize["labels"] = o.Labels
+	}
+	if !IsNil(o.Tags) {
+		toSerialize["tags"] = o.Tags
 	}
 	return toSerialize, nil
 }
