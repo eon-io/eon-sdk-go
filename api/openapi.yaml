@@ -14082,6 +14082,7 @@ components:
       - saas_teams.search
       - saas_teams.restore
       - saas_contacts.restore
+      - saas_calendar.restore
       - threat_detection_center.view
       - threat_detection_exclusion.manage
       - saas_dashboard.view
@@ -14154,6 +14155,7 @@ components:
       - saas_teams.search
       - saas_teams.restore
       - saas_contacts.restore
+      - saas_calendar.restore
       - threat_detection_center.view
       - threat_detection_exclusion.manage
       - saas_dashboard.view
@@ -31901,6 +31903,7 @@ components:
       - LINEAGE_ANCHOR_GRACE
       - RECENT_RESTORE
       - RESTORE_IN_PROGRESS
+      - EMERGENCY_LOCKDOWN
       example: LAST_SNAPSHOT_GRACE
       type: string
       x-docs-public-description: |
@@ -31918,6 +31921,7 @@ components:
       - SNAPSHOT_HOLD_REASON_LINEAGE_ANCHOR_GRACE
       - SNAPSHOT_HOLD_REASON_RECENT_RESTORE
       - SNAPSHOT_HOLD_REASON_RESTORE_IN_PROGRESS
+      - SNAPSHOT_HOLD_REASON_EMERGENCY_LOCKDOWN
     InventorySnapshotVolume:
       example:
         providerVolumeId: vol-00b7506c1a2bc8cfd
@@ -33295,6 +33299,7 @@ components:
       - ERA_API_WRITE_METERING_DIMENSION
       - ERA_AGENT_INPUT_TOKENS_METERING_DIMENSION
       - ERA_AGENT_OUTPUT_TOKENS_METERING_DIMENSION
+      - YUKON_STREAMING_SOURCE_BYTES_METERING_DIMENSION
     Cost:
       example:
         amount: 150.75

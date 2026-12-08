@@ -165,6 +165,8 @@
 
 * `SAAS_CONTACTS_RESTORE` (value: `"saas_contacts.restore"`)
 
+* `SAAS_CALENDAR_RESTORE` (value: `"saas_calendar.restore"`)
+
 * `THREAT_DETECTION_CENTER_VIEW` (value: `"threat_detection_center.view"`)
 
 * `THREAT_DETECTION_EXCLUSION_MANAGE` (value: `"threat_detection_exclusion.manage"`)

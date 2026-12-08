@@ -19,6 +19,8 @@
 
 * `SNAPSHOT_HOLD_REASON_RESTORE_IN_PROGRESS` (value: `"RESTORE_IN_PROGRESS"`)
 
+* `SNAPSHOT_HOLD_REASON_EMERGENCY_LOCKDOWN` (value: `"EMERGENCY_LOCKDOWN"`)
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
