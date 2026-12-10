@@ -23,6 +23,7 @@ type WebhookV1StandardPayload struct {
 	WebhookV1StandardPayloadBackupJobSkipped *WebhookV1StandardPayloadBackupJobSkipped
 	WebhookV1StandardPayloadBackupJobSucceeded *WebhookV1StandardPayloadBackupJobSucceeded
 	WebhookV1StandardPayloadBackupVault *WebhookV1StandardPayloadBackupVault
+	WebhookV1StandardPayloadBiRecommendationsPending *WebhookV1StandardPayloadBiRecommendationsPending
 	WebhookV1StandardPayloadClassificationJobFailed *WebhookV1StandardPayloadClassificationJobFailed
 	WebhookV1StandardPayloadClassificationJobRejected *WebhookV1StandardPayloadClassificationJobRejected
 	WebhookV1StandardPayloadClassificationJobSkipped *WebhookV1StandardPayloadClassificationJobSkipped
@@ -86,6 +87,13 @@ func WebhookV1StandardPayloadBackupJobSucceededAsWebhookV1StandardPayload(v *Web
 func WebhookV1StandardPayloadBackupVaultAsWebhookV1StandardPayload(v *WebhookV1StandardPayloadBackupVault) WebhookV1StandardPayload {
 	return WebhookV1StandardPayload{
 		WebhookV1StandardPayloadBackupVault: v,
+	}
+}
+
+// WebhookV1StandardPayloadBiRecommendationsPendingAsWebhookV1StandardPayload is a convenience function that returns WebhookV1StandardPayloadBiRecommendationsPending wrapped in WebhookV1StandardPayload
+func WebhookV1StandardPayloadBiRecommendationsPendingAsWebhookV1StandardPayload(v *WebhookV1StandardPayloadBiRecommendationsPending) WebhookV1StandardPayload {
+	return WebhookV1StandardPayload{
+		WebhookV1StandardPayloadBiRecommendationsPending: v,
 	}
 }
 
@@ -324,6 +332,19 @@ func (dst *WebhookV1StandardPayload) UnmarshalJSON(data []byte) error {
 		}
 	} else {
 		dst.WebhookV1StandardPayloadBackupVault = nil
+	}
+
+	// try to unmarshal data into WebhookV1StandardPayloadBiRecommendationsPending
+	err = newStrictDecoder(data).Decode(&dst.WebhookV1StandardPayloadBiRecommendationsPending)
+	if err == nil {
+		jsonWebhookV1StandardPayloadBiRecommendationsPending, _ := json.Marshal(dst.WebhookV1StandardPayloadBiRecommendationsPending)
+		if string(jsonWebhookV1StandardPayloadBiRecommendationsPending) == "{}" { // empty struct
+			dst.WebhookV1StandardPayloadBiRecommendationsPending = nil
+		} else {
+			match++
+		}
+	} else {
+		dst.WebhookV1StandardPayloadBiRecommendationsPending = nil
 	}
 
 	// try to unmarshal data into WebhookV1StandardPayloadClassificationJobFailed
@@ -620,6 +641,7 @@ func (dst *WebhookV1StandardPayload) UnmarshalJSON(data []byte) error {
 		dst.WebhookV1StandardPayloadBackupJobSkipped = nil
 		dst.WebhookV1StandardPayloadBackupJobSucceeded = nil
 		dst.WebhookV1StandardPayloadBackupVault = nil
+		dst.WebhookV1StandardPayloadBiRecommendationsPending = nil
 		dst.WebhookV1StandardPayloadClassificationJobFailed = nil
 		dst.WebhookV1StandardPayloadClassificationJobRejected = nil
 		dst.WebhookV1StandardPayloadClassificationJobSkipped = nil
@@ -675,6 +697,10 @@ func (src WebhookV1StandardPayload) MarshalJSON() ([]byte, error) {
 
 	if src.WebhookV1StandardPayloadBackupVault != nil {
 		return json.Marshal(&src.WebhookV1StandardPayloadBackupVault)
+	}
+
+	if src.WebhookV1StandardPayloadBiRecommendationsPending != nil {
+		return json.Marshal(&src.WebhookV1StandardPayloadBiRecommendationsPending)
 	}
 
 	if src.WebhookV1StandardPayloadClassificationJobFailed != nil {
@@ -795,6 +821,10 @@ func (obj *WebhookV1StandardPayload) GetActualInstance() (interface{}) {
 
 	if obj.WebhookV1StandardPayloadBackupVault != nil {
 		return obj.WebhookV1StandardPayloadBackupVault
+	}
+
+	if obj.WebhookV1StandardPayloadBiRecommendationsPending != nil {
+		return obj.WebhookV1StandardPayloadBiRecommendationsPending
 	}
 
 	if obj.WebhookV1StandardPayloadClassificationJobFailed != nil {

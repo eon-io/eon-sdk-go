@@ -147,6 +147,8 @@
 
 * `NOTIFICATION_EVENT_TYPE_CLASSIFICATION_JOB_REJECTED` (value: `"CLASSIFICATION_JOB_REJECTED"`)
 
+* `NOTIFICATION_EVENT_TYPE_BI_RECOMMENDATIONS_PENDING` (value: `"BI_RECOMMENDATIONS_PENDING"`)
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

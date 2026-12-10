@@ -10911,6 +10911,7 @@ components:
       - AZURE_ENTRA_ID_RESOURCE
       - CLAUDE_ENTERPRISE_RESOURCE
       - OKTA_RESOURCE
+      - CHATGPT_ENTERPRISE_RESOURCE
       - VSPHERE_VIRTUAL_MACHINE
     ResourceTypeCondition:
       example:
@@ -11057,6 +11058,7 @@ components:
       - CLAUDE_ENTERPRISE
       - OKTA
       - VSPHERE
+      - CHATGPT_ENTERPRISE
     CloudProviderCondition:
       example:
         cloudProviders:
@@ -13161,6 +13163,7 @@ components:
       - BACKUP_JOB_REJECTED
       - RESTORE_JOB_REJECTED
       - CLASSIFICATION_JOB_REJECTED
+      - BI_RECOMMENDATIONS_PENDING
       example: BACKUP_JOB_FAILED
       type: string
       x-extensible-enum: true
@@ -13237,10 +13240,12 @@ components:
       - NOTIFICATION_EVENT_TYPE_BACKUP_JOB_REJECTED
       - NOTIFICATION_EVENT_TYPE_RESTORE_JOB_REJECTED
       - NOTIFICATION_EVENT_TYPE_CLASSIFICATION_JOB_REJECTED
+      - NOTIFICATION_EVENT_TYPE_BI_RECOMMENDATIONS_PENDING
       x-docs-internal-enum:
       - GDSG_SLA_BREACHED
       - GDSG_SYSTEM_INACCESSIBLE
       - GDSG_WORKER_FAILURE
+      - BI_RECOMMENDATIONS_PENDING
       - CLOUD_ACCOUNT_UPDATED
       - CLOUD_ACCOUNT_DELETED
       - SNAPSHOT_USER_PROTECTED
@@ -14083,6 +14088,8 @@ components:
       - saas_teams.restore
       - saas_contacts.restore
       - saas_calendar.restore
+      - saas_user_drive.export
+      - saas_shared_drive.export
       - threat_detection_center.view
       - threat_detection_exclusion.manage
       - saas_dashboard.view
@@ -14156,6 +14163,8 @@ components:
       - saas_teams.restore
       - saas_contacts.restore
       - saas_calendar.restore
+      - saas_user_drive.export
+      - saas_shared_drive.export
       - threat_detection_center.view
       - threat_detection_exclusion.manage
       - saas_dashboard.view
@@ -19770,6 +19779,7 @@ components:
       - AZURE_ENTRA_ID_BACKUP
       - CLAUDE_ENTERPRISE_BACKUP
       - OKTA_BACKUP
+      - CHATGPT_ENTERPRISE_BACKUP
       - AWS_AGENTCORE_BACKUP
     BackupJobTypeFilters:
       additionalProperties: false
@@ -37039,6 +37049,67 @@ components:
       - timestamp
       - type
       type: object
+    WebhookV1BiRecommendationsPendingArguments:
+      description: Counts of suggestions left pending after a Yukon Data Engineering
+        run.
+      properties:
+        runId:
+          type: string
+        projectName:
+          type: string
+        runFinishedAt:
+          $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
+        newViews:
+          format: int64
+          maximum: 4294967295
+          minimum: 0
+          type: integer
+        newSkills:
+          format: int64
+          maximum: 4294967295
+          minimum: 0
+          type: integer
+        olderPending:
+          format: int64
+          maximum: 4294967295
+          minimum: 0
+          type: integer
+        oldestViewExpiry:
+          $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
+      type: object
+    WebhookV1StandardPayloadBiRecommendationsPending:
+      description: A Yukon Data Engineering run left new suggestions for review.
+      properties:
+        id:
+          description: Notification ID. Also sent in the `X-Eon-Notification-Id` header.
+          example: 5f0c4d3e-6a1b-4c2d-9e8f-0a1b2c3d4e5f
+          type: string
+        projectId:
+          description: ID of the project the notification policy is in.
+          example: 7b1d4f2a-3c5e-4a6b-8d9e-1f2a3b4c5d6e
+          type: string
+        timestamp:
+          description: |
+            Time the notification was created, in RFC 3339 format with second precision.
+            Also sent in the `X-Eon-Timestamp` header.
+          example: 2024-03-04T05:06:07Z
+          format: date-time
+          type: string
+        type:
+          description: Notification type. Also sent in the `X-Eon-Notification-Type`
+            header.
+          enum:
+          - BI_RECOMMENDATIONS_PENDING
+          type: string
+        arguments:
+          $ref: '#/components/schemas/WebhookV1StandardPayloadBiRecommendationsPending_arguments'
+      required:
+      - arguments
+      - id
+      - projectId
+      - timestamp
+      - type
+      type: object
     WebhookV1JobMetricsReportFailedArguments:
       description: Details of the failed job metrics report.
       properties:
@@ -37520,6 +37591,7 @@ components:
           ISSUE_MUTED_ON_RESOURCE: '#/components/schemas/WebhookV1StandardPayloadIssueMuted'
           ISSUE_UNMUTED_ON_RESOURCE: '#/components/schemas/WebhookV1StandardPayloadIssueMuted'
           RESOURCE_BLOCKER_ADDED: '#/components/schemas/WebhookV1StandardPayloadResourceBlocker'
+          BI_RECOMMENDATIONS_PENDING: '#/components/schemas/WebhookV1StandardPayloadBiRecommendationsPending'
           JOB_METRICS_REPORT_FAILED: '#/components/schemas/WebhookV1StandardPayloadJobMetricsReportFailed'
           NOTIFICATION_TARGET_CREATED: '#/components/schemas/WebhookV1StandardPayloadNotificationTargetChange'
           NOTIFICATION_TARGET_UPDATED: '#/components/schemas/WebhookV1StandardPayloadNotificationTargetChange'
@@ -37565,6 +37637,7 @@ components:
       - $ref: '#/components/schemas/WebhookV1StandardPayloadViolations'
       - $ref: '#/components/schemas/WebhookV1StandardPayloadIssueMuted'
       - $ref: '#/components/schemas/WebhookV1StandardPayloadResourceBlocker'
+      - $ref: '#/components/schemas/WebhookV1StandardPayloadBiRecommendationsPending'
       - $ref: '#/components/schemas/WebhookV1StandardPayloadJobMetricsReportFailed'
       - $ref: '#/components/schemas/WebhookV1StandardPayloadNotificationTargetChange'
       - $ref: '#/components/schemas/WebhookV1StandardPayloadCreditsUsage'
@@ -37956,6 +38029,13 @@ components:
           $ref: '#/components/schemas/WebhookV1ResourceBlockerNotificationArguments'
       required:
       - resourceBlockerNotification
+      type: object
+    WebhookV1StandardPayloadBiRecommendationsPending_arguments:
+      properties:
+        biRecommendationsPending:
+          $ref: '#/components/schemas/WebhookV1BiRecommendationsPendingArguments'
+      required:
+      - biRecommendationsPending
       type: object
     WebhookV1StandardPayloadJobMetricsReportFailed_arguments:
       description: |

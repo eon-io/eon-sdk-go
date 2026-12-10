@@ -167,6 +167,10 @@
 
 * `SAAS_CALENDAR_RESTORE` (value: `"saas_calendar.restore"`)
 
+* `SAAS_USER_DRIVE_EXPORT` (value: `"saas_user_drive.export"`)
+
+* `SAAS_SHARED_DRIVE_EXPORT` (value: `"saas_shared_drive.export"`)
+
 * `THREAT_DETECTION_CENTER_VIEW` (value: `"threat_detection_center.view"`)
 
 * `THREAT_DETECTION_EXCLUSION_MANAGE` (value: `"threat_detection_exclusion.manage"`)
