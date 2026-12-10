@@ -6083,7 +6083,9 @@ paths:
                 $ref: '#/components/schemas/RestoreJobInitiationResponse'
           description: Restore job started.
         "404":
-          description: "Project, resource, or snapshot wasn't found."
+          description: "Project, resource, or snapshot wasn't found, or the AI agent\
+            \ session that the request names wasn't found."
+          x-docs-public-description: "Project, resource, or snapshot wasn't found."
         "1XX":
           description: Informational
         "3XX":
@@ -6214,7 +6216,9 @@ paths:
                 $ref: '#/components/schemas/RestoreJobInitiationResponse'
           description: Restore job started.
         "404":
-          description: "Project, resource, or snapshot wasn't found."
+          description: "Project, resource, or snapshot wasn't found, or the AI agent\
+            \ session that the request names wasn't found."
+          x-docs-public-description: "Project, resource, or snapshot wasn't found."
         "1XX":
           description: Informational
         "3XX":
@@ -6762,7 +6766,9 @@ paths:
                 $ref: '#/components/schemas/RestoreJobInitiationResponse'
           description: Restore job started.
         "404":
-          description: "Project, resource, or snapshot wasn't found."
+          description: "Project, resource, or snapshot wasn't found, or the AI agent\
+            \ session that the request names wasn't found."
+          x-docs-public-description: "Project, resource, or snapshot wasn't found."
         "1XX":
           description: Informational
         "3XX":
@@ -6902,7 +6908,9 @@ paths:
                 $ref: '#/components/schemas/RestoreJobInitiationResponse'
           description: Restore job started.
         "404":
-          description: "Project, resource, or snapshot wasn't found."
+          description: "Project, resource, or snapshot wasn't found, or the AI agent\
+            \ session that the request names wasn't found."
+          x-docs-public-description: "Project, resource, or snapshot wasn't found."
         "1XX":
           description: Informational
         "3XX":
@@ -7039,7 +7047,9 @@ paths:
                 $ref: '#/components/schemas/RestoreJobInitiationResponse'
           description: Restore job started.
         "404":
-          description: "Project, resource, or snapshot wasn't found."
+          description: "Project, resource, or snapshot wasn't found, or the AI agent\
+            \ session that the request names wasn't found."
+          x-docs-public-description: "Project, resource, or snapshot wasn't found."
         "1XX":
           description: Informational
         "3XX":
@@ -14084,6 +14094,7 @@ components:
       - saas_configuration.validate
       - saas_user.search
       - saas_user.restore
+      - saas_user_data.restore_to_another_user
       - saas_teams.search
       - saas_teams.restore
       - saas_contacts.restore
@@ -14159,6 +14170,7 @@ components:
       - saas_configuration.validate
       - saas_user.search
       - saas_user.restore
+      - saas_user_data.restore_to_another_user
       - saas_teams.search
       - saas_teams.restore
       - saas_contacts.restore
@@ -20339,7 +20351,9 @@ components:
           description: |
             Key-value metadata for filtering and searching for vaults.
             Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
-            Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`.
+            Up to 50 tags. Keys are 1-128 characters, case-sensitive, and can't start with `eon:`.
+            A key starts with a letter or a digit, doesn't end with a space, and contains only letters, digits, spaces,
+            and `_ . : / + - @` (pattern `^[\p{L}\p{N}][\p{L}\p{N} _.:/+\-@]*$`).
             Values can be empty and are up to 256 characters.
           example:
             team: platform
@@ -23960,7 +23974,9 @@ components:
           description: |
             Key-value metadata for filtering and searching for backup policies.
             Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
-            Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`.
+            Up to 50 tags. Keys are 1-128 characters, case-sensitive, and can't start with `eon:`.
+            A key starts with a letter or a digit, doesn't end with a space, and contains only letters, digits, spaces,
+            and `_ . : / + - @` (pattern `^[\p{L}\p{N}][\p{L}\p{N} _.:/+\-@]*$`).
             Values can be empty and are up to 256 characters.
           example:
             team: platform
@@ -24373,7 +24389,9 @@ components:
           description: |
             Key-value metadata for filtering and searching for backup policies.
             Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
-            Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`.
+            Up to 50 tags. Keys are 1-128 characters, case-sensitive, and can't start with `eon:`.
+            A key starts with a letter or a digit, doesn't end with a space, and contains only letters, digits, spaces,
+            and `_ . : / + - @` (pattern `^[\p{L}\p{N}][\p{L}\p{N} _.:/+\-@]*$`).
             Values can be empty and are up to 256 characters.
           example:
             team: platform
@@ -26449,7 +26467,9 @@ components:
           description: |
             Key-value metadata for filtering and searching for backup policies.
             Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
-            Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`.
+            Up to 50 tags. Keys are 1-128 characters, case-sensitive, and can't start with `eon:`.
+            A key starts with a letter or a digit, doesn't end with a space, and contains only letters, digits, spaces,
+            and `_ . : / + - @` (pattern `^[\p{L}\p{N}][\p{L}\p{N} _.:/+\-@]*$`).
             Values can be empty and are up to 256 characters.
             Replaces the policy's tags. If you omit both `tags` and `labels`, the policy's tags are removed.
           example:
@@ -26934,7 +26954,9 @@ components:
           description: |
             Key-value metadata for filtering and searching for vaults.
             Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
-            Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`.
+            Up to 50 tags. Keys are 1-128 characters, case-sensitive, and can't start with `eon:`.
+            A key starts with a letter or a digit, doesn't end with a space, and contains only letters, digits, spaces,
+            and `_ . : / + - @` (pattern `^[\p{L}\p{N}][\p{L}\p{N} _.:/+\-@]*$`).
             Values can be empty and are up to 256 characters.
           example:
             team: platform
@@ -27043,7 +27065,9 @@ components:
           description: |
             Key-value metadata for filtering and searching for vaults.
             Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources.
-            Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`.
+            Up to 50 tags. Keys are 1-128 characters, case-sensitive, and can't start with `eon:`.
+            A key starts with a letter or a digit, doesn't end with a space, and contains only letters, digits, spaces,
+            and `_ . : / + - @` (pattern `^[\p{L}\p{N}][\p{L}\p{N} _.:/+\-@]*$`).
             Values can be empty and are up to 256 characters.
             Omit to keep the vault's tags. To remove all tags, send an empty object.
           example:
@@ -33551,6 +33575,7 @@ components:
       - GCP_VM_CASSANDRA_METERING_DIMENSION
       - AWS_S3_DLSG_METERING_DIMENSION
       - GCP_VM_NATIVE_METERING_DIMENSION
+      - GCP_VERTEX_AI_METERING_DIMENSION
       - GCP_CLOUD_SQL_POSTGRES_TO_AZURE_VAULT_METERING_DIMENSION
       - GCP_CLOUD_SQL_MYSQL_TO_AZURE_VAULT_METERING_DIMENSION
       - GCP_CLOUD_SQL_SQL_SERVER_TO_AZURE_VAULT_METERING_DIMENSION
@@ -33583,6 +33608,10 @@ components:
       - ERA_AGENT_INPUT_TOKENS_METERING_DIMENSION
       - ERA_AGENT_OUTPUT_TOKENS_METERING_DIMENSION
       - YUKON_STREAMING_SOURCE_BYTES_METERING_DIMENSION
+      - YUKON_STREAMING_ICEBERG_LOGICAL_STORAGE_METERING_DIMENSION
+      - YUKON_QUICK_QUERY_BYTES_SCANNED_METERING_DIMENSION
+      - YUKON_STREAMING_SORTING_SOURCE_BYTES_METERING_DIMENSION
+      - YUKON_STREAMING_ICEBERG_PHYSICAL_STORAGE_METERING_DIMENSION
     Cost:
       example:
         amount: 150.75

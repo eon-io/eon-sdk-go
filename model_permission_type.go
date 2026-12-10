@@ -98,6 +98,7 @@ const (
 	SAAS_CONFIGURATION_VALIDATE PermissionType = "saas_configuration.validate"
 	SAAS_USER_SEARCH PermissionType = "saas_user.search"
 	SAAS_USER_RESTORE PermissionType = "saas_user.restore"
+	SAAS_USER_DATA_RESTORE_TO_ANOTHER_USER PermissionType = "saas_user_data.restore_to_another_user"
 	SAAS_TEAMS_SEARCH PermissionType = "saas_teams.search"
 	SAAS_TEAMS_RESTORE PermissionType = "saas_teams.restore"
 	SAAS_CONTACTS_RESTORE PermissionType = "saas_contacts.restore"
@@ -216,6 +217,7 @@ var AllowedPermissionTypeEnumValues = []PermissionType{
 	"saas_configuration.validate",
 	"saas_user.search",
 	"saas_user.restore",
+	"saas_user_data.restore_to_another_user",
 	"saas_teams.search",
 	"saas_teams.restore",
 	"saas_contacts.restore",

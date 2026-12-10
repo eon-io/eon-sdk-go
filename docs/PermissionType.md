@@ -159,6 +159,8 @@
 
 * `SAAS_USER_RESTORE` (value: `"saas_user.restore"`)
 
+* `SAAS_USER_DATA_RESTORE_TO_ANOTHER_USER` (value: `"saas_user_data.restore_to_another_user"`)
+
 * `SAAS_TEAMS_SEARCH` (value: `"saas_teams.search"`)
 
 * `SAAS_TEAMS_RESTORE` (value: `"saas_teams.restore"`)

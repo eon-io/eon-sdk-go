@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Region** | **string** | Region where the vault is hosted. | 
 **VaultAttributes** | [**VaultProviderAttributesInput**](VaultProviderAttributesInput.md) |  | 
 **Labels** | Pointer to **[]string** | Deprecated: use &#x60;tags&#x60;. Tag keys to set, each with an empty value. You can&#39;t set both &#x60;labels&#x60; and &#x60;tags&#x60;.  | [optional] 
-**Tags** | Pointer to **map[string]string** | Key-value metadata for filtering and searching for vaults. Doesn&#39;t affect backup behavior, access control, or the tags Eon sets on your cloud resources. Up to 50 tags. Keys are 1-128 characters and can&#39;t start with &#x60;eon:&#x60;. Values can be empty and are up to 256 characters.  | [optional] 
+**Tags** | Pointer to **map[string]string** | Key-value metadata for filtering and searching for vaults. Doesn&#39;t affect backup behavior, access control, or the tags Eon sets on your cloud resources. Up to 50 tags. Keys are 1-128 characters, case-sensitive, and can&#39;t start with &#x60;eon:&#x60;. A key starts with a letter or a digit, doesn&#39;t end with a space, and contains only letters, digits, spaces, and &#x60;_ . : / + - @&#x60; (pattern &#x60;^[\\p{L}\\p{N}][\\p{L}\\p{N} _.:/+\\-@]*$&#x60;). Values can be empty and are up to 256 characters.  | [optional] 
 
 ## Methods
 

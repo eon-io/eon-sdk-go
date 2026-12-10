@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **ResourceSelector** | [**BackupPolicyResourceSelector**](BackupPolicyResourceSelector.md) |  | 
 **BackupPlan** | [**BackupPolicyPlan**](BackupPolicyPlan.md) |  | 
 **Labels** | Pointer to **[]string** | Deprecated: use &#x60;tags&#x60;. Tag keys to set. Keys the policy already has keep their values, new keys get an empty value, and other keys are removed. You can&#39;t set both &#x60;labels&#x60; and &#x60;tags&#x60;.  | [optional] 
-**Tags** | Pointer to **map[string]string** | Key-value metadata for filtering and searching for backup policies. Doesn&#39;t affect backup behavior, access control, or the tags Eon sets on your cloud resources. Up to 50 tags. Keys are 1-128 characters and can&#39;t start with &#x60;eon:&#x60;. Values can be empty and are up to 256 characters. Replaces the policy&#39;s tags. If you omit both &#x60;tags&#x60; and &#x60;labels&#x60;, the policy&#39;s tags are removed.  | [optional] 
+**Tags** | Pointer to **map[string]string** | Key-value metadata for filtering and searching for backup policies. Doesn&#39;t affect backup behavior, access control, or the tags Eon sets on your cloud resources. Up to 50 tags. Keys are 1-128 characters, case-sensitive, and can&#39;t start with &#x60;eon:&#x60;. A key starts with a letter or a digit, doesn&#39;t end with a space, and contains only letters, digits, spaces, and &#x60;_ . : / + - @&#x60; (pattern &#x60;^[\\p{L}\\p{N}][\\p{L}\\p{N} _.:/+\\-@]*$&#x60;). Values can be empty and are up to 256 characters. Replaces the policy&#39;s tags. If you omit both &#x60;tags&#x60; and &#x60;labels&#x60;, the policy&#39;s tags are removed.  | [optional] 
 
 ## Methods
 

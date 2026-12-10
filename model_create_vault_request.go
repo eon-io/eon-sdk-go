@@ -29,7 +29,7 @@ type CreateVaultRequest struct {
 	// Deprecated: use `tags`. Tag keys to set, each with an empty value. You can't set both `labels` and `tags`. 
 	// Deprecated
 	Labels []string `json:"labels,omitempty"`
-	// Key-value metadata for filtering and searching for vaults. Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources. Up to 50 tags. Keys are 1-128 characters and can't start with `eon:`. Values can be empty and are up to 256 characters. 
+	// Key-value metadata for filtering and searching for vaults. Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources. Up to 50 tags. Keys are 1-128 characters, case-sensitive, and can't start with `eon:`. A key starts with a letter or a digit, doesn't end with a space, and contains only letters, digits, spaces, and `_ . : / + - @` (pattern `^[\\p{L}\\p{N}][\\p{L}\\p{N} _.:/+\\-@]*$`). Values can be empty and are up to 256 characters. 
 	Tags *map[string]string `json:"tags,omitempty"`
 }
 
