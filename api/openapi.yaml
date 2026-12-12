@@ -22272,6 +22272,7 @@ components:
       - AZURE_ENTRA_ID
       - OKTA
       - CLAUDE_ENTERPRISE
+      - CHATGPT_ENTERPRISE
       x-enum-varnames:
       - BACKUP_POLICY_TYPE_UNSPECIFIED
       - BACKUP_POLICY_TYPE_STANDARD
