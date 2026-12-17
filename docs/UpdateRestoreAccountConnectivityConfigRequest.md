@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Aws** | Pointer to [**NullableAwsRestoreAccountConnectivityConfig**](AwsRestoreAccountConnectivityConfig.md) |  | [optional] 
 **Gcp** | Pointer to [**NullableGcpRestoreAccountConnectivityConfig**](GcpRestoreAccountConnectivityConfig.md) |  | [optional] 
+**Azure** | Pointer to [**NullableAzureRestoreAccountConnectivityConfigInput**](AzureRestoreAccountConnectivityConfigInput.md) |  | [optional] 
 
 ## Methods
 
@@ -96,6 +97,41 @@ HasGcp returns a boolean if a field has been set.
 `func (o *UpdateRestoreAccountConnectivityConfigRequest) UnsetGcp()`
 
 UnsetGcp ensures that no value is present for Gcp, not even an explicit nil
+### GetAzure
+
+`func (o *UpdateRestoreAccountConnectivityConfigRequest) GetAzure() AzureRestoreAccountConnectivityConfigInput`
+
+GetAzure returns the Azure field if non-nil, zero value otherwise.
+
+### GetAzureOk
+
+`func (o *UpdateRestoreAccountConnectivityConfigRequest) GetAzureOk() (*AzureRestoreAccountConnectivityConfigInput, bool)`
+
+GetAzureOk returns a tuple with the Azure field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAzure
+
+`func (o *UpdateRestoreAccountConnectivityConfigRequest) SetAzure(v AzureRestoreAccountConnectivityConfigInput)`
+
+SetAzure sets Azure field to given value.
+
+### HasAzure
+
+`func (o *UpdateRestoreAccountConnectivityConfigRequest) HasAzure() bool`
+
+HasAzure returns a boolean if a field has been set.
+
+### SetAzureNil
+
+`func (o *UpdateRestoreAccountConnectivityConfigRequest) SetAzureNil(b bool)`
+
+ SetAzureNil sets the value for Azure to be an explicit nil
+
+### UnsetAzure
+`func (o *UpdateRestoreAccountConnectivityConfigRequest) UnsetAzure()`
+
+UnsetAzure ensures that no value is present for Azure, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

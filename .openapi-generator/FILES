@@ -84,6 +84,8 @@ docs/AzureDiskSettings.md
 docs/AzureDiskTarget.md
 docs/AzureRestoreAccountAttributes.md
 docs/AzureRestoreAccountAttributesInput.md
+docs/AzureRestoreAccountConnectivityConfig.md
+docs/AzureRestoreAccountConnectivityConfigInput.md
 docs/AzureSourceAccountAttributes.md
 docs/AzureSourceAccountAttributesInput.md
 docs/AzureSqlDatabaseRestoreDestination.md
@@ -92,6 +94,8 @@ docs/AzureVmInstanceRestoreDestination.md
 docs/AzureVmInstanceRestoreResult.md
 docs/AzureVmInstanceRestoreTarget.md
 docs/AzureVmSnapshotProperties.md
+docs/AzureVnetConnectivityConfig.md
+docs/AzureVnetConnectivityConfigInput.md
 docs/BackupJob.md
 docs/BackupJobSortField.md
 docs/BackupJobType.md
@@ -730,6 +734,8 @@ model_azure_disk_settings.go
 model_azure_disk_target.go
 model_azure_restore_account_attributes.go
 model_azure_restore_account_attributes_input.go
+model_azure_restore_account_connectivity_config.go
+model_azure_restore_account_connectivity_config_input.go
 model_azure_source_account_attributes.go
 model_azure_source_account_attributes_input.go
 model_azure_sql_database_restore_destination.go
@@ -738,6 +744,8 @@ model_azure_vm_instance_restore_destination.go
 model_azure_vm_instance_restore_result.go
 model_azure_vm_instance_restore_target.go
 model_azure_vm_snapshot_properties.go
+model_azure_vnet_connectivity_config.go
+model_azure_vnet_connectivity_config_input.go
 model_backup_job.go
 model_backup_job_sort_field.go
 model_backup_job_type.go

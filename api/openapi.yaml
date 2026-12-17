@@ -10917,6 +10917,7 @@ components:
       - GCP_SAP_HANA_VM
       - GCP_SQL_VM
       - GCP_VERTEX_AI
+      - AZURE_FOUNDRY
       - GOOGLE_WORKSPACE_RESOURCE
       - MICROSOFT_365_RESOURCE
       - AZURE_ENTRA_ID_RESOURCE
@@ -19247,6 +19248,62 @@ components:
             $ref: '#/components/schemas/GcpNetworkConnectivityConfig'
           type: array
       type: object
+    AzureVnetConnectivityConfig:
+      example:
+        resourceGroup: my-resource-group
+        subnetNames:
+        - subnetNames
+        - subnetNames
+        vnetName: my-vnet
+        region: eastus
+      properties:
+        region:
+          description: Azure region.
+          example: eastus
+          type: string
+        vnetName:
+          description: VNET resource name (not the full ARM resource ID).
+          example: my-vnet
+          type: string
+        resourceGroup:
+          description: Resource group containing the VNET.
+          example: my-resource-group
+          type: string
+        subnetNames:
+          description: |
+            Names of the subnets within the VNET that Eon may use for restore nodes.
+            Can be empty for a configuration saved before subnets were required.
+          items:
+            type: string
+          type: array
+      required:
+      - region
+      - resourceGroup
+      - vnetName
+      type: object
+    AzureRestoreAccountConnectivityConfig:
+      example:
+        vnetConfigurations:
+        - resourceGroup: my-resource-group
+          subnetNames:
+          - subnetNames
+          - subnetNames
+          vnetName: my-vnet
+          region: eastus
+        - resourceGroup: my-resource-group
+          subnetNames:
+          - subnetNames
+          - subnetNames
+          vnetName: my-vnet
+          region: eastus
+      nullable: true
+      properties:
+        vnetConfigurations:
+          description: VNETs to configure.
+          items:
+            $ref: '#/components/schemas/AzureVnetConnectivityConfig'
+          type: array
+      type: object
     ProviderRestoreAccountConnectivityConfig:
       example:
         gcp:
@@ -19297,11 +19354,27 @@ components:
               availabilityZone: us-east-1a
             - subnetId: subnet-01234567890123456
               availabilityZone: us-east-1a
+        azure:
+          vnetConfigurations:
+          - resourceGroup: my-resource-group
+            subnetNames:
+            - subnetNames
+            - subnetNames
+            vnetName: my-vnet
+            region: eastus
+          - resourceGroup: my-resource-group
+            subnetNames:
+            - subnetNames
+            - subnetNames
+            vnetName: my-vnet
+            region: eastus
       properties:
         aws:
           $ref: '#/components/schemas/AwsRestoreAccountConnectivityConfig'
         gcp:
           $ref: '#/components/schemas/GcpRestoreAccountConnectivityConfig'
+        azure:
+          $ref: '#/components/schemas/AzureRestoreAccountConnectivityConfig'
       type: object
     RestoreAccountConnectivityConfig:
       example:
@@ -19355,6 +19428,20 @@ components:
                 availabilityZone: us-east-1a
               - subnetId: subnet-01234567890123456
                 availabilityZone: us-east-1a
+          azure:
+            vnetConfigurations:
+            - resourceGroup: my-resource-group
+              subnetNames:
+              - subnetNames
+              - subnetNames
+              vnetName: my-vnet
+              region: eastus
+            - resourceGroup: my-resource-group
+              subnetNames:
+              - subnetNames
+              - subnetNames
+              vnetName: my-vnet
+              region: eastus
       properties:
         restoreAccountId:
           description: Eon-assigned ID of the restore account.
@@ -19419,11 +19506,84 @@ components:
                   availabilityZone: us-east-1a
                 - subnetId: subnet-01234567890123456
                   availabilityZone: us-east-1a
+            azure:
+              vnetConfigurations:
+              - resourceGroup: my-resource-group
+                subnetNames:
+                - subnetNames
+                - subnetNames
+                vnetName: my-vnet
+                region: eastus
+              - resourceGroup: my-resource-group
+                subnetNames:
+                - subnetNames
+                - subnetNames
+                vnetName: my-vnet
+                region: eastus
       properties:
         restoreAccountConfig:
           $ref: '#/components/schemas/RestoreAccountConnectivityConfig'
       required:
       - restoreAccountConfig
+      type: object
+    AzureVnetConnectivityConfigInput:
+      example:
+        resourceGroup: my-resource-group
+        subnetNames:
+        - subnetNames
+        - subnetNames
+        vnetName: my-vnet
+        region: eastus
+      properties:
+        region:
+          description: Azure region.
+          example: eastus
+          type: string
+        vnetName:
+          description: VNET resource name (not the full ARM resource ID).
+          example: my-vnet
+          type: string
+        resourceGroup:
+          description: Resource group containing the VNET.
+          example: my-resource-group
+          type: string
+        subnetNames:
+          description: |
+            Names of the subnets within the VNET that Eon may use for restore nodes. At least one is required.
+            Subnets must not be delegated to an Azure service, because restore nodes are VMs and Azure doesn't allow a VM's
+            network interface in a delegated subnet.
+          items:
+            type: string
+          minItems: 1
+          type: array
+      required:
+      - region
+      - resourceGroup
+      - subnetNames
+      - vnetName
+      type: object
+    AzureRestoreAccountConnectivityConfigInput:
+      example:
+        vnetConfigurations:
+        - resourceGroup: my-resource-group
+          subnetNames:
+          - subnetNames
+          - subnetNames
+          vnetName: my-vnet
+          region: eastus
+        - resourceGroup: my-resource-group
+          subnetNames:
+          - subnetNames
+          - subnetNames
+          vnetName: my-vnet
+          region: eastus
+      nullable: true
+      properties:
+        vnetConfigurations:
+          description: VNETs to configure. At most one per region.
+          items:
+            $ref: '#/components/schemas/AzureVnetConnectivityConfigInput'
+          type: array
       type: object
     UpdateRestoreAccountConnectivityConfigRequest:
       example:
@@ -19475,11 +19635,27 @@ components:
               availabilityZone: us-east-1a
             - subnetId: subnet-01234567890123456
               availabilityZone: us-east-1a
+        azure:
+          vnetConfigurations:
+          - resourceGroup: my-resource-group
+            subnetNames:
+            - subnetNames
+            - subnetNames
+            vnetName: my-vnet
+            region: eastus
+          - resourceGroup: my-resource-group
+            subnetNames:
+            - subnetNames
+            - subnetNames
+            vnetName: my-vnet
+            region: eastus
       properties:
         aws:
           $ref: '#/components/schemas/AwsRestoreAccountConnectivityConfig'
         gcp:
           $ref: '#/components/schemas/GcpRestoreAccountConnectivityConfig'
+        azure:
+          $ref: '#/components/schemas/AzureRestoreAccountConnectivityConfigInput'
       type: object
     UpdateRestoreAccountConnectivityConfigResponse:
       example:
@@ -19534,6 +19710,20 @@ components:
                   availabilityZone: us-east-1a
                 - subnetId: subnet-01234567890123456
                   availabilityZone: us-east-1a
+            azure:
+              vnetConfigurations:
+              - resourceGroup: my-resource-group
+                subnetNames:
+                - subnetNames
+                - subnetNames
+                vnetName: my-vnet
+                region: eastus
+              - resourceGroup: my-resource-group
+                subnetNames:
+                - subnetNames
+                - subnetNames
+                vnetName: my-vnet
+                region: eastus
       properties:
         restoreAccountConfig:
           $ref: '#/components/schemas/RestoreAccountConnectivityConfig'
@@ -19795,6 +19985,7 @@ components:
       - CHATGPT_ENTERPRISE_BACKUP
       - AWS_AGENTCORE_BACKUP
       - GCP_VERTEX_AI_BACKUP
+      - AZURE_FOUNDRY_BACKUP
     BackupJobTypeFilters:
       additionalProperties: false
       example:
@@ -20724,6 +20915,7 @@ components:
       - OKTA_RESTORE
       - AWS_AGENTCORE_RESTORE
       - GCP_VERTEX_AI_RESTORE
+      - AZURE_FOUNDRY_RESTORE
       - AZURE_ENTRA_ID_MICROSOFT_365_RESTORE
       - EXPORT_ACCESS_DENIED_ITEMS
       - INSTANT_FILE_DOWNLOAD

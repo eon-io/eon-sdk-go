@@ -21,6 +21,7 @@ var _ MappedNullable = &UpdateRestoreAccountConnectivityConfigRequest{}
 type UpdateRestoreAccountConnectivityConfigRequest struct {
 	Aws NullableAwsRestoreAccountConnectivityConfig `json:"aws,omitempty"`
 	Gcp NullableGcpRestoreAccountConnectivityConfig `json:"gcp,omitempty"`
+	Azure NullableAzureRestoreAccountConnectivityConfigInput `json:"azure,omitempty"`
 }
 
 // NewUpdateRestoreAccountConnectivityConfigRequest instantiates a new UpdateRestoreAccountConnectivityConfigRequest object
@@ -124,6 +125,48 @@ func (o *UpdateRestoreAccountConnectivityConfigRequest) UnsetGcp() {
 	o.Gcp.Unset()
 }
 
+// GetAzure returns the Azure field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateRestoreAccountConnectivityConfigRequest) GetAzure() AzureRestoreAccountConnectivityConfigInput {
+	if o == nil || IsNil(o.Azure.Get()) {
+		var ret AzureRestoreAccountConnectivityConfigInput
+		return ret
+	}
+	return *o.Azure.Get()
+}
+
+// GetAzureOk returns a tuple with the Azure field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateRestoreAccountConnectivityConfigRequest) GetAzureOk() (*AzureRestoreAccountConnectivityConfigInput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Azure.Get(), o.Azure.IsSet()
+}
+
+// HasAzure returns a boolean if a field has been set.
+func (o *UpdateRestoreAccountConnectivityConfigRequest) HasAzure() bool {
+	if o != nil && o.Azure.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAzure gets a reference to the given NullableAzureRestoreAccountConnectivityConfigInput and assigns it to the Azure field.
+func (o *UpdateRestoreAccountConnectivityConfigRequest) SetAzure(v AzureRestoreAccountConnectivityConfigInput) {
+	o.Azure.Set(&v)
+}
+// SetAzureNil sets the value for Azure to be an explicit nil
+func (o *UpdateRestoreAccountConnectivityConfigRequest) SetAzureNil() {
+	o.Azure.Set(nil)
+}
+
+// UnsetAzure ensures that no value is present for Azure, not even an explicit nil
+func (o *UpdateRestoreAccountConnectivityConfigRequest) UnsetAzure() {
+	o.Azure.Unset()
+}
+
 func (o UpdateRestoreAccountConnectivityConfigRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -139,6 +182,9 @@ func (o UpdateRestoreAccountConnectivityConfigRequest) ToMap() (map[string]inter
 	}
 	if o.Gcp.IsSet() {
 		toSerialize["gcp"] = o.Gcp.Get()
+	}
+	if o.Azure.IsSet() {
+		toSerialize["azure"] = o.Azure.Get()
 	}
 	return toSerialize, nil
 }

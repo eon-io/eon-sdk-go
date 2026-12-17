@@ -21,6 +21,7 @@ var _ MappedNullable = &ProviderRestoreAccountConnectivityConfig{}
 type ProviderRestoreAccountConnectivityConfig struct {
 	Aws NullableAwsRestoreAccountConnectivityConfig `json:"aws,omitempty"`
 	Gcp NullableGcpRestoreAccountConnectivityConfig `json:"gcp,omitempty"`
+	Azure NullableAzureRestoreAccountConnectivityConfig `json:"azure,omitempty"`
 }
 
 // NewProviderRestoreAccountConnectivityConfig instantiates a new ProviderRestoreAccountConnectivityConfig object
@@ -124,6 +125,48 @@ func (o *ProviderRestoreAccountConnectivityConfig) UnsetGcp() {
 	o.Gcp.Unset()
 }
 
+// GetAzure returns the Azure field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ProviderRestoreAccountConnectivityConfig) GetAzure() AzureRestoreAccountConnectivityConfig {
+	if o == nil || IsNil(o.Azure.Get()) {
+		var ret AzureRestoreAccountConnectivityConfig
+		return ret
+	}
+	return *o.Azure.Get()
+}
+
+// GetAzureOk returns a tuple with the Azure field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ProviderRestoreAccountConnectivityConfig) GetAzureOk() (*AzureRestoreAccountConnectivityConfig, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Azure.Get(), o.Azure.IsSet()
+}
+
+// HasAzure returns a boolean if a field has been set.
+func (o *ProviderRestoreAccountConnectivityConfig) HasAzure() bool {
+	if o != nil && o.Azure.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAzure gets a reference to the given NullableAzureRestoreAccountConnectivityConfig and assigns it to the Azure field.
+func (o *ProviderRestoreAccountConnectivityConfig) SetAzure(v AzureRestoreAccountConnectivityConfig) {
+	o.Azure.Set(&v)
+}
+// SetAzureNil sets the value for Azure to be an explicit nil
+func (o *ProviderRestoreAccountConnectivityConfig) SetAzureNil() {
+	o.Azure.Set(nil)
+}
+
+// UnsetAzure ensures that no value is present for Azure, not even an explicit nil
+func (o *ProviderRestoreAccountConnectivityConfig) UnsetAzure() {
+	o.Azure.Unset()
+}
+
 func (o ProviderRestoreAccountConnectivityConfig) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -139,6 +182,9 @@ func (o ProviderRestoreAccountConnectivityConfig) ToMap() (map[string]interface{
 	}
 	if o.Gcp.IsSet() {
 		toSerialize["gcp"] = o.Gcp.Get()
+	}
+	if o.Azure.IsSet() {
+		toSerialize["azure"] = o.Azure.Get()
 	}
 	return toSerialize, nil
 }
