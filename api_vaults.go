@@ -44,6 +44,10 @@ CreateVault Create Vault
 
 Description: Creates a vault in the specified project.
 
+The vault can return with the status `CREATING` while Eon sets up its storage.
+Poll [Get Vault](/api/reference/get-vault) until the status is `ACTIVE` before you use the vault.
+If setup fails, the status changes to `CREATION_FAILED`.
+
 By default, vaults are encrypted using an Eon-managed KMS key.
 However, if your requirements mandate control over encryption keys, you can use a customer-managed KMS key.
 For more information, see [About Self-Managed Vault Keys].
