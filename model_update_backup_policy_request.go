@@ -27,7 +27,7 @@ type UpdateBackupPolicyRequest struct {
 	Enabled *bool `json:"enabled,omitempty"`
 	ResourceSelector BackupPolicyResourceSelector `json:"resourceSelector"`
 	BackupPlan BackupPolicyPlan `json:"backupPlan"`
-	// Deprecated: use `tags`. Tag keys to set. Keys the policy already has keep their values, new keys get an empty value, and other keys are removed. You can't set both `labels` and `tags`. 
+	// Deprecated: use `tags`. Support for `labels` ends on March 31, 2027. Tag keys to set. Keys the policy already has keep their values, new keys get an empty value, and other keys are removed. You can't set both `labels` and `tags`. 
 	// Deprecated
 	Labels []string `json:"labels,omitempty"`
 	// Key-value metadata for filtering and searching for backup policies. Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources. Up to 50 tags. Keys are 1-128 characters, case-sensitive, and can't start with `eon:`. A key starts with a letter or a digit, doesn't end with a space, and contains only letters, digits, spaces, and `_ . : / + - @` (pattern `^[\\p{L}\\p{N}][\\p{L}\\p{N} _.:/+\\-@]*$`). Values can be empty and are up to 256 characters. Replaces the policy's tags. If you omit both `tags` and `labels`, the policy's tags are removed. 

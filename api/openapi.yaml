@@ -112,6 +112,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - create:controls
       x-audit-log:
@@ -196,6 +197,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:controls
       x-audit-log:
@@ -253,6 +255,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - delete:controls
       x-audit-log:
@@ -318,6 +321,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:controls
       x-audit-log:
@@ -387,6 +391,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:controls
       x-audit-log:
@@ -467,6 +472,7 @@ paths:
       summary: Create Finding Exclusion
       tags:
       - findingExclusions
+      x-product: backup
       x-permissions:
       - create:infected_exclude_paths
       x-audit-log:
@@ -558,6 +564,7 @@ paths:
       summary: List Finding Exclusions
       tags:
       - findingExclusions
+      x-product: backup
       x-permissions:
       - read:infected_exclude_paths
       x-audit-log:
@@ -622,6 +629,7 @@ paths:
       summary: Delete Finding Exclusion
       tags:
       - findingExclusions
+      x-product: backup
       x-permissions:
       - delete:infected_exclude_paths
       x-audit-log:
@@ -690,6 +698,7 @@ paths:
       summary: Get Finding Exclusion
       tags:
       - findingExclusions
+      x-product: backup
       x-permissions:
       - read:infected_exclude_paths
       x-audit-log:
@@ -778,6 +787,7 @@ paths:
       summary: Update Finding Exclusion
       tags:
       - findingExclusions
+      x-product: backup
       x-permissions:
       - update:infected_exclude_paths
       x-audit-log:
@@ -845,6 +855,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:restore
       x-audit-log:
@@ -923,6 +934,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:restore
       x-audit-log:
@@ -1010,6 +1022,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:restore
       x-audit-log:
@@ -1079,6 +1092,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:restore
       x-audit-log:
@@ -1148,6 +1162,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:restore
       x-audit-log:
@@ -1252,6 +1267,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:restore
       x-audit-log:
@@ -1319,6 +1335,7 @@ paths:
       - notificationPolicies
       x-internal: false
       x-sensitive-payload: true
+      x-product: backup
       x-permissions:
       - create:notification_policies
       x-audit-log:
@@ -1404,6 +1421,7 @@ paths:
       tags:
       - notificationPolicies
       x-internal: false
+      x-product: backup
       x-permissions:
       - read:notification_policies
       x-audit-log:
@@ -1471,6 +1489,12 @@ paths:
             Applicable only when the method is protected by an [action approval policy].
 
             [action approval policy]: /api/using-the-api/action-approvals
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Notification policy ID isn't a valid UUID.
         "404":
           description: "Notification policy wasn't found, or the action approval request\
             \ id in X-Action-Approval-Request-Id was not found."
@@ -1495,6 +1519,7 @@ paths:
       tags:
       - notificationPolicies
       x-internal: false
+      x-product: backup
       x-permissions:
       - delete:notification_policies
       x-audit-log:
@@ -1544,6 +1569,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/GetNotificationPolicyResponse'
           description: Notification policy retrieved.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Notification policy ID isn't a valid UUID.
         "404":
           description: Notification policy wasn't found.
         "1XX":
@@ -1566,6 +1597,7 @@ paths:
       tags:
       - notificationPolicies
       x-internal: false
+      x-product: backup
       x-permissions:
       - read:notification_policies
       x-audit-log:
@@ -1675,6 +1707,7 @@ paths:
       - notificationPolicies
       x-internal: false
       x-sensitive-payload: true
+      x-product: backup
       x-permissions:
       - update:notification_policies
       x-audit-log:
@@ -1726,8 +1759,20 @@ paths:
               schema:
                 $ref: '#/components/schemas/TestNotificationPolicyResponse'
           description: Test notification sent.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Notification policy ID isn't a valid UUID.
         "404":
           description: Notification policy wasn't found.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: The test notification couldn't be sent to the destination.
         "1XX":
           description: Informational
         "3XX":
@@ -1748,6 +1793,7 @@ paths:
       tags:
       - notificationPolicies
       x-internal: false
+      x-product: backup
       x-permissions:
       - update:notification_policies
       x-audit-log:
@@ -1792,6 +1838,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions: []
       x-audit-log:
         excluded: true
@@ -1842,6 +1889,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions:
       - create:account_roles
       x-audit-log:
@@ -1910,6 +1958,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions: []
       x-audit-log:
         excluded: true
@@ -1955,6 +2004,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions:
       - delete:account_roles
       x-audit-log:
@@ -2008,6 +2058,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions: []
       x-audit-log:
         excluded: true
@@ -2065,6 +2116,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions:
       - update:account_roles
       x-audit-log:
@@ -2132,6 +2184,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions:
       - read:idp_configs
       x-audit-log:
@@ -2184,6 +2237,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions:
       - admin:idp_groups
       x-audit-log:
@@ -2252,6 +2306,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions:
       - read:idp_groups
       x-audit-log:
@@ -2301,6 +2356,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions:
       - admin:idp_groups
       x-audit-log:
@@ -2354,6 +2410,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions:
       - read:idp_groups
       x-audit-log:
@@ -2413,6 +2470,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions:
       - admin:idp_groups
       x-audit-log:
@@ -2477,6 +2535,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - create:source_accounts
       x-audit-log:
@@ -2566,6 +2625,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions: []
       x-audit-log:
         excluded: true
@@ -2629,6 +2689,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - delete:source_accounts
       x-audit-log:
@@ -2694,6 +2755,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions: []
       x-audit-log:
         excluded: true
@@ -2765,6 +2827,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:source_accounts
       x-audit-log:
@@ -2834,6 +2897,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:source_accounts
       x-audit-log:
@@ -2899,6 +2963,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:source_accounts
       x-audit-log:
@@ -2962,6 +3027,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - delete:source_accounts
       x-audit-log:
@@ -3027,6 +3093,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:source_accounts
       x-audit-log:
@@ -3095,6 +3162,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:source_accounts
       x-audit-log:
@@ -3160,6 +3228,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - create:source_accounts
       x-audit-log:
@@ -3239,6 +3308,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions: []
       x-audit-log:
         excluded: true
@@ -3299,6 +3369,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:source_accounts
       x-audit-log:
@@ -3368,6 +3439,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:source_accounts
       x-audit-log:
@@ -3460,6 +3532,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - create:restore_accounts
       x-mpa:
@@ -3541,6 +3614,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:restore_accounts
       x-audit-log:
@@ -3602,6 +3676,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:restore_accounts
       x-audit-log:
@@ -3669,6 +3744,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:restore_accounts
       x-audit-log:
@@ -3759,6 +3835,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - create:restore_accounts
       x-mpa:
@@ -3847,6 +3924,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:restore_accounts
       x-audit-log:
@@ -3911,6 +3989,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - delete:restore_accounts
       x-audit-log:
@@ -3976,6 +4055,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:restore_accounts
       x-audit-log:
@@ -4046,6 +4126,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:restore_accounts
       x-audit-log:
@@ -4113,6 +4194,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:restore_accounts
       x-audit-log:
@@ -4205,6 +4287,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:restore_accounts
       x-mpa:
@@ -4268,6 +4351,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - delete:restore_accounts
       x-audit-log:
@@ -4332,6 +4416,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:restore_accounts
       x-audit-log:
@@ -4401,6 +4486,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:restore_accounts
       x-audit-log:
@@ -4463,6 +4549,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - delete:restore_accounts
       x-audit-log:
@@ -4529,6 +4616,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:restore_accounts
       x-audit-log:
@@ -4596,6 +4684,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:restore_accounts
       x-audit-log:
@@ -4684,6 +4773,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:jobs
       x-audit-log:
@@ -4745,6 +4835,7 @@ paths:
       - jobs
       x-mcp: true
       x-local-mcp: true
+      x-product: backup
       x-permissions:
       - read:jobs
       x-audit-log:
@@ -4836,6 +4927,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:jobs
       x-audit-log:
@@ -4897,6 +4989,7 @@ paths:
       - jobs
       x-mcp: true
       x-local-mcp: true
+      x-product: backup
       x-permissions:
       - read:jobs
       x-audit-log:
@@ -4978,6 +5071,7 @@ paths:
       x-internal: false
       x-mcp: true
       x-local-mcp: true
+      x-product: backup
       x-permissions:
       - create:jobs
       x-audit-log:
@@ -5056,6 +5150,7 @@ paths:
       tags:
       - resources
       x-internal: false
+      x-product: backup
       x-permissions:
       - read:inventory
       x-audit-log:
@@ -5134,6 +5229,7 @@ paths:
       tags:
       - resources
       x-internal: false
+      x-product: backup
       x-permissions:
       - update:inventory
       x-audit-log:
@@ -5201,6 +5297,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - admin:restore_templates
       x-audit-log:
@@ -5277,6 +5374,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - admin:restore_templates
       x-audit-log:
@@ -5370,6 +5468,7 @@ paths:
         - entityType: backup_policy_retention
           in: reqBody
           key: backupPlan
+      x-product: backup
       x-permissions:
       - create:policies
       x-audit-log:
@@ -5459,6 +5558,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:policies
       x-audit-log:
@@ -5545,6 +5645,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - delete:policies
       x-audit-log:
@@ -5617,6 +5718,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:policies
       x-audit-log:
@@ -5720,6 +5822,7 @@ paths:
         - entityType: backup_policy_retention
           in: reqBody
           key: backupPlan
+      x-product: backup
       x-permissions:
       - update:policies
       x-audit-log:
@@ -5808,6 +5911,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - create:vaults
       x-audit-log:
@@ -5874,6 +5978,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:vaults
       x-audit-log:
@@ -5941,6 +6046,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - update:vaults
       x-audit-log:
@@ -6026,6 +6132,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:vaults
       x-audit-log:
@@ -6119,6 +6226,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_file
       x-audit-log:
@@ -6252,6 +6360,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -6389,6 +6498,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -6526,6 +6636,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -6663,6 +6774,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -6802,6 +6914,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -6944,6 +7057,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7083,6 +7197,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7220,6 +7335,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7357,6 +7473,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7497,6 +7614,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7637,6 +7755,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7777,6 +7896,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7917,6 +8037,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -8023,6 +8144,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
+      x-product: backup
       x-permissions:
       - create:db
       x-audit-log:
@@ -8106,6 +8228,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - create:db
       x-audit-log:
@@ -8201,6 +8324,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - create:db
       x-audit-log:
@@ -8303,6 +8427,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:inventory
       x-audit-log:
@@ -8377,6 +8502,7 @@ paths:
       - resources
       x-mcp: true
       x-local-mcp: true
+      x-product: backup
       x-permissions:
       - read:inventory
       x-audit-log:
@@ -8447,6 +8573,7 @@ paths:
         - in: path
           entityType: resource
           key: id
+      x-product: backup
       x-permissions:
       - update:data_classification
       x-audit-log:
@@ -8518,6 +8645,7 @@ paths:
       summary: Override Data Classes
       tags:
       - resources
+      x-product: backup
       x-permissions:
       - update:data_classification
       x-audit-log:
@@ -8592,6 +8720,7 @@ paths:
         - in: path
           entityType: resource
           key: id
+      x-product: backup
       x-permissions:
       - update:environment_classification
       x-audit-log:
@@ -8670,6 +8799,7 @@ paths:
         - in: path
           entityType: resource
           key: id
+      x-product: backup
       x-permissions:
       - update:environment_classification
       x-audit-log:
@@ -8736,6 +8866,7 @@ paths:
       summary: Exclude Resource from Backup
       tags:
       - resources
+      x-product: backup
       x-permissions:
       - update:exclude_resource
       x-audit-log:
@@ -8808,6 +8939,7 @@ paths:
       summary: Cancel Resource Backup Exclusion
       tags:
       - resources
+      x-product: backup
       x-permissions:
       - update:exclude_resource
       x-audit-log:
@@ -8898,6 +9030,7 @@ paths:
       summary: Exclude Volume from Backup
       tags:
       - resources
+      x-product: backup
       x-permissions:
       - update:exclude_resource
       x-audit-log:
@@ -8987,6 +9120,7 @@ paths:
       summary: Cancel Volume Backup Exclusion
       tags:
       - resources
+      x-product: backup
       x-permissions:
       - update:exclude_resource
       x-audit-log:
@@ -9066,6 +9200,7 @@ paths:
         - in: path
           entityType: snapshot
           key: id
+      x-product: backup
       x-permissions:
       - read:inventory
       x-audit-log:
@@ -9145,6 +9280,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - create:jobs
       x-audit-log:
@@ -9244,6 +9380,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - create:jobs
       x-mpa:
@@ -9354,6 +9491,7 @@ paths:
         - in: path
           entityType: resource
           key: id
+      x-product: backup
       x-permissions:
       - read:inventory
       x-audit-log:
@@ -9414,6 +9552,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions:
       - update:rotate_api_credentials_secret
       x-audit-log:
@@ -9465,6 +9604,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions:
       - update:rotate_self_api_credentials_secret
       x-audit-log:
@@ -9530,6 +9670,7 @@ paths:
       summary: Get Access Token
       tags:
       - auth
+      x-product: platform
       x-permissions: []
       x-internal: false
       x-data-access:
@@ -9600,6 +9741,7 @@ paths:
       summary: Get Access Token (OAuth 2)
       tags:
       - auth
+      x-product: platform
       x-permissions: []
       x-internal: false
       x-data-access:
@@ -9682,6 +9824,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: platform
       x-permissions:
       - read:cost_data
       x-audit-log:
@@ -9758,6 +9901,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
+      x-product: backup
       x-permissions:
       - read:dashboard
       x-audit-log:
@@ -9846,6 +9990,7 @@ paths:
       summary: List Action Approval Rules (Deprecated)
       tags:
       - actionApprovals
+      x-product: backup
       x-permissions:
       - read:action_approval_rules
       x-audit-log:
@@ -9908,6 +10053,7 @@ paths:
       summary: Create Action Approval Rule
       tags:
       - actionApprovals
+      x-product: backup
       x-permissions:
       - create:action_approval_rules
       x-audit-log:
@@ -9999,6 +10145,7 @@ paths:
       summary: List Action Approval Rules
       tags:
       - actionApprovals
+      x-product: backup
       x-permissions:
       - read:action_approval_rules
       x-audit-log:
@@ -10060,6 +10207,7 @@ paths:
       summary: Delete Action Approval Rule
       tags:
       - actionApprovals
+      x-product: backup
       x-permissions:
       - delete:action_approval_rules
       x-audit-log:
@@ -10128,6 +10276,7 @@ paths:
       summary: Get Action Approval Rule
       tags:
       - actionApprovals
+      x-product: backup
       x-permissions:
       - read:action_approval_rules
       x-audit-log:
@@ -10212,6 +10361,7 @@ paths:
       summary: Update Action Approval Rule
       tags:
       - actionApprovals
+      x-product: backup
       x-permissions:
       - update:action_approval_rules
       x-audit-log:
@@ -10303,6 +10453,7 @@ paths:
       summary: Update Action Approval Rule (Deprecated)
       tags:
       - actionApprovals
+      x-product: backup
       x-permissions:
       - update:action_approval_rules
       x-audit-log:
@@ -10379,6 +10530,7 @@ paths:
       tags:
       - actionApprovals
       x-internal: false
+      x-product: backup
       x-permissions: []
       x-mcp: true
       x-local-mcp: true
@@ -10462,6 +10614,7 @@ paths:
       tags:
       - actionApprovals
       x-internal: false
+      x-product: backup
       x-permissions: []
       x-audit-log:
         action: update
@@ -10559,6 +10712,7 @@ paths:
       x-mcp: true
       x-local-mcp: true
       x-internal: false
+      x-product: backup
       x-permissions: []
       x-audit-log:
         action: create
@@ -12795,6 +12949,7 @@ components:
       - NOTIFICATION_POLICY_DESTINATION_TYPE_WEBHOOK
       - NOTIFICATION_POLICY_DESTINATION_TYPE_SERVICE_NOW
       - NOTIFICATION_POLICY_DESTINATION_TYPE_DATADOG
+      x-extensible-enum: true
     NotificationPolicyDestinationSlack:
       description: |
         Slack destination.
@@ -13161,6 +13316,10 @@ components:
       - GDSG_SLA_BREACHED
       - GDSG_SYSTEM_INACCESSIBLE
       - GDSG_WORKER_FAILURE
+      - GDSG_INFRA_UPDATE_FAILED
+      - GDSG_INFRA_UPDATE_SUCCEEDED
+      - GDSG_ACCESS_DOMAIN_UNBOUND
+      - GDSG_ACCESS_DOMAIN_BOUND
       - CLASSIFICATION_POLICY_CREATED
       - CLASSIFICATION_POLICY_UPDATED
       - CLASSIFICATION_POLICY_DELETED
@@ -13238,6 +13397,10 @@ components:
       - NOTIFICATION_EVENT_TYPE_GDSG_SLA_BREACHED
       - NOTIFICATION_EVENT_TYPE_GDSG_SYSTEM_INACCESSIBLE
       - NOTIFICATION_EVENT_TYPE_GDSG_WORKER_FAILURE
+      - NOTIFICATION_EVENT_TYPE_GDSG_INFRA_UPDATE_FAILED
+      - NOTIFICATION_EVENT_TYPE_GDSG_INFRA_UPDATE_SUCCEEDED
+      - NOTIFICATION_EVENT_TYPE_GDSG_ACCESS_DOMAIN_UNBOUND
+      - NOTIFICATION_EVENT_TYPE_GDSG_ACCESS_DOMAIN_BOUND
       - NOTIFICATION_EVENT_TYPE_CLASSIFICATION_POLICY_CREATED
       - NOTIFICATION_EVENT_TYPE_CLASSIFICATION_POLICY_UPDATED
       - NOTIFICATION_EVENT_TYPE_CLASSIFICATION_POLICY_DELETED
@@ -13261,6 +13424,10 @@ components:
       - GDSG_SLA_BREACHED
       - GDSG_SYSTEM_INACCESSIBLE
       - GDSG_WORKER_FAILURE
+      - GDSG_INFRA_UPDATE_FAILED
+      - GDSG_INFRA_UPDATE_SUCCEEDED
+      - GDSG_ACCESS_DOMAIN_UNBOUND
+      - GDSG_ACCESS_DOMAIN_BOUND
       - BI_RECOMMENDATIONS_PENDING
       - CLOUD_ACCOUNT_UPDATED
       - CLOUD_ACCOUNT_DELETED
@@ -20532,7 +20699,7 @@ components:
         labels:
           deprecated: true
           description: |
-            Deprecated: use `tags`.
+            Deprecated: use `tags`. Support for `labels` ends on March 31, 2027.
             The keys of `tags`, sorted.
           example:
           - cost-center
@@ -24160,7 +24327,7 @@ components:
         labels:
           deprecated: true
           description: |
-            Deprecated: use `tags`.
+            Deprecated: use `tags`. Support for `labels` ends on March 31, 2027.
             Tag keys to set, each with an empty value.
             You can't set both `labels` and `tags`.
           example:
@@ -24576,7 +24743,7 @@ components:
         labels:
           deprecated: true
           description: |
-            Deprecated: use `tags`.
+            Deprecated: use `tags`. Support for `labels` ends on March 31, 2027.
             The keys of `tags`, sorted.
           example:
           - cost-center
@@ -26653,7 +26820,7 @@ components:
         labels:
           deprecated: true
           description: |
-            Deprecated: use `tags`.
+            Deprecated: use `tags`. Support for `labels` ends on March 31, 2027.
             Tag keys to set. Keys the policy already has keep their values, new keys get an empty value, and other keys are removed.
             You can't set both `labels` and `tags`.
           example:
@@ -27140,7 +27307,7 @@ components:
         labels:
           deprecated: true
           description: |
-            Deprecated: use `tags`.
+            Deprecated: use `tags`. Support for `labels` ends on March 31, 2027.
             Tag keys to set, each with an empty value.
             You can't set both `labels` and `tags`.
           example:
@@ -27251,7 +27418,7 @@ components:
         labels:
           deprecated: true
           description: |
-            Deprecated: use `tags`.
+            Deprecated: use `tags`. Support for `labels` ends on March 31, 2027.
             Tag keys to set. Keys the vault already has keep their values, new keys get an empty value, and other keys are removed.
             You can't set both `labels` and `tags`.
           example:
@@ -33806,6 +33973,9 @@ components:
       - AWS_S3_COLD_TIER_STORAGE_METERING_DIMENSION
       - AWS_S3_COLD_TIER_MANAGED_OBJECTS_METERING_DIMENSION
       - AWS_S3_COLD_TIER_RESTORE_METERING_DIMENSION
+      - AZURE_STORAGE_ACCOUNT_COLD_TIER_STORAGE_METERING_DIMENSION
+      - AZURE_STORAGE_ACCOUNT_COLD_TIER_MANAGED_OBJECTS_METERING_DIMENSION
+      - AZURE_STORAGE_ACCOUNT_COLD_TIER_RESTORE_METERING_DIMENSION
       - AI_AGENT_ECU_METERING_DIMENSION
       - VSPHERE_VM_METERING_DIMENSION
       - ERA_API_READ_METERING_DIMENSION
@@ -33815,6 +33985,8 @@ components:
       - YUKON_STREAMING_SOURCE_BYTES_METERING_DIMENSION
       - YUKON_STREAMING_ICEBERG_LOGICAL_STORAGE_METERING_DIMENSION
       - YUKON_QUICK_QUERY_BYTES_SCANNED_METERING_DIMENSION
+      - YUKON_STREAMING_SAMPLED_OUT_BYTES_METERING_DIMENSION
+      - YUKON_AGGREGATION_STATE_STORAGE_METERING_DIMENSION
       - YUKON_STREAMING_SORTING_SOURCE_BYTES_METERING_DIMENSION
       - YUKON_STREAMING_ICEBERG_PHYSICAL_STORAGE_METERING_DIMENSION
     Cost:
@@ -37731,6 +37903,10 @@ components:
         consoleLink:
           description: Link to the environment in the Eon console.
           type: string
+        accessDomain:
+          description: "The access domain the notification is about, for access domain\
+            \ notifications."
+          type: string
       type: object
     WebhookV1StandardPayloadGdsgOperational:
       description: Standard envelope of the notifications sent when an operational
@@ -37758,6 +37934,10 @@ components:
           - GDSG_SLA_BREACHED
           - GDSG_SYSTEM_INACCESSIBLE
           - GDSG_WORKER_FAILURE
+          - GDSG_INFRA_UPDATE_FAILED
+          - GDSG_INFRA_UPDATE_SUCCEEDED
+          - GDSG_ACCESS_DOMAIN_UNBOUND
+          - GDSG_ACCESS_DOMAIN_BOUND
           type: string
         arguments:
           $ref: '#/components/schemas/WebhookV1StandardPayloadGdsgOperational_arguments'
@@ -37848,6 +38028,10 @@ components:
           GDSG_SLA_BREACHED: '#/components/schemas/WebhookV1StandardPayloadGdsgOperational'
           GDSG_SYSTEM_INACCESSIBLE: '#/components/schemas/WebhookV1StandardPayloadGdsgOperational'
           GDSG_WORKER_FAILURE: '#/components/schemas/WebhookV1StandardPayloadGdsgOperational'
+          GDSG_INFRA_UPDATE_FAILED: '#/components/schemas/WebhookV1StandardPayloadGdsgOperational'
+          GDSG_INFRA_UPDATE_SUCCEEDED: '#/components/schemas/WebhookV1StandardPayloadGdsgOperational'
+          GDSG_ACCESS_DOMAIN_UNBOUND: '#/components/schemas/WebhookV1StandardPayloadGdsgOperational'
+          GDSG_ACCESS_DOMAIN_BOUND: '#/components/schemas/WebhookV1StandardPayloadGdsgOperational'
         propertyName: type
       oneOf:
       - $ref: '#/components/schemas/WebhookV1StandardPayloadBackupJobFailed'

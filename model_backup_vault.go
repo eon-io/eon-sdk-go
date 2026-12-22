@@ -38,7 +38,7 @@ type BackupVault struct {
 	CreationFailureReason *BackupVaultCreationFailureReason `json:"creationFailureReason,omitempty"`
 	// Explanation of why the vault creation failed and what to do about it. Set only for a vault whose creation failed. 
 	CreationErrorMessage *string `json:"creationErrorMessage,omitempty"`
-	// Deprecated: use `tags`. The keys of `tags`, sorted. 
+	// Deprecated: use `tags`. Support for `labels` ends on March 31, 2027. The keys of `tags`, sorted. 
 	// Deprecated
 	Labels []string `json:"labels,omitempty"`
 	// Key-value metadata for filtering and searching for vaults. Doesn't affect backup behavior, access control, or the tags Eon sets on your cloud resources. Up to 50 tags. Keys are 1-128 characters, case-sensitive, and can't start with `eon:`. A key starts with a letter or a digit, doesn't end with a space, and contains only letters, digits, spaces, and `_ . : / + - @` (pattern `^[\\p{L}\\p{N}][\\p{L}\\p{N} _.:/+\\-@]*$`). Values can be empty and are up to 256 characters. 

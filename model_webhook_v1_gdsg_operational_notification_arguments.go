@@ -40,6 +40,8 @@ type WebhookV1GdsgOperationalNotificationArguments struct {
 	SampleError *string `json:"sampleError,omitempty"`
 	// Link to the environment in the Eon console.
 	ConsoleLink *string `json:"consoleLink,omitempty"`
+	// The access domain the notification is about, for access domain notifications.
+	AccessDomain *string `json:"accessDomain,omitempty"`
 }
 
 // NewWebhookV1GdsgOperationalNotificationArguments instantiates a new WebhookV1GdsgOperationalNotificationArguments object
@@ -411,6 +413,38 @@ func (o *WebhookV1GdsgOperationalNotificationArguments) SetConsoleLink(v string)
 	o.ConsoleLink = &v
 }
 
+// GetAccessDomain returns the AccessDomain field value if set, zero value otherwise.
+func (o *WebhookV1GdsgOperationalNotificationArguments) GetAccessDomain() string {
+	if o == nil || IsNil(o.AccessDomain) {
+		var ret string
+		return ret
+	}
+	return *o.AccessDomain
+}
+
+// GetAccessDomainOk returns a tuple with the AccessDomain field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1GdsgOperationalNotificationArguments) GetAccessDomainOk() (*string, bool) {
+	if o == nil || IsNil(o.AccessDomain) {
+		return nil, false
+	}
+	return o.AccessDomain, true
+}
+
+// HasAccessDomain returns a boolean if a field has been set.
+func (o *WebhookV1GdsgOperationalNotificationArguments) HasAccessDomain() bool {
+	if o != nil && !IsNil(o.AccessDomain) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccessDomain gets a reference to the given string and assigns it to the AccessDomain field.
+func (o *WebhookV1GdsgOperationalNotificationArguments) SetAccessDomain(v string) {
+	o.AccessDomain = &v
+}
+
 func (o WebhookV1GdsgOperationalNotificationArguments) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -453,6 +487,9 @@ func (o WebhookV1GdsgOperationalNotificationArguments) ToMap() (map[string]inter
 	}
 	if !IsNil(o.ConsoleLink) {
 		toSerialize["consoleLink"] = o.ConsoleLink
+	}
+	if !IsNil(o.AccessDomain) {
+		toSerialize["accessDomain"] = o.AccessDomain
 	}
 	return toSerialize, nil
 }

@@ -46,15 +46,10 @@ func (v *NotificationPolicyDestinationType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := NotificationPolicyDestinationType(value)
-	for _, existing := range AllowedNotificationPolicyDestinationTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid NotificationPolicyDestinationType", value)
+	// x-extensible-enum (EON-15210): open set. Accept unknown values instead of failing so a
+	// value added to the server's enum does not break decoding for an already-released client.
+	*v = NotificationPolicyDestinationType(value)
+	return nil
 }
 
 // NewNotificationPolicyDestinationTypeFromValue returns a pointer to a valid NotificationPolicyDestinationType

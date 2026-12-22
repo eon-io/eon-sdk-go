@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **ReportIntervalMs** | Pointer to **int64** | Expected report interval, in milliseconds. | [optional] 
 **SampleError** | Pointer to **string** | Sample error message. | [optional] 
 **ConsoleLink** | Pointer to **string** | Link to the environment in the Eon console. | [optional] 
+**AccessDomain** | Pointer to **string** | The access domain the notification is about, for access domain notifications. | [optional] 
 
 ## Methods
 
@@ -309,6 +310,31 @@ SetConsoleLink sets ConsoleLink field to given value.
 `func (o *WebhookV1GdsgOperationalNotificationArguments) HasConsoleLink() bool`
 
 HasConsoleLink returns a boolean if a field has been set.
+
+### GetAccessDomain
+
+`func (o *WebhookV1GdsgOperationalNotificationArguments) GetAccessDomain() string`
+
+GetAccessDomain returns the AccessDomain field if non-nil, zero value otherwise.
+
+### GetAccessDomainOk
+
+`func (o *WebhookV1GdsgOperationalNotificationArguments) GetAccessDomainOk() (*string, bool)`
+
+GetAccessDomainOk returns a tuple with the AccessDomain field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccessDomain
+
+`func (o *WebhookV1GdsgOperationalNotificationArguments) SetAccessDomain(v string)`
+
+SetAccessDomain sets AccessDomain field to given value.
+
+### HasAccessDomain
+
+`func (o *WebhookV1GdsgOperationalNotificationArguments) HasAccessDomain() bool`
+
+HasAccessDomain returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
