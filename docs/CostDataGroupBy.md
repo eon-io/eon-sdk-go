@@ -29,6 +29,10 @@
 
 * `COST_GROUP_BY_ERA_CONNECTOR` (value: `"ERA_CONNECTOR"`)
 
+* `COST_GROUP_BY_YUKON_WORKSPACE` (value: `"YUKON_WORKSPACE"`)
+
+* `COST_GROUP_BY_YUKON_STREAM` (value: `"YUKON_STREAM"`)
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

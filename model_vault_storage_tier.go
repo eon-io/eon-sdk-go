@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-// VaultStorageTier Storage tier used for snapshot data in the Eon vault. - `STANDARD`: all data is in the standard tier. - `COLD`: all data is in the cold tier. - `FROM_SOURCE_STORAGE_CLASS`: each S3 object follows its source storage class. Objects in S3 Standard are in the   standard tier; objects in S3 Standard-IA, S3 One Zone-IA and S3 Glacier Instant Retrieval are in the cold tier;   objects in S3 Intelligent-Tiering are in the cold tier once they were last modified more than 30 days before the   backup. 
+// VaultStorageTier Storage tier used for snapshot data in the Eon vault. - `STANDARD`: all data is in the standard tier. - `COLD`: all data is in the cold tier. - `FROM_SOURCE_STORAGE_CLASS`: each object follows its source storage class or access tier. Objects in S3 Standard are   in the standard tier; objects in S3 Standard-IA, S3 One Zone-IA and S3 Glacier Instant Retrieval are in the cold   tier; objects in S3 Intelligent-Tiering are in the cold tier once they were last modified more than 30 days before   the backup. Azure blobs in the Hot access tier are in the standard tier; blobs in the Cool and Cold access tiers are   in the cold tier; blobs in the Smart access tier are in the cold tier once Azure moved them out of Hot. 
 type VaultStorageTier string
 
 // List of VaultStorageTier

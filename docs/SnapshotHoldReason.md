@@ -21,6 +21,8 @@
 
 * `SNAPSHOT_HOLD_REASON_EMERGENCY_LOCKDOWN` (value: `"EMERGENCY_LOCKDOWN"`)
 
+* `SNAPSHOT_HOLD_REASON_SENSOR_BASE` (value: `"SENSOR_BASE"`)
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

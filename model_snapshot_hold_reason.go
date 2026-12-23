@@ -29,6 +29,7 @@ const (
 	SNAPSHOT_HOLD_REASON_RECENT_RESTORE SnapshotHoldReason = "RECENT_RESTORE"
 	SNAPSHOT_HOLD_REASON_RESTORE_IN_PROGRESS SnapshotHoldReason = "RESTORE_IN_PROGRESS"
 	SNAPSHOT_HOLD_REASON_EMERGENCY_LOCKDOWN SnapshotHoldReason = "EMERGENCY_LOCKDOWN"
+	SNAPSHOT_HOLD_REASON_SENSOR_BASE SnapshotHoldReason = "SENSOR_BASE"
 )
 
 // All allowed values of SnapshotHoldReason enum
@@ -42,6 +43,7 @@ var AllowedSnapshotHoldReasonEnumValues = []SnapshotHoldReason{
 	"RECENT_RESTORE",
 	"RESTORE_IN_PROGRESS",
 	"EMERGENCY_LOCKDOWN",
+	"SENSOR_BASE",
 }
 
 func (v *SnapshotHoldReason) UnmarshalJSON(src []byte) error {

@@ -7887,6 +7887,7 @@ paths:
       tags:
       - snapshots
       x-internal: false
+      x-sensitive-payload: true
       x-data-access:
         excluded: false
         entityRefs:
@@ -11082,6 +11083,7 @@ components:
       - CLAUDE_ENTERPRISE_RESOURCE
       - OKTA_RESOURCE
       - CHATGPT_ENTERPRISE_RESOURCE
+      - GITHUB_RESOURCE
       - VSPHERE_VIRTUAL_MACHINE
     ResourceTypeCondition:
       example:
@@ -11229,6 +11231,7 @@ components:
       - OKTA
       - VSPHERE
       - CHATGPT_ENTERPRISE
+      - GITHUB
     CloudProviderCondition:
       example:
         cloudProviders:
@@ -20154,6 +20157,7 @@ components:
       - CLAUDE_ENTERPRISE_BACKUP
       - OKTA_BACKUP
       - CHATGPT_ENTERPRISE_BACKUP
+      - GITHUB_BACKUP
       - AWS_AGENTCORE_BACKUP
       - GCP_VERTEX_AI_BACKUP
       - AZURE_FOUNDRY_BACKUP
@@ -22993,10 +22997,11 @@ components:
         Storage tier used for snapshot data in the Eon vault.
         - `STANDARD`: all data is in the standard tier.
         - `COLD`: all data is in the cold tier.
-        - `FROM_SOURCE_STORAGE_CLASS`: each S3 object follows its source storage class. Objects in S3 Standard are in the
-          standard tier; objects in S3 Standard-IA, S3 One Zone-IA and S3 Glacier Instant Retrieval are in the cold tier;
-          objects in S3 Intelligent-Tiering are in the cold tier once they were last modified more than 30 days before the
-          backup.
+        - `FROM_SOURCE_STORAGE_CLASS`: each object follows its source storage class or access tier. Objects in S3 Standard are
+          in the standard tier; objects in S3 Standard-IA, S3 One Zone-IA and S3 Glacier Instant Retrieval are in the cold
+          tier; objects in S3 Intelligent-Tiering are in the cold tier once they were last modified more than 30 days before
+          the backup. Azure blobs in the Hot access tier are in the standard tier; blobs in the Cool and Cold access tiers are
+          in the cold tier; blobs in the Smart access tier are in the cold tier once Azure moved them out of Hot.
       enum:
       - STANDARD
       - COLD
@@ -32581,6 +32586,7 @@ components:
       - RECENT_RESTORE
       - RESTORE_IN_PROGRESS
       - EMERGENCY_LOCKDOWN
+      - SENSOR_BASE
       example: LAST_SNAPSHOT_GRACE
       type: string
       x-docs-public-description: |
@@ -32599,6 +32605,7 @@ components:
       - SNAPSHOT_HOLD_REASON_RECENT_RESTORE
       - SNAPSHOT_HOLD_REASON_RESTORE_IN_PROGRESS
       - SNAPSHOT_HOLD_REASON_EMERGENCY_LOCKDOWN
+      - SNAPSHOT_HOLD_REASON_SENSOR_BASE
     InventorySnapshotVolume:
       example:
         providerVolumeId: vol-00b7506c1a2bc8cfd
@@ -33718,6 +33725,8 @@ components:
       - AI_AGENT_APP
       - ERA_COMPANY
       - ERA_CONNECTOR
+      - YUKON_WORKSPACE
+      - YUKON_STREAM
       example: SOURCE_ACCOUNT
       type: string
       x-docs-internal-enum:
@@ -33729,6 +33738,8 @@ components:
       - AI_AGENT_APP
       - ERA_COMPANY
       - ERA_CONNECTOR
+      - YUKON_WORKSPACE
+      - YUKON_STREAM
       x-enum-varnames:
       - COST_GROUP_BY_PRODUCT
       - COST_GROUP_BY_USAGE_TYPE
@@ -33743,6 +33754,8 @@ components:
       - COST_GROUP_BY_AI_AGENT_APP
       - COST_GROUP_BY_ERA_COMPANY
       - COST_GROUP_BY_ERA_CONNECTOR
+      - COST_GROUP_BY_YUKON_WORKSPACE
+      - COST_GROUP_BY_YUKON_STREAM
     QueryCostDataRequest:
       example:
         usageUnit: BYTES

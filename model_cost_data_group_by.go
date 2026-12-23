@@ -33,6 +33,8 @@ const (
 	COST_GROUP_BY_AI_AGENT_APP CostDataGroupBy = "AI_AGENT_APP"
 	COST_GROUP_BY_ERA_COMPANY CostDataGroupBy = "ERA_COMPANY"
 	COST_GROUP_BY_ERA_CONNECTOR CostDataGroupBy = "ERA_CONNECTOR"
+	COST_GROUP_BY_YUKON_WORKSPACE CostDataGroupBy = "YUKON_WORKSPACE"
+	COST_GROUP_BY_YUKON_STREAM CostDataGroupBy = "YUKON_STREAM"
 )
 
 // All allowed values of CostDataGroupBy enum
@@ -50,6 +52,8 @@ var AllowedCostDataGroupByEnumValues = []CostDataGroupBy{
 	"AI_AGENT_APP",
 	"ERA_COMPANY",
 	"ERA_CONNECTOR",
+	"YUKON_WORKSPACE",
+	"YUKON_STREAM",
 }
 
 func (v *CostDataGroupBy) UnmarshalJSON(src []byte) error {
