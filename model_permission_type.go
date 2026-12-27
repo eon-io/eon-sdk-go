@@ -103,6 +103,7 @@ const (
 	SAAS_TEAMS_RESTORE PermissionType = "saas_teams.restore"
 	SAAS_CONTACTS_RESTORE PermissionType = "saas_contacts.restore"
 	SAAS_CALENDAR_RESTORE PermissionType = "saas_calendar.restore"
+	SAAS_MAIL_EXPORT PermissionType = "saas_mail.export"
 	SAAS_USER_DRIVE_EXPORT PermissionType = "saas_user_drive.export"
 	SAAS_SHARED_DRIVE_EXPORT PermissionType = "saas_shared_drive.export"
 	THREAT_DETECTION_CENTER_VIEW PermissionType = "threat_detection_center.view"
@@ -222,6 +223,7 @@ var AllowedPermissionTypeEnumValues = []PermissionType{
 	"saas_teams.restore",
 	"saas_contacts.restore",
 	"saas_calendar.restore",
+	"saas_mail.export",
 	"saas_user_drive.export",
 	"saas_shared_drive.export",
 	"threat_detection_center.view",

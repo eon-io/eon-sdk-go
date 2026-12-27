@@ -169,6 +169,8 @@
 
 * `SAAS_CALENDAR_RESTORE` (value: `"saas_calendar.restore"`)
 
+* `SAAS_MAIL_EXPORT` (value: `"saas_mail.export"`)
+
 * `SAAS_USER_DRIVE_EXPORT` (value: `"saas_user_drive.export"`)
 
 * `SAAS_SHARED_DRIVE_EXPORT` (value: `"saas_shared_drive.export"`)

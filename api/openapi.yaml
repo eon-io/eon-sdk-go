@@ -14275,6 +14275,7 @@ components:
       - saas_teams.restore
       - saas_contacts.restore
       - saas_calendar.restore
+      - saas_mail.export
       - saas_user_drive.export
       - saas_shared_drive.export
       - threat_detection_center.view
@@ -14351,6 +14352,7 @@ components:
       - saas_teams.restore
       - saas_contacts.restore
       - saas_calendar.restore
+      - saas_mail.export
       - saas_user_drive.export
       - saas_shared_drive.export
       - threat_detection_center.view
@@ -21093,6 +21095,7 @@ components:
       - AWS_AGENTCORE_RESTORE
       - GCP_VERTEX_AI_RESTORE
       - AZURE_FOUNDRY_RESTORE
+      - AZURE_FOUNDRY_EXPORT
       - AZURE_ENTRA_ID_MICROSOFT_365_RESTORE
       - EXPORT_ACCESS_DENIED_ITEMS
       - INSTANT_FILE_DOWNLOAD
@@ -22649,6 +22652,7 @@ components:
       - OKTA
       - CLAUDE_ENTERPRISE
       - CHATGPT_ENTERPRISE
+      - GITHUB
       x-enum-varnames:
       - BACKUP_POLICY_TYPE_UNSPECIFIED
       - BACKUP_POLICY_TYPE_STANDARD
