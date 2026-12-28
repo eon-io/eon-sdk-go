@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | Header name, such as &#x60;Authorization&#x60;. Names are case-insensitive and must be unique. A name must be a valid HTTP header name: letters, digits and &#x60;!#$%&amp;&#39;*+-.^_&#x60;|~&#x60;, with no spaces.  | 
+**Name** | **string** | Header name, such as &#x60;Authorization&#x60;. Names are case-insensitive and must be unique. A name must be a valid HTTP header name: letters, digits and &#x60;!#$%&amp;&#39;*+-.^_&#x60;|~&#x60;, with no spaces. Names that start with &#x60;X-Eon-&#x60;, &#x60;X-Forwarded-&#x60; or &#x60;X-Auth-Request-&#x60; are reserved and can&#39;t be used.  | 
 **Value** | Pointer to **string** | Header value: printable ASCII characters and tabs. Required on create, for a new header and when &#x60;url&#x60; changes. Otherwise, omit on update to keep the current value of the header with this &#x60;name&#x60;.  | [optional] 
 
 ## Methods

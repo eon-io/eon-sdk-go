@@ -21,7 +21,7 @@ var _ MappedNullable = &NotificationPolicyWebhookHeader{}
 
 // NotificationPolicyWebhookHeader Custom header sent with each webhook request. Responses return the header's `name` only. 
 type NotificationPolicyWebhookHeader struct {
-	// Header name, such as `Authorization`. Names are case-insensitive and must be unique. A name must be a valid HTTP header name: letters, digits and `!#$%&'*+-.^_`|~`, with no spaces. 
+	// Header name, such as `Authorization`. Names are case-insensitive and must be unique. A name must be a valid HTTP header name: letters, digits and `!#$%&'*+-.^_`|~`, with no spaces. Names that start with `X-Eon-`, `X-Forwarded-` or `X-Auth-Request-` are reserved and can't be used. 
 	Name string `json:"name"`
 	// Header value: printable ASCII characters and tabs. Required on create, for a new header and when `url` changes. Otherwise, omit on update to keep the current value of the header with this `name`. 
 	Value *string `json:"value,omitempty"`
