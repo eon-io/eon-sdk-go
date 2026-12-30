@@ -2037,10 +2037,17 @@ type ApiRestoreFilesRequest struct {
 	id string
 	snapshotId string
 	restoreFilesRequest *RestoreFilesRequest
+	xActionApprovalRequestId *string
 }
 
 func (r ApiRestoreFilesRequest) RestoreFilesRequest(restoreFilesRequest RestoreFilesRequest) ApiRestoreFilesRequest {
 	r.restoreFilesRequest = &restoreFilesRequest
+	return r
+}
+
+// ID of an approved action request. Applicable only when the method is protected by an action approval policy and the action request has been approved.&amp;nbsp;   When used, the current API request must match the original request parameters. The approved action request can be executed only by the original requester. 
+func (r ApiRestoreFilesRequest) XActionApprovalRequestId(xActionApprovalRequestId string) ApiRestoreFilesRequest {
+	r.xActionApprovalRequestId = &xActionApprovalRequestId
 	return r
 }
 
@@ -2117,6 +2124,9 @@ func (a *SnapshotsAPIService) RestoreFilesExecute(r ApiRestoreFilesRequest) (*Re
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.xActionApprovalRequestId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Action-Approval-Request-Id", r.xActionApprovalRequestId, "")
 	}
 	// body params
 	localVarPostBody = r.restoreFilesRequest

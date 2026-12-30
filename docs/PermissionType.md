@@ -109,6 +109,10 @@
 
 * `DATALAKE_OPERATE` (value: `"datalake.operate"`)
 
+* `DATALAKE_CREDENTIAL_PROFILES_USE` (value: `"datalake_credential_profiles.use"`)
+
+* `DATALAKE_CREDENTIAL_PROFILES_MANAGE` (value: `"datalake_credential_profiles.manage"`)
+
 * `COMPLIANCE_VIEW` (value: `"compliance.view"`)
 
 * `CLASSIFICATION_POLICIES_MANAGE` (value: `"classification_policies.manage"`)

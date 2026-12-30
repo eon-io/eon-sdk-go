@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BucketName** | **string** | Name of the bucket. | 
 **RegionName** | **string** | Region where the bucket is located. | 
+**RestoreBlockedReason** | Pointer to [**S3BucketRestoreBlockedReason**](S3BucketRestoreBlockedReason.md) |  | [optional] 
 
 ## Methods
 
@@ -65,6 +66,31 @@ and a boolean to check if the value has been set.
 
 SetRegionName sets RegionName field to given value.
 
+
+### GetRestoreBlockedReason
+
+`func (o *S3Bucket) GetRestoreBlockedReason() S3BucketRestoreBlockedReason`
+
+GetRestoreBlockedReason returns the RestoreBlockedReason field if non-nil, zero value otherwise.
+
+### GetRestoreBlockedReasonOk
+
+`func (o *S3Bucket) GetRestoreBlockedReasonOk() (*S3BucketRestoreBlockedReason, bool)`
+
+GetRestoreBlockedReasonOk returns a tuple with the RestoreBlockedReason field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRestoreBlockedReason
+
+`func (o *S3Bucket) SetRestoreBlockedReason(v S3BucketRestoreBlockedReason)`
+
+SetRestoreBlockedReason sets RestoreBlockedReason field to given value.
+
+### HasRestoreBlockedReason
+
+`func (o *S3Bucket) HasRestoreBlockedReason() bool`
+
+HasRestoreBlockedReason returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

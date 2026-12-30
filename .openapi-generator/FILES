@@ -457,6 +457,7 @@ docs/RestoreVolumeToEbsSnapshotRequest.md
 docs/Role.md
 docs/RoleAccessGroupCondition.md
 docs/S3Bucket.md
+docs/S3BucketRestoreBlockedReason.md
 docs/S3Buckets.md
 docs/S3RestoreDestination.md
 docs/S3RestoreTarget.md
@@ -1089,6 +1090,7 @@ model_restore_volume_to_ebs_snapshot_request.go
 model_role.go
 model_role_access_group_condition.go
 model_s3_bucket.go
+model_s3_bucket_restore_blocked_reason.go
 model_s3_buckets.go
 model_s3_restore_destination.go
 model_s3_restore_target.go

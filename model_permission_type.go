@@ -73,6 +73,8 @@ const (
 	RESTORE_TEMPLATES_MANAGE PermissionType = "restore_templates.manage"
 	DATALAKE_VIEW PermissionType = "datalake.view"
 	DATALAKE_OPERATE PermissionType = "datalake.operate"
+	DATALAKE_CREDENTIAL_PROFILES_USE PermissionType = "datalake_credential_profiles.use"
+	DATALAKE_CREDENTIAL_PROFILES_MANAGE PermissionType = "datalake_credential_profiles.manage"
 	COMPLIANCE_VIEW PermissionType = "compliance.view"
 	CLASSIFICATION_POLICIES_MANAGE PermissionType = "classification_policies.manage"
 	FILE_EXPLORER_DELETE PermissionType = "file_explorer.delete"
@@ -193,6 +195,8 @@ var AllowedPermissionTypeEnumValues = []PermissionType{
 	"restore_templates.manage",
 	"datalake.view",
 	"datalake.operate",
+	"datalake_credential_profiles.use",
+	"datalake_credential_profiles.manage",
 	"compliance.view",
 	"classification_policies.manage",
 	"file_explorer.delete",

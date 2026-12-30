@@ -112,7 +112,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:controls
       x-audit-log:
@@ -197,7 +197,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:controls
       x-audit-log:
@@ -255,7 +255,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - delete:controls
       x-audit-log:
@@ -321,7 +321,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:controls
       x-audit-log:
@@ -391,7 +391,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:controls
       x-audit-log:
@@ -472,7 +472,7 @@ paths:
       summary: Create Finding Exclusion
       tags:
       - findingExclusions
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:infected_exclude_paths
       x-audit-log:
@@ -564,7 +564,7 @@ paths:
       summary: List Finding Exclusions
       tags:
       - findingExclusions
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:infected_exclude_paths
       x-audit-log:
@@ -629,7 +629,7 @@ paths:
       summary: Delete Finding Exclusion
       tags:
       - findingExclusions
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - delete:infected_exclude_paths
       x-audit-log:
@@ -698,7 +698,7 @@ paths:
       summary: Get Finding Exclusion
       tags:
       - findingExclusions
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:infected_exclude_paths
       x-audit-log:
@@ -787,7 +787,7 @@ paths:
       summary: Update Finding Exclusion
       tags:
       - findingExclusions
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:infected_exclude_paths
       x-audit-log:
@@ -855,7 +855,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:restore
       x-audit-log:
@@ -934,7 +934,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:restore
       x-audit-log:
@@ -1022,7 +1022,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:restore
       x-audit-log:
@@ -1092,7 +1092,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:restore
       x-audit-log:
@@ -1162,7 +1162,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:restore
       x-audit-log:
@@ -1267,7 +1267,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:restore
       x-audit-log:
@@ -1335,7 +1335,7 @@ paths:
       - notificationPolicies
       x-internal: false
       x-sensitive-payload: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:notification_policies
       x-audit-log:
@@ -1421,7 +1421,7 @@ paths:
       tags:
       - notificationPolicies
       x-internal: false
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:notification_policies
       x-audit-log:
@@ -1519,7 +1519,7 @@ paths:
       tags:
       - notificationPolicies
       x-internal: false
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - delete:notification_policies
       x-audit-log:
@@ -1597,7 +1597,7 @@ paths:
       tags:
       - notificationPolicies
       x-internal: false
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:notification_policies
       x-audit-log:
@@ -1707,7 +1707,7 @@ paths:
       - notificationPolicies
       x-internal: false
       x-sensitive-payload: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:notification_policies
       x-audit-log:
@@ -1793,7 +1793,7 @@ paths:
       tags:
       - notificationPolicies
       x-internal: false
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:notification_policies
       x-audit-log:
@@ -1838,7 +1838,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions: []
       x-audit-log:
         excluded: true
@@ -1889,7 +1889,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions:
       - create:account_roles
       x-audit-log:
@@ -1958,7 +1958,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions: []
       x-audit-log:
         excluded: true
@@ -2004,7 +2004,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions:
       - delete:account_roles
       x-audit-log:
@@ -2058,7 +2058,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions: []
       x-audit-log:
         excluded: true
@@ -2116,7 +2116,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions:
       - update:account_roles
       x-audit-log:
@@ -2184,7 +2184,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions:
       - read:idp_configs
       x-audit-log:
@@ -2237,7 +2237,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions:
       - admin:idp_groups
       x-audit-log:
@@ -2306,7 +2306,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions:
       - read:idp_groups
       x-audit-log:
@@ -2356,7 +2356,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions:
       - admin:idp_groups
       x-audit-log:
@@ -2410,7 +2410,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions:
       - read:idp_groups
       x-audit-log:
@@ -2470,7 +2470,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions:
       - admin:idp_groups
       x-audit-log:
@@ -2535,7 +2535,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:source_accounts
       x-audit-log:
@@ -2625,7 +2625,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions: []
       x-audit-log:
         excluded: true
@@ -2689,7 +2689,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - delete:source_accounts
       x-audit-log:
@@ -2755,7 +2755,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions: []
       x-audit-log:
         excluded: true
@@ -2827,7 +2827,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:source_accounts
       x-audit-log:
@@ -2897,7 +2897,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:source_accounts
       x-audit-log:
@@ -2963,7 +2963,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:source_accounts
       x-audit-log:
@@ -3027,7 +3027,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - delete:source_accounts
       x-audit-log:
@@ -3093,7 +3093,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:source_accounts
       x-audit-log:
@@ -3162,7 +3162,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:source_accounts
       x-audit-log:
@@ -3228,7 +3228,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:source_accounts
       x-audit-log:
@@ -3308,7 +3308,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions: []
       x-audit-log:
         excluded: true
@@ -3369,7 +3369,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:source_accounts
       x-audit-log:
@@ -3439,7 +3439,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:source_accounts
       x-audit-log:
@@ -3532,7 +3532,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_accounts
       x-mpa:
@@ -3614,7 +3614,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:restore_accounts
       x-audit-log:
@@ -3676,7 +3676,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:restore_accounts
       x-audit-log:
@@ -3744,7 +3744,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:restore_accounts
       x-audit-log:
@@ -3835,7 +3835,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_accounts
       x-mpa:
@@ -3924,7 +3924,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:restore_accounts
       x-audit-log:
@@ -3989,7 +3989,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - delete:restore_accounts
       x-audit-log:
@@ -4055,7 +4055,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:restore_accounts
       x-audit-log:
@@ -4126,7 +4126,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:restore_accounts
       x-audit-log:
@@ -4194,7 +4194,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:restore_accounts
       x-audit-log:
@@ -4287,7 +4287,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:restore_accounts
       x-mpa:
@@ -4351,7 +4351,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - delete:restore_accounts
       x-audit-log:
@@ -4416,7 +4416,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:restore_accounts
       x-audit-log:
@@ -4486,7 +4486,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:restore_accounts
       x-audit-log:
@@ -4549,7 +4549,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - delete:restore_accounts
       x-audit-log:
@@ -4616,7 +4616,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:restore_accounts
       x-audit-log:
@@ -4684,7 +4684,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:restore_accounts
       x-audit-log:
@@ -4773,7 +4773,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:jobs
       x-audit-log:
@@ -4835,7 +4835,7 @@ paths:
       - jobs
       x-mcp: true
       x-local-mcp: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:jobs
       x-audit-log:
@@ -4927,7 +4927,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:jobs
       x-audit-log:
@@ -4989,7 +4989,7 @@ paths:
       - jobs
       x-mcp: true
       x-local-mcp: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:jobs
       x-audit-log:
@@ -5071,7 +5071,7 @@ paths:
       x-internal: false
       x-mcp: true
       x-local-mcp: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:jobs
       x-audit-log:
@@ -5150,7 +5150,7 @@ paths:
       tags:
       - resources
       x-internal: false
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:inventory
       x-audit-log:
@@ -5229,7 +5229,7 @@ paths:
       tags:
       - resources
       x-internal: false
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:inventory
       x-audit-log:
@@ -5297,7 +5297,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - admin:restore_templates
       x-audit-log:
@@ -5374,7 +5374,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - admin:restore_templates
       x-audit-log:
@@ -5468,7 +5468,7 @@ paths:
         - entityType: backup_policy_retention
           in: reqBody
           key: backupPlan
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:policies
       x-audit-log:
@@ -5558,7 +5558,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:policies
       x-audit-log:
@@ -5645,7 +5645,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - delete:policies
       x-audit-log:
@@ -5718,7 +5718,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:policies
       x-audit-log:
@@ -5822,7 +5822,7 @@ paths:
         - entityType: backup_policy_retention
           in: reqBody
           key: backupPlan
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:policies
       x-audit-log:
@@ -5911,7 +5911,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:vaults
       x-audit-log:
@@ -5978,7 +5978,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:vaults
       x-audit-log:
@@ -6046,7 +6046,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:vaults
       x-audit-log:
@@ -6132,7 +6132,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:vaults
       x-audit-log:
@@ -6180,6 +6180,21 @@ paths:
           format: uuid
           type: string
         style: simple
+      - description: |
+          ID of an approved action request.
+          Applicable only when the method is protected by an action approval policy and the action request has been approved.&nbsp;
+
+
+          When used, the current API request must match the original request parameters.
+          The approved action request can be executed only by the original requester.
+        explode: false
+        in: header
+        name: X-Action-Approval-Request-Id
+        required: false
+        schema:
+          format: uuid
+          type: string
+        style: simple
       requestBody:
         content:
           application/json:
@@ -6187,6 +6202,18 @@ paths:
               $ref: '#/components/schemas/RestoreFilesRequest'
         required: true
       responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RestoreJobInitiationResponse'
+          description: |
+            An action request was created in an initial state.
+            The action request needs to be submitted for approval by passing its ID to [Submit Action Approval Request](api:POST/v1/projects/{projectId}/action-approvals/my-requests/{requestId}/submit).
+
+            Applicable only when the method is protected by an [action approval policy].
+
+            [action approval policy]: /api/using-the-api/action-approvals
         "202":
           content:
             application/json:
@@ -6226,9 +6253,15 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_file
+      x-mpa:
+        operation: MPA_OPERATION_RESTORE_RESOURCE
+        target:
+          entityType: snapshot
+          in: path
+          key: snapshotId
       x-audit-log:
         action: trigger
         entityRefs:
@@ -6360,7 +6393,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -6498,7 +6531,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -6636,7 +6669,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -6774,7 +6807,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -6914,7 +6947,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7057,7 +7090,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7197,7 +7230,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7335,7 +7368,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7473,7 +7506,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7614,7 +7647,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7755,7 +7788,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -7897,7 +7930,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -8038,7 +8071,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:restore_resource
       x-mpa:
@@ -8145,7 +8178,7 @@ paths:
         - in: reqBody
           entityType: restore_account
           key: restoreAccountId
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:db
       x-audit-log:
@@ -8229,7 +8262,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:db
       x-audit-log:
@@ -8325,7 +8358,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:db
       x-audit-log:
@@ -8428,7 +8461,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:inventory
       x-audit-log:
@@ -8503,7 +8536,7 @@ paths:
       - resources
       x-mcp: true
       x-local-mcp: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:inventory
       x-audit-log:
@@ -8574,7 +8607,7 @@ paths:
         - in: path
           entityType: resource
           key: id
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:data_classification
       x-audit-log:
@@ -8646,7 +8679,7 @@ paths:
       summary: Override Data Classes
       tags:
       - resources
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:data_classification
       x-audit-log:
@@ -8721,7 +8754,7 @@ paths:
         - in: path
           entityType: resource
           key: id
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:environment_classification
       x-audit-log:
@@ -8800,7 +8833,7 @@ paths:
         - in: path
           entityType: resource
           key: id
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:environment_classification
       x-audit-log:
@@ -8867,7 +8900,7 @@ paths:
       summary: Exclude Resource from Backup
       tags:
       - resources
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:exclude_resource
       x-audit-log:
@@ -8940,7 +8973,7 @@ paths:
       summary: Cancel Resource Backup Exclusion
       tags:
       - resources
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:exclude_resource
       x-audit-log:
@@ -9031,7 +9064,7 @@ paths:
       summary: Exclude Volume from Backup
       tags:
       - resources
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:exclude_resource
       x-audit-log:
@@ -9121,7 +9154,7 @@ paths:
       summary: Cancel Volume Backup Exclusion
       tags:
       - resources
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:exclude_resource
       x-audit-log:
@@ -9201,7 +9234,7 @@ paths:
         - in: path
           entityType: snapshot
           key: id
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:inventory
       x-audit-log:
@@ -9281,7 +9314,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:jobs
       x-audit-log:
@@ -9381,7 +9414,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:jobs
       x-mpa:
@@ -9492,7 +9525,7 @@ paths:
         - in: path
           entityType: resource
           key: id
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:inventory
       x-audit-log:
@@ -9553,7 +9586,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions:
       - update:rotate_api_credentials_secret
       x-audit-log:
@@ -9605,7 +9638,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: backup
       x-permissions:
       - update:rotate_self_api_credentials_secret
       x-audit-log:
@@ -9671,7 +9704,7 @@ paths:
       summary: Get Access Token
       tags:
       - auth
-      x-product: platform
+      x-owner: backup
       x-permissions: []
       x-internal: false
       x-data-access:
@@ -9742,7 +9775,7 @@ paths:
       summary: Get Access Token (OAuth 2)
       tags:
       - auth
-      x-product: platform
+      x-owner: backup
       x-permissions: []
       x-internal: false
       x-data-access:
@@ -9825,7 +9858,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: platform
+      x-owner: billing
       x-permissions:
       - read:cost_data
       x-audit-log:
@@ -9902,7 +9935,7 @@ paths:
       x-internal: false
       x-data-access:
         excluded: true
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:dashboard
       x-audit-log:
@@ -9991,7 +10024,7 @@ paths:
       summary: List Action Approval Rules (Deprecated)
       tags:
       - actionApprovals
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:action_approval_rules
       x-audit-log:
@@ -10054,7 +10087,7 @@ paths:
       summary: Create Action Approval Rule
       tags:
       - actionApprovals
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - create:action_approval_rules
       x-audit-log:
@@ -10146,7 +10179,7 @@ paths:
       summary: List Action Approval Rules
       tags:
       - actionApprovals
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:action_approval_rules
       x-audit-log:
@@ -10208,7 +10241,7 @@ paths:
       summary: Delete Action Approval Rule
       tags:
       - actionApprovals
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - delete:action_approval_rules
       x-audit-log:
@@ -10277,7 +10310,7 @@ paths:
       summary: Get Action Approval Rule
       tags:
       - actionApprovals
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - read:action_approval_rules
       x-audit-log:
@@ -10362,7 +10395,7 @@ paths:
       summary: Update Action Approval Rule
       tags:
       - actionApprovals
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:action_approval_rules
       x-audit-log:
@@ -10454,7 +10487,7 @@ paths:
       summary: Update Action Approval Rule (Deprecated)
       tags:
       - actionApprovals
-      x-product: backup
+      x-owner: backup
       x-permissions:
       - update:action_approval_rules
       x-audit-log:
@@ -10531,7 +10564,7 @@ paths:
       tags:
       - actionApprovals
       x-internal: false
-      x-product: backup
+      x-owner: backup
       x-permissions: []
       x-mcp: true
       x-local-mcp: true
@@ -10615,7 +10648,7 @@ paths:
       tags:
       - actionApprovals
       x-internal: false
-      x-product: backup
+      x-owner: backup
       x-permissions: []
       x-audit-log:
         action: update
@@ -10713,7 +10746,7 @@ paths:
       x-mcp: true
       x-local-mcp: true
       x-internal: false
-      x-product: backup
+      x-owner: backup
       x-permissions: []
       x-audit-log:
         action: create
@@ -11085,6 +11118,7 @@ components:
       - CHATGPT_ENTERPRISE_RESOURCE
       - GITHUB_RESOURCE
       - VSPHERE_VIRTUAL_MACHINE
+      - NUTANIX_VIRTUAL_MACHINE
     ResourceTypeCondition:
       example:
         resourceTypes:
@@ -11223,6 +11257,7 @@ components:
       - PROVIDER_UNSPECIFIED
       example: AWS
       type: string
+      x-extensible-enum: true
       x-docs-internal-enum:
       - GOOGLE_WORKSPACE
       - MICROSOFT_365
@@ -11232,6 +11267,7 @@ components:
       - VSPHERE
       - CHATGPT_ENTERPRISE
       - GITHUB
+      - NUTANIX
     CloudProviderCondition:
       example:
         cloudProviders:
@@ -12777,9 +12813,31 @@ components:
       required:
       - findingExclusion
       type: object
+    S3BucketRestoreBlockedReason:
+      description: |
+        Why the bucket can't be a restore target. Set only when the restore account restricts restores into its own S3
+        buckets to buckets with the tag `eon-allow-restore=true` and ABAC on.
+        - `TAG_MISSING`: the bucket doesn't have the tag `eon-allow-restore=true`. Attribute-based access control (ABAC) isn't
+          checked for such a bucket, and must also be on before a restore.
+        - `ABAC_DISABLED`: the bucket has the tag, but ABAC is off for it.
+        - `UNVERIFIED`: Eon couldn't read the bucket's ABAC status or tags.
+        New values can be added.
+      enum:
+      - ABAC_DISABLED
+      - TAG_MISSING
+      - UNVERIFIED
+      example: TAG_MISSING
+      type: string
+      x-internal: false
+      x-extensible-enum: true
+      x-enum-varnames:
+      - S3_BUCKET_RESTORE_BLOCKED_REASON_ABAC_DISABLED
+      - S3_BUCKET_RESTORE_BLOCKED_REASON_TAG_MISSING
+      - S3_BUCKET_RESTORE_BLOCKED_REASON_UNVERIFIED
     S3Bucket:
       example:
         bucketName: my-restore-bucket
+        restoreBlockedReason: TAG_MISSING
         regionName: us-east-1
       properties:
         bucketName:
@@ -12790,6 +12848,8 @@ components:
           description: Region where the bucket is located.
           example: us-east-1
           type: string
+        restoreBlockedReason:
+          $ref: '#/components/schemas/S3BucketRestoreBlockedReason'
       required:
       - bucketName
       - regionName
@@ -12798,8 +12858,10 @@ components:
       example:
         buckets:
         - bucketName: my-restore-bucket
+          restoreBlockedReason: TAG_MISSING
           regionName: us-east-1
         - bucketName: my-restore-bucket
+          restoreBlockedReason: TAG_MISSING
           regionName: us-east-1
       properties:
         buckets:
@@ -14246,6 +14308,8 @@ components:
       - restore_templates.manage
       - datalake.view
       - datalake.operate
+      - datalake_credential_profiles.use
+      - datalake_credential_profiles.manage
       - compliance.view
       - classification_policies.manage
       - file_explorer.delete
@@ -14325,6 +14389,8 @@ components:
       - restore_templates.manage
       - datalake.view
       - datalake.operate
+      - datalake_credential_profiles.use
+      - datalake_credential_profiles.manage
       - data_catalog.query
       - data_catalog_permissions.manage
       - data_catalog_tags.manage

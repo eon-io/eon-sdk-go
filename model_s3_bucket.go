@@ -25,6 +25,7 @@ type S3Bucket struct {
 	BucketName string `json:"bucketName"`
 	// Region where the bucket is located.
 	RegionName string `json:"regionName"`
+	RestoreBlockedReason *S3BucketRestoreBlockedReason `json:"restoreBlockedReason,omitempty"`
 }
 
 type _S3Bucket S3Bucket
@@ -96,6 +97,38 @@ func (o *S3Bucket) SetRegionName(v string) {
 	o.RegionName = v
 }
 
+// GetRestoreBlockedReason returns the RestoreBlockedReason field value if set, zero value otherwise.
+func (o *S3Bucket) GetRestoreBlockedReason() S3BucketRestoreBlockedReason {
+	if o == nil || IsNil(o.RestoreBlockedReason) {
+		var ret S3BucketRestoreBlockedReason
+		return ret
+	}
+	return *o.RestoreBlockedReason
+}
+
+// GetRestoreBlockedReasonOk returns a tuple with the RestoreBlockedReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *S3Bucket) GetRestoreBlockedReasonOk() (*S3BucketRestoreBlockedReason, bool) {
+	if o == nil || IsNil(o.RestoreBlockedReason) {
+		return nil, false
+	}
+	return o.RestoreBlockedReason, true
+}
+
+// HasRestoreBlockedReason returns a boolean if a field has been set.
+func (o *S3Bucket) HasRestoreBlockedReason() bool {
+	if o != nil && !IsNil(o.RestoreBlockedReason) {
+		return true
+	}
+
+	return false
+}
+
+// SetRestoreBlockedReason gets a reference to the given S3BucketRestoreBlockedReason and assigns it to the RestoreBlockedReason field.
+func (o *S3Bucket) SetRestoreBlockedReason(v S3BucketRestoreBlockedReason) {
+	o.RestoreBlockedReason = &v
+}
+
 func (o S3Bucket) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -108,6 +141,9 @@ func (o S3Bucket) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["bucketName"] = o.BucketName
 	toSerialize["regionName"] = o.RegionName
+	if !IsNil(o.RestoreBlockedReason) {
+		toSerialize["restoreBlockedReason"] = o.RestoreBlockedReason
+	}
 	return toSerialize, nil
 }
 

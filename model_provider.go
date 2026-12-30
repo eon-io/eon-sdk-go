@@ -46,15 +46,10 @@ func (v *Provider) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := Provider(value)
-	for _, existing := range AllowedProviderEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid Provider", value)
+	// x-extensible-enum (EON-15210): open set. Accept unknown values instead of failing so a
+	// value added to the server's enum does not break decoding for an already-released client.
+	*v = Provider(value)
+	return nil
 }
 
 // NewProviderFromValue returns a pointer to a valid Provider

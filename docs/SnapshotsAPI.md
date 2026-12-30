@@ -1049,7 +1049,7 @@ Name | Type | Description  | Notes
 
 ## RestoreFiles
 
-> RestoreJobInitiationResponse RestoreFiles(ctx, projectId, id, snapshotId).RestoreFilesRequest(restoreFilesRequest).Execute()
+> RestoreJobInitiationResponse RestoreFiles(ctx, projectId, id, snapshotId).RestoreFilesRequest(restoreFilesRequest).XActionApprovalRequestId(xActionApprovalRequestId).Execute()
 
 Restore Files
 
@@ -1072,10 +1072,11 @@ func main() {
 	id := "043090df-9fe5-4f89-9859-45db589c2936" // string | Eon-assigned resource ID.
 	snapshotId := "c11d3c11-7be5-4ee4-9eb8-2024d9c04904" // string | ID of the Eon [snapshot](/api/api-reference/backup-management/snapshots/list-resource-snapshots) to restore.
 	restoreFilesRequest := *openapiclient.NewRestoreFilesRequest(*openapiclient.NewObjectStorageDestination(), []openapiclient.FilePath{*openapiclient.NewFilePath("Path_example", false)}, "1ee34dc5-0a7c-4e56-a820-917371e05c8d") // RestoreFilesRequest | 
+	xActionApprovalRequestId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | ID of an approved action request. Applicable only when the method is protected by an action approval policy and the action request has been approved.&nbsp;   When used, the current API request must match the original request parameters. The approved action request can be executed only by the original requester.  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SnapshotsAPI.RestoreFiles(context.Background(), projectId, id, snapshotId).RestoreFilesRequest(restoreFilesRequest).Execute()
+	resp, r, err := apiClient.SnapshotsAPI.RestoreFiles(context.Background(), projectId, id, snapshotId).RestoreFilesRequest(restoreFilesRequest).XActionApprovalRequestId(xActionApprovalRequestId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SnapshotsAPI.RestoreFiles``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1106,6 +1107,7 @@ Name | Type | Description  | Notes
 
 
  **restoreFilesRequest** | [**RestoreFilesRequest**](RestoreFilesRequest.md) |  | 
+ **xActionApprovalRequestId** | **string** | ID of an approved action request. Applicable only when the method is protected by an action approval policy and the action request has been approved.&amp;nbsp;   When used, the current API request must match the original request parameters. The approved action request can be executed only by the original requester.  | 
 
 ### Return type
 
