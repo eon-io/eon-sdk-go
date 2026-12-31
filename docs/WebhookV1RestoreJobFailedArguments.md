@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | Job ID. | [optional] 
 **StartTime** | Pointer to [**WebhookV1ProtobufTimestamp**](WebhookV1ProtobufTimestamp.md) |  | [optional] 
 **EndTime** | Pointer to [**WebhookV1ProtobufTimestamp**](WebhookV1ProtobufTimestamp.md) |  | [optional] 
+**Resource** | Pointer to [**NullableWebhookNotificationResource**](WebhookNotificationResource.md) |  | [optional] 
 
 ## Methods
 
@@ -102,6 +103,41 @@ SetEndTime sets EndTime field to given value.
 
 HasEndTime returns a boolean if a field has been set.
 
+### GetResource
+
+`func (o *WebhookV1RestoreJobFailedArguments) GetResource() WebhookNotificationResource`
+
+GetResource returns the Resource field if non-nil, zero value otherwise.
+
+### GetResourceOk
+
+`func (o *WebhookV1RestoreJobFailedArguments) GetResourceOk() (*WebhookNotificationResource, bool)`
+
+GetResourceOk returns a tuple with the Resource field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResource
+
+`func (o *WebhookV1RestoreJobFailedArguments) SetResource(v WebhookNotificationResource)`
+
+SetResource sets Resource field to given value.
+
+### HasResource
+
+`func (o *WebhookV1RestoreJobFailedArguments) HasResource() bool`
+
+HasResource returns a boolean if a field has been set.
+
+### SetResourceNil
+
+`func (o *WebhookV1RestoreJobFailedArguments) SetResourceNil(b bool)`
+
+ SetResourceNil sets the value for Resource to be an explicit nil
+
+### UnsetResource
+`func (o *WebhookV1RestoreJobFailedArguments) UnsetResource()`
+
+UnsetResource ensures that no value is present for Resource, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

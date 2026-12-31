@@ -26,6 +26,8 @@ type Permission struct {
 	Description string `json:"description"`
 	// Whether the permission can be restricted with access conditions. Relevant when the permission is used in a user role. 
 	AllowConditions bool `json:"allowConditions"`
+	// Whether only built-in roles can have the permission. Creating or updating a custom role with such a permission fails. 
+	BuiltInRolesOnly *bool `json:"builtInRolesOnly,omitempty"`
 }
 
 type _Permission Permission
@@ -39,6 +41,8 @@ func NewPermission(permissionType PermissionType, description string, allowCondi
 	this.PermissionType = permissionType
 	this.Description = description
 	this.AllowConditions = allowConditions
+	var builtInRolesOnly bool = false
+	this.BuiltInRolesOnly = &builtInRolesOnly
 	return &this
 }
 
@@ -49,6 +53,8 @@ func NewPermissionWithDefaults() *Permission {
 	this := Permission{}
 	var allowConditions bool = false
 	this.AllowConditions = allowConditions
+	var builtInRolesOnly bool = false
+	this.BuiltInRolesOnly = &builtInRolesOnly
 	return &this
 }
 
@@ -124,6 +130,38 @@ func (o *Permission) SetAllowConditions(v bool) {
 	o.AllowConditions = v
 }
 
+// GetBuiltInRolesOnly returns the BuiltInRolesOnly field value if set, zero value otherwise.
+func (o *Permission) GetBuiltInRolesOnly() bool {
+	if o == nil || IsNil(o.BuiltInRolesOnly) {
+		var ret bool
+		return ret
+	}
+	return *o.BuiltInRolesOnly
+}
+
+// GetBuiltInRolesOnlyOk returns a tuple with the BuiltInRolesOnly field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Permission) GetBuiltInRolesOnlyOk() (*bool, bool) {
+	if o == nil || IsNil(o.BuiltInRolesOnly) {
+		return nil, false
+	}
+	return o.BuiltInRolesOnly, true
+}
+
+// HasBuiltInRolesOnly returns a boolean if a field has been set.
+func (o *Permission) HasBuiltInRolesOnly() bool {
+	if o != nil && !IsNil(o.BuiltInRolesOnly) {
+		return true
+	}
+
+	return false
+}
+
+// SetBuiltInRolesOnly gets a reference to the given bool and assigns it to the BuiltInRolesOnly field.
+func (o *Permission) SetBuiltInRolesOnly(v bool) {
+	o.BuiltInRolesOnly = &v
+}
+
 func (o Permission) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -137,6 +175,9 @@ func (o Permission) ToMap() (map[string]interface{}, error) {
 	toSerialize["permissionType"] = o.PermissionType
 	toSerialize["description"] = o.Description
 	toSerialize["allowConditions"] = o.AllowConditions
+	if !IsNil(o.BuiltInRolesOnly) {
+		toSerialize["builtInRolesOnly"] = o.BuiltInRolesOnly
+	}
 	return toSerialize, nil
 }
 

@@ -75,6 +75,13 @@ const (
 	DATALAKE_OPERATE PermissionType = "datalake.operate"
 	DATALAKE_CREDENTIAL_PROFILES_USE PermissionType = "datalake_credential_profiles.use"
 	DATALAKE_CREDENTIAL_PROFILES_MANAGE PermissionType = "datalake_credential_profiles.manage"
+	DATALAKE_STREAMS_VIEW PermissionType = "datalake_streams.view"
+	DATALAKE_STREAMS_MANAGE PermissionType = "datalake_streams.manage"
+	DATALAKE_BATCH_VIEW PermissionType = "datalake_batch.view"
+	DATALAKE_BATCH_MANAGE PermissionType = "datalake_batch.manage"
+	DATALAKE_QUERY PermissionType = "datalake.query"
+	DATALAKE_NOTEBOOKS_USE PermissionType = "datalake_notebooks.use"
+	DATALAKE_ADMINISTER PermissionType = "datalake.administer"
 	COMPLIANCE_VIEW PermissionType = "compliance.view"
 	CLASSIFICATION_POLICIES_MANAGE PermissionType = "classification_policies.manage"
 	FILE_EXPLORER_DELETE PermissionType = "file_explorer.delete"
@@ -106,6 +113,7 @@ const (
 	SAAS_CONTACTS_RESTORE PermissionType = "saas_contacts.restore"
 	SAAS_CALENDAR_RESTORE PermissionType = "saas_calendar.restore"
 	SAAS_MAIL_EXPORT PermissionType = "saas_mail.export"
+	SAAS_CLAUDE_EXPORT PermissionType = "saas_claude.export"
 	SAAS_USER_DRIVE_EXPORT PermissionType = "saas_user_drive.export"
 	SAAS_SHARED_DRIVE_EXPORT PermissionType = "saas_shared_drive.export"
 	THREAT_DETECTION_CENTER_VIEW PermissionType = "threat_detection_center.view"
@@ -197,6 +205,13 @@ var AllowedPermissionTypeEnumValues = []PermissionType{
 	"datalake.operate",
 	"datalake_credential_profiles.use",
 	"datalake_credential_profiles.manage",
+	"datalake_streams.view",
+	"datalake_streams.manage",
+	"datalake_batch.view",
+	"datalake_batch.manage",
+	"datalake.query",
+	"datalake_notebooks.use",
+	"datalake.administer",
 	"compliance.view",
 	"classification_policies.manage",
 	"file_explorer.delete",
@@ -228,6 +243,7 @@ var AllowedPermissionTypeEnumValues = []PermissionType{
 	"saas_contacts.restore",
 	"saas_calendar.restore",
 	"saas_mail.export",
+	"saas_claude.export",
 	"saas_user_drive.export",
 	"saas_shared_drive.export",
 	"threat_detection_center.view",

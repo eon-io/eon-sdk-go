@@ -2825,6 +2825,7 @@ paths:
       tags:
       - accounts
       x-internal: false
+      x-sensitive-payload: true
       x-data-access:
         excluded: true
       x-owner: backup
@@ -8456,6 +8457,8 @@ paths:
       tags:
       - resources
       x-docs-public-description: Retrieves a list of resources in the specified project.
+      x-console-remotes:
+      - lakehouse
       x-mcp: true
       x-local-mcp: true
       x-internal: false
@@ -14310,6 +14313,13 @@ components:
       - datalake.operate
       - datalake_credential_profiles.use
       - datalake_credential_profiles.manage
+      - datalake_streams.view
+      - datalake_streams.manage
+      - datalake_batch.view
+      - datalake_batch.manage
+      - datalake.query
+      - datalake_notebooks.use
+      - datalake.administer
       - compliance.view
       - classification_policies.manage
       - file_explorer.delete
@@ -14341,6 +14351,7 @@ components:
       - saas_contacts.restore
       - saas_calendar.restore
       - saas_mail.export
+      - saas_claude.export
       - saas_user_drive.export
       - saas_shared_drive.export
       - threat_detection_center.view
@@ -14391,6 +14402,13 @@ components:
       - datalake.operate
       - datalake_credential_profiles.use
       - datalake_credential_profiles.manage
+      - datalake_streams.view
+      - datalake_streams.manage
+      - datalake_batch.view
+      - datalake_batch.manage
+      - datalake.query
+      - datalake_notebooks.use
+      - datalake.administer
       - data_catalog.query
       - data_catalog_permissions.manage
       - data_catalog_tags.manage
@@ -14420,6 +14438,7 @@ components:
       - saas_contacts.restore
       - saas_calendar.restore
       - saas_mail.export
+      - saas_claude.export
       - saas_user_drive.export
       - saas_shared_drive.export
       - threat_detection_center.view
@@ -14452,6 +14471,7 @@ components:
     Permission:
       example:
         permissionType: inventory.view
+        builtInRolesOnly: false
         allowConditions: false
         description: Can view resource details in the inventory.
       properties:
@@ -14467,6 +14487,12 @@ components:
             Whether the permission can be restricted with access conditions.
             Relevant when the permission is used in a user role.
           type: boolean
+        builtInRolesOnly:
+          default: false
+          description: |
+            Whether only built-in roles can have the permission.
+            Creating or updating a custom role with such a permission fails.
+          type: boolean
       required:
       - allowConditions
       - areas
@@ -14479,9 +14505,11 @@ components:
       example:
         permissions:
         - permissionType: inventory.view
+          builtInRolesOnly: false
           allowConditions: false
           description: Can view resource details in the inventory.
         - permissionType: inventory.view
+          builtInRolesOnly: false
           allowConditions: false
           description: Can view resource details in the inventory.
       properties:
@@ -21163,6 +21191,7 @@ components:
       - GCP_VERTEX_AI_RESTORE
       - AZURE_FOUNDRY_RESTORE
       - AZURE_FOUNDRY_EXPORT
+      - CLAUDE_ENTERPRISE_EXPORT
       - AZURE_ENTRA_ID_MICROSOFT_365_RESTORE
       - EXPORT_ACCESS_DENIED_ITEMS
       - INSTANT_FILE_DOWNLOAD
@@ -36225,6 +36254,63 @@ components:
           description: Resource type.
           type: string
       type: object
+    WebhookResourceMetadata:
+      description: |
+        Metadata of the resource when the notification was created.
+        An empty object means that the resource has no tags.
+      properties:
+        tags:
+          additionalProperties:
+            type: string
+          description: "All tags of the resource, as key-value pairs. Omitted when\
+            \ the resource has no tags."
+          example:
+            env: prod
+            team: payments
+          type: object
+      type: object
+      x-internal: false
+      x-nullable: true
+    WebhookNotificationResource:
+      description: |
+        Resource the job ran for. For a restore job, the source resource.
+        Not sent to every account yet.
+      properties:
+        id:
+          description: Eon-assigned resource ID.
+          type: string
+        providerResourceId:
+          description: Cloud-provider-assigned resource ID.
+          type: string
+        resourceName:
+          description: Resource display name.
+          type: string
+        resourceType:
+          $ref: '#/components/schemas/ResourceType'
+        region:
+          description: Region the resource is in. Omitted for resources that have
+            no region.
+          type: string
+        cloudProvider:
+          $ref: '#/components/schemas/Provider'
+        providerAccountId:
+          description: |
+            Cloud-provider-assigned ID of the source account:
+            the AWS account ID, Azure subscription ID, or GCP project ID.
+          type: string
+        sourceAccountName:
+          description: Display name of the source account.
+          type: string
+        metadata:
+          $ref: '#/components/schemas/WebhookResourceMetadata'
+        unavailable:
+          description: |
+            `true` when Eon couldn't read the resource.
+            The other fields except `id` are then omitted. Omitted otherwise.
+          type: boolean
+      type: object
+      x-internal: false
+      x-nullable: true
     WebhookV1BackupJobFailedArguments:
       description: Details of the `BACKUP_JOB_FAILED` notification.
       properties:
@@ -36237,6 +36323,8 @@ components:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
         details:
           $ref: '#/components/schemas/WebhookV1BackupJobDetails'
+        resource:
+          $ref: '#/components/schemas/WebhookNotificationResource'
       type: object
     WebhookV1StandardPayloadBackupJobFailed:
       description: Notification of a failed backup job.
@@ -36286,6 +36374,8 @@ components:
           type: string
         details:
           $ref: '#/components/schemas/WebhookV1BackupJobDetails'
+        resource:
+          $ref: '#/components/schemas/WebhookNotificationResource'
       type: object
     WebhookV1StandardPayloadBackupJobSkipped:
       description: Notification of a skipped backup job.
@@ -36335,6 +36425,8 @@ components:
           type: string
         details:
           $ref: '#/components/schemas/WebhookV1BackupJobDetails'
+        resource:
+          $ref: '#/components/schemas/WebhookNotificationResource'
       type: object
     WebhookV1StandardPayloadBackupJobRejected:
       description: Notification of a rejected backup job.
@@ -36381,6 +36473,8 @@ components:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
         details:
           $ref: '#/components/schemas/WebhookV1BackupJobDetails'
+        resource:
+          $ref: '#/components/schemas/WebhookNotificationResource'
       type: object
     WebhookV1StandardPayloadBackupJobSucceeded:
       description: Notification of a successful backup job.
@@ -36430,6 +36524,8 @@ components:
           type: string
         details:
           $ref: '#/components/schemas/WebhookV1BackupJobDetails'
+        resource:
+          $ref: '#/components/schemas/WebhookNotificationResource'
       type: object
     WebhookV1StandardPayloadBackupJobPartial:
       description: Notification of a partially successful backup job.
@@ -36474,6 +36570,8 @@ components:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
         endTime:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
+        resource:
+          $ref: '#/components/schemas/WebhookNotificationResource'
       type: object
     WebhookV1StandardPayloadRestoreJobSucceeded:
       description: Notification of a successful restore job.
@@ -36518,6 +36616,8 @@ components:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
         endTime:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
+        resource:
+          $ref: '#/components/schemas/WebhookNotificationResource'
       type: object
     WebhookV1StandardPayloadRestoreJobFailed:
       description: Notification of a failed restore job.
@@ -36565,6 +36665,8 @@ components:
         userMessage:
           description: Explanation of the job outcome.
           type: string
+        resource:
+          $ref: '#/components/schemas/WebhookNotificationResource'
       type: object
     WebhookV1StandardPayloadRestoreJobRejected:
       description: Notification of a rejected restore job.
@@ -36609,6 +36711,8 @@ components:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
         endTime:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
+        resource:
+          $ref: '#/components/schemas/WebhookNotificationResource'
       type: object
     WebhookV1StandardPayloadClassificationJobFailed:
       description: Notification of a failed classification job.
@@ -36656,6 +36760,8 @@ components:
         userMessage:
           description: Explanation of the job outcome.
           type: string
+        resource:
+          $ref: '#/components/schemas/WebhookNotificationResource'
       type: object
     WebhookV1StandardPayloadClassificationJobSkipped:
       description: Notification of a skipped classification job.
@@ -36703,6 +36809,8 @@ components:
         userMessage:
           description: Explanation of the job outcome.
           type: string
+        resource:
+          $ref: '#/components/schemas/WebhookNotificationResource'
       type: object
     WebhookV1StandardPayloadClassificationJobRejected:
       description: Notification of a rejected classification job.

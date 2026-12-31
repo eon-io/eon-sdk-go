@@ -24,6 +24,7 @@ type WebhookV1BackupJobFailedArguments struct {
 	StartTime *WebhookV1ProtobufTimestamp `json:"startTime,omitempty"`
 	EndTime *WebhookV1ProtobufTimestamp `json:"endTime,omitempty"`
 	Details *WebhookV1BackupJobDetails `json:"details,omitempty"`
+	Resource NullableWebhookNotificationResource `json:"resource,omitempty"`
 }
 
 // NewWebhookV1BackupJobFailedArguments instantiates a new WebhookV1BackupJobFailedArguments object
@@ -171,6 +172,48 @@ func (o *WebhookV1BackupJobFailedArguments) SetDetails(v WebhookV1BackupJobDetai
 	o.Details = &v
 }
 
+// GetResource returns the Resource field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WebhookV1BackupJobFailedArguments) GetResource() WebhookNotificationResource {
+	if o == nil || IsNil(o.Resource.Get()) {
+		var ret WebhookNotificationResource
+		return ret
+	}
+	return *o.Resource.Get()
+}
+
+// GetResourceOk returns a tuple with the Resource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WebhookV1BackupJobFailedArguments) GetResourceOk() (*WebhookNotificationResource, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Resource.Get(), o.Resource.IsSet()
+}
+
+// HasResource returns a boolean if a field has been set.
+func (o *WebhookV1BackupJobFailedArguments) HasResource() bool {
+	if o != nil && o.Resource.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetResource gets a reference to the given NullableWebhookNotificationResource and assigns it to the Resource field.
+func (o *WebhookV1BackupJobFailedArguments) SetResource(v WebhookNotificationResource) {
+	o.Resource.Set(&v)
+}
+// SetResourceNil sets the value for Resource to be an explicit nil
+func (o *WebhookV1BackupJobFailedArguments) SetResourceNil() {
+	o.Resource.Set(nil)
+}
+
+// UnsetResource ensures that no value is present for Resource, not even an explicit nil
+func (o *WebhookV1BackupJobFailedArguments) UnsetResource() {
+	o.Resource.Unset()
+}
+
 func (o WebhookV1BackupJobFailedArguments) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -192,6 +235,9 @@ func (o WebhookV1BackupJobFailedArguments) ToMap() (map[string]interface{}, erro
 	}
 	if !IsNil(o.Details) {
 		toSerialize["details"] = o.Details
+	}
+	if o.Resource.IsSet() {
+		toSerialize["resource"] = o.Resource.Get()
 	}
 	return toSerialize, nil
 }

@@ -113,6 +113,20 @@
 
 * `DATALAKE_CREDENTIAL_PROFILES_MANAGE` (value: `"datalake_credential_profiles.manage"`)
 
+* `DATALAKE_STREAMS_VIEW` (value: `"datalake_streams.view"`)
+
+* `DATALAKE_STREAMS_MANAGE` (value: `"datalake_streams.manage"`)
+
+* `DATALAKE_BATCH_VIEW` (value: `"datalake_batch.view"`)
+
+* `DATALAKE_BATCH_MANAGE` (value: `"datalake_batch.manage"`)
+
+* `DATALAKE_QUERY` (value: `"datalake.query"`)
+
+* `DATALAKE_NOTEBOOKS_USE` (value: `"datalake_notebooks.use"`)
+
+* `DATALAKE_ADMINISTER` (value: `"datalake.administer"`)
+
 * `COMPLIANCE_VIEW` (value: `"compliance.view"`)
 
 * `CLASSIFICATION_POLICIES_MANAGE` (value: `"classification_policies.manage"`)
@@ -174,6 +188,8 @@
 * `SAAS_CALENDAR_RESTORE` (value: `"saas_calendar.restore"`)
 
 * `SAAS_MAIL_EXPORT` (value: `"saas_mail.export"`)
+
+* `SAAS_CLAUDE_EXPORT` (value: `"saas_claude.export"`)
 
 * `SAAS_USER_DRIVE_EXPORT` (value: `"saas_user_drive.export"`)
 

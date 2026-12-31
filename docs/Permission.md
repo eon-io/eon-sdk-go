@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **PermissionType** | [**PermissionType**](PermissionType.md) |  | 
 **Description** | **string** | Description of the actions the permission allows. | 
 **AllowConditions** | **bool** | Whether the permission can be restricted with access conditions. Relevant when the permission is used in a user role.  | [default to false]
+**BuiltInRolesOnly** | Pointer to **bool** | Whether only built-in roles can have the permission. Creating or updating a custom role with such a permission fails.  | [optional] [default to false]
 
 ## Methods
 
@@ -86,6 +87,31 @@ and a boolean to check if the value has been set.
 
 SetAllowConditions sets AllowConditions field to given value.
 
+
+### GetBuiltInRolesOnly
+
+`func (o *Permission) GetBuiltInRolesOnly() bool`
+
+GetBuiltInRolesOnly returns the BuiltInRolesOnly field if non-nil, zero value otherwise.
+
+### GetBuiltInRolesOnlyOk
+
+`func (o *Permission) GetBuiltInRolesOnlyOk() (*bool, bool)`
+
+GetBuiltInRolesOnlyOk returns a tuple with the BuiltInRolesOnly field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBuiltInRolesOnly
+
+`func (o *Permission) SetBuiltInRolesOnly(v bool)`
+
+SetBuiltInRolesOnly sets BuiltInRolesOnly field to given value.
+
+### HasBuiltInRolesOnly
+
+`func (o *Permission) HasBuiltInRolesOnly() bool`
+
+HasBuiltInRolesOnly returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
