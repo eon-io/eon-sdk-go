@@ -17,13 +17,13 @@ import (
 // checks if the WebhookV1CreditsMonthlyUsageNotificationArguments type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WebhookV1CreditsMonthlyUsageNotificationArguments{}
 
-// WebhookV1CreditsMonthlyUsageNotificationArguments Details of the monthly credit usage notification.
+// WebhookV1CreditsMonthlyUsageNotificationArguments Details of the monthly credit usage notification. A monthly billing period runs from the 26th of one month to the 26th of the next, in UTC. 
 type WebhookV1CreditsMonthlyUsageNotificationArguments struct {
 	// Total credits in the agreement.
 	TotalCredits *int64 `json:"totalCredits,omitempty"`
 	// Expected monthly credit usage.
 	ExpectedMonthlyCredits *int64 `json:"expectedMonthlyCredits,omitempty"`
-	// Actual monthly credit usage.
+	// Actual credit usage in the monthly billing period. If an earlier period was billed late, its usage can be included too. 
 	ActualMonthlyCredits *int64 `json:"actualMonthlyCredits,omitempty"`
 	// Length of the contract, in months.
 	ContractMonths *int64 `json:"contractMonths,omitempty"`
@@ -31,6 +31,8 @@ type WebhookV1CreditsMonthlyUsageNotificationArguments struct {
 	AgreementId *string `json:"agreementId,omitempty"`
 	// Usage threshold percentage that was crossed.
 	ThresholdPercentage *int64 `json:"thresholdPercentage,omitempty"`
+	// Percentage of the expected monthly credits that's been used. Can be more than 100.
+	UsagePercentage *int64 `json:"usagePercentage,omitempty"`
 }
 
 // NewWebhookV1CreditsMonthlyUsageNotificationArguments instantiates a new WebhookV1CreditsMonthlyUsageNotificationArguments object
@@ -242,6 +244,38 @@ func (o *WebhookV1CreditsMonthlyUsageNotificationArguments) SetThresholdPercenta
 	o.ThresholdPercentage = &v
 }
 
+// GetUsagePercentage returns the UsagePercentage field value if set, zero value otherwise.
+func (o *WebhookV1CreditsMonthlyUsageNotificationArguments) GetUsagePercentage() int64 {
+	if o == nil || IsNil(o.UsagePercentage) {
+		var ret int64
+		return ret
+	}
+	return *o.UsagePercentage
+}
+
+// GetUsagePercentageOk returns a tuple with the UsagePercentage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1CreditsMonthlyUsageNotificationArguments) GetUsagePercentageOk() (*int64, bool) {
+	if o == nil || IsNil(o.UsagePercentage) {
+		return nil, false
+	}
+	return o.UsagePercentage, true
+}
+
+// HasUsagePercentage returns a boolean if a field has been set.
+func (o *WebhookV1CreditsMonthlyUsageNotificationArguments) HasUsagePercentage() bool {
+	if o != nil && !IsNil(o.UsagePercentage) {
+		return true
+	}
+
+	return false
+}
+
+// SetUsagePercentage gets a reference to the given int64 and assigns it to the UsagePercentage field.
+func (o *WebhookV1CreditsMonthlyUsageNotificationArguments) SetUsagePercentage(v int64) {
+	o.UsagePercentage = &v
+}
+
 func (o WebhookV1CreditsMonthlyUsageNotificationArguments) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -269,6 +303,9 @@ func (o WebhookV1CreditsMonthlyUsageNotificationArguments) ToMap() (map[string]i
 	}
 	if !IsNil(o.ThresholdPercentage) {
 		toSerialize["thresholdPercentage"] = o.ThresholdPercentage
+	}
+	if !IsNil(o.UsagePercentage) {
+		toSerialize["usagePercentage"] = o.UsagePercentage
 	}
 	return toSerialize, nil
 }

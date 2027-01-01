@@ -94,6 +94,7 @@ const (
 	SAAS_MAIL_SEARCH PermissionType = "saas_mail.search"
 	SAAS_CONTACTS_SEARCH PermissionType = "saas_contacts.search"
 	SAAS_CALENDAR_SEARCH PermissionType = "saas_calendar.search"
+	AI_SESSIONS_SEARCH PermissionType = "ai_sessions.search"
 	SAAS_USER_DRIVE_SEARCH PermissionType = "saas_user_drive.search"
 	SAAS_GROUP_DATA_SEARCH PermissionType = "saas_group_data.search"
 	SAAS_SHARED_DRIVE_SEARCH PermissionType = "saas_shared_drive.search"
@@ -115,6 +116,8 @@ const (
 	SAAS_MAIL_EXPORT PermissionType = "saas_mail.export"
 	SAAS_CLAUDE_EXPORT PermissionType = "saas_claude.export"
 	SAAS_USER_DRIVE_EXPORT PermissionType = "saas_user_drive.export"
+	SAAS_SALESFORCE_SEARCH PermissionType = "saas_salesforce.search"
+	SAAS_SALESFORCE_RESTORE PermissionType = "saas_salesforce.restore"
 	SAAS_SHARED_DRIVE_EXPORT PermissionType = "saas_shared_drive.export"
 	THREAT_DETECTION_CENTER_VIEW PermissionType = "threat_detection_center.view"
 	THREAT_DETECTION_EXCLUSION_MANAGE PermissionType = "threat_detection_exclusion.manage"
@@ -146,6 +149,18 @@ const (
 	ERA_COMPANIES_MANAGE PermissionType = "era_companies.manage"
 	ERA_ACCESS_MANAGE PermissionType = "era_access.manage"
 	THREAT_CENTER_SETTINGS_MANAGE PermissionType = "threat_center_settings.manage"
+	IDENTITY_DASHBOARD_VIEW PermissionType = "identity_dashboard.view"
+	IDENTITY_INVENTORY_VIEW PermissionType = "identity_inventory.view"
+	IDENTITY_JOBS_VIEW PermissionType = "identity_jobs.view"
+	IDENTITY_SOURCE_ACCOUNTS_VIEW PermissionType = "identity_source_accounts.view"
+	IDENTITY_BACKUP_POLICIES_VIEW PermissionType = "identity_backup_policies.view"
+	IDENTITY_SEARCH PermissionType = "identity.search"
+	IDENTITY_SNAPSHOTS_TAKE PermissionType = "identity_snapshots.take"
+	IDENTITY_DISCOVERY_TRIGGER PermissionType = "identity_discovery.trigger"
+	IDENTITY_CONFIGURATION_VALIDATE PermissionType = "identity_configuration.validate"
+	IDENTITY_RESTORE PermissionType = "identity.restore"
+	IDENTITY_SOURCE_ACCOUNTS_MANAGE PermissionType = "identity_source_accounts.manage"
+	IDENTITY_BACKUP_POLICIES_MANAGE PermissionType = "identity_backup_policies.manage"
 )
 
 // All allowed values of PermissionType enum
@@ -224,6 +239,7 @@ var AllowedPermissionTypeEnumValues = []PermissionType{
 	"saas_mail.search",
 	"saas_contacts.search",
 	"saas_calendar.search",
+	"ai_sessions.search",
 	"saas_user_drive.search",
 	"saas_group_data.search",
 	"saas_shared_drive.search",
@@ -245,6 +261,8 @@ var AllowedPermissionTypeEnumValues = []PermissionType{
 	"saas_mail.export",
 	"saas_claude.export",
 	"saas_user_drive.export",
+	"saas_salesforce.search",
+	"saas_salesforce.restore",
 	"saas_shared_drive.export",
 	"threat_detection_center.view",
 	"threat_detection_exclusion.manage",
@@ -276,6 +294,18 @@ var AllowedPermissionTypeEnumValues = []PermissionType{
 	"era_companies.manage",
 	"era_access.manage",
 	"threat_center_settings.manage",
+	"identity_dashboard.view",
+	"identity_inventory.view",
+	"identity_jobs.view",
+	"identity_source_accounts.view",
+	"identity_backup_policies.view",
+	"identity.search",
+	"identity_snapshots.take",
+	"identity_discovery.trigger",
+	"identity_configuration.validate",
+	"identity.restore",
+	"identity_source_accounts.manage",
+	"identity_backup_policies.manage",
 }
 
 func (v *PermissionType) UnmarshalJSON(src []byte) error {

@@ -50,7 +50,7 @@ func (r ApiGetDailyStorageSummariesRequest) Execute() (*DailyStorageSummaries, *
 /*
 GetDailyStorageSummaries Get Daily Storage Summaries
 
-Description: Retrieves a list of snapshot storage sizes per day for the given date range.
+Description: Retrieves a list of snapshot storage sizes per day for the given date range. The range can span at most 10 years.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param projectId ID of the project whose daily storage summaries you want to retrieve. You can get your project ID from the [API Credentials](https://console.eon.io/global-management/api-credentials) page in your global management console. 

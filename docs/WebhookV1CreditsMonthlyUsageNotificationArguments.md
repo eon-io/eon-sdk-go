@@ -6,10 +6,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **TotalCredits** | Pointer to **int64** | Total credits in the agreement. | [optional] 
 **ExpectedMonthlyCredits** | Pointer to **int64** | Expected monthly credit usage. | [optional] 
-**ActualMonthlyCredits** | Pointer to **int64** | Actual monthly credit usage. | [optional] 
+**ActualMonthlyCredits** | Pointer to **int64** | Actual credit usage in the monthly billing period. If an earlier period was billed late, its usage can be included too.  | [optional] 
 **ContractMonths** | Pointer to **int64** | Length of the contract, in months. | [optional] 
 **AgreementId** | Pointer to **string** | Agreement ID. | [optional] 
 **ThresholdPercentage** | Pointer to **int64** | Usage threshold percentage that was crossed. | [optional] 
+**UsagePercentage** | Pointer to **int64** | Percentage of the expected monthly credits that&#39;s been used. Can be more than 100. | [optional] 
 
 ## Methods
 
@@ -179,6 +180,31 @@ SetThresholdPercentage sets ThresholdPercentage field to given value.
 `func (o *WebhookV1CreditsMonthlyUsageNotificationArguments) HasThresholdPercentage() bool`
 
 HasThresholdPercentage returns a boolean if a field has been set.
+
+### GetUsagePercentage
+
+`func (o *WebhookV1CreditsMonthlyUsageNotificationArguments) GetUsagePercentage() int64`
+
+GetUsagePercentage returns the UsagePercentage field if non-nil, zero value otherwise.
+
+### GetUsagePercentageOk
+
+`func (o *WebhookV1CreditsMonthlyUsageNotificationArguments) GetUsagePercentageOk() (*int64, bool)`
+
+GetUsagePercentageOk returns a tuple with the UsagePercentage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUsagePercentage
+
+`func (o *WebhookV1CreditsMonthlyUsageNotificationArguments) SetUsagePercentage(v int64)`
+
+SetUsagePercentage sets UsagePercentage field to given value.
+
+### HasUsagePercentage
+
+`func (o *WebhookV1CreditsMonthlyUsageNotificationArguments) HasUsagePercentage() bool`
+
+HasUsagePercentage returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

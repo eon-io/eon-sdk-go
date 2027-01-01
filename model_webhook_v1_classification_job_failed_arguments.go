@@ -23,7 +23,11 @@ type WebhookV1ClassificationJobFailedArguments struct {
 	Id *string `json:"id,omitempty"`
 	StartTime *WebhookV1ProtobufTimestamp `json:"startTime,omitempty"`
 	EndTime *WebhookV1ProtobufTimestamp `json:"endTime,omitempty"`
+	// Explanation of the job outcome. Not sent to every account yet. 
+	UserMessage *string `json:"userMessage,omitempty"`
 	Resource NullableWebhookNotificationResource `json:"resource,omitempty"`
+	// Region Eon processed the job in. Omitted when the job ended before Eon chose a region. Not sent to every account yet. 
+	ProcessingRegion *string `json:"processingRegion,omitempty"`
 }
 
 // NewWebhookV1ClassificationJobFailedArguments instantiates a new WebhookV1ClassificationJobFailedArguments object
@@ -139,6 +143,38 @@ func (o *WebhookV1ClassificationJobFailedArguments) SetEndTime(v WebhookV1Protob
 	o.EndTime = &v
 }
 
+// GetUserMessage returns the UserMessage field value if set, zero value otherwise.
+func (o *WebhookV1ClassificationJobFailedArguments) GetUserMessage() string {
+	if o == nil || IsNil(o.UserMessage) {
+		var ret string
+		return ret
+	}
+	return *o.UserMessage
+}
+
+// GetUserMessageOk returns a tuple with the UserMessage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1ClassificationJobFailedArguments) GetUserMessageOk() (*string, bool) {
+	if o == nil || IsNil(o.UserMessage) {
+		return nil, false
+	}
+	return o.UserMessage, true
+}
+
+// HasUserMessage returns a boolean if a field has been set.
+func (o *WebhookV1ClassificationJobFailedArguments) HasUserMessage() bool {
+	if o != nil && !IsNil(o.UserMessage) {
+		return true
+	}
+
+	return false
+}
+
+// SetUserMessage gets a reference to the given string and assigns it to the UserMessage field.
+func (o *WebhookV1ClassificationJobFailedArguments) SetUserMessage(v string) {
+	o.UserMessage = &v
+}
+
 // GetResource returns the Resource field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *WebhookV1ClassificationJobFailedArguments) GetResource() WebhookNotificationResource {
 	if o == nil || IsNil(o.Resource.Get()) {
@@ -181,6 +217,38 @@ func (o *WebhookV1ClassificationJobFailedArguments) UnsetResource() {
 	o.Resource.Unset()
 }
 
+// GetProcessingRegion returns the ProcessingRegion field value if set, zero value otherwise.
+func (o *WebhookV1ClassificationJobFailedArguments) GetProcessingRegion() string {
+	if o == nil || IsNil(o.ProcessingRegion) {
+		var ret string
+		return ret
+	}
+	return *o.ProcessingRegion
+}
+
+// GetProcessingRegionOk returns a tuple with the ProcessingRegion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1ClassificationJobFailedArguments) GetProcessingRegionOk() (*string, bool) {
+	if o == nil || IsNil(o.ProcessingRegion) {
+		return nil, false
+	}
+	return o.ProcessingRegion, true
+}
+
+// HasProcessingRegion returns a boolean if a field has been set.
+func (o *WebhookV1ClassificationJobFailedArguments) HasProcessingRegion() bool {
+	if o != nil && !IsNil(o.ProcessingRegion) {
+		return true
+	}
+
+	return false
+}
+
+// SetProcessingRegion gets a reference to the given string and assigns it to the ProcessingRegion field.
+func (o *WebhookV1ClassificationJobFailedArguments) SetProcessingRegion(v string) {
+	o.ProcessingRegion = &v
+}
+
 func (o WebhookV1ClassificationJobFailedArguments) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -200,8 +268,14 @@ func (o WebhookV1ClassificationJobFailedArguments) ToMap() (map[string]interface
 	if !IsNil(o.EndTime) {
 		toSerialize["endTime"] = o.EndTime
 	}
+	if !IsNil(o.UserMessage) {
+		toSerialize["userMessage"] = o.UserMessage
+	}
 	if o.Resource.IsSet() {
 		toSerialize["resource"] = o.Resource.Get()
+	}
+	if !IsNil(o.ProcessingRegion) {
+		toSerialize["processingRegion"] = o.ProcessingRegion
 	}
 	return toSerialize, nil
 }

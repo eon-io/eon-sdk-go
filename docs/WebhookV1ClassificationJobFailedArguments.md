@@ -7,7 +7,9 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | Job ID. | [optional] 
 **StartTime** | Pointer to [**WebhookV1ProtobufTimestamp**](WebhookV1ProtobufTimestamp.md) |  | [optional] 
 **EndTime** | Pointer to [**WebhookV1ProtobufTimestamp**](WebhookV1ProtobufTimestamp.md) |  | [optional] 
+**UserMessage** | Pointer to **string** | Explanation of the job outcome. Not sent to every account yet.  | [optional] 
 **Resource** | Pointer to [**NullableWebhookNotificationResource**](WebhookNotificationResource.md) |  | [optional] 
+**ProcessingRegion** | Pointer to **string** | Region Eon processed the job in. Omitted when the job ended before Eon chose a region. Not sent to every account yet.  | [optional] 
 
 ## Methods
 
@@ -103,6 +105,31 @@ SetEndTime sets EndTime field to given value.
 
 HasEndTime returns a boolean if a field has been set.
 
+### GetUserMessage
+
+`func (o *WebhookV1ClassificationJobFailedArguments) GetUserMessage() string`
+
+GetUserMessage returns the UserMessage field if non-nil, zero value otherwise.
+
+### GetUserMessageOk
+
+`func (o *WebhookV1ClassificationJobFailedArguments) GetUserMessageOk() (*string, bool)`
+
+GetUserMessageOk returns a tuple with the UserMessage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUserMessage
+
+`func (o *WebhookV1ClassificationJobFailedArguments) SetUserMessage(v string)`
+
+SetUserMessage sets UserMessage field to given value.
+
+### HasUserMessage
+
+`func (o *WebhookV1ClassificationJobFailedArguments) HasUserMessage() bool`
+
+HasUserMessage returns a boolean if a field has been set.
+
 ### GetResource
 
 `func (o *WebhookV1ClassificationJobFailedArguments) GetResource() WebhookNotificationResource`
@@ -138,6 +165,31 @@ HasResource returns a boolean if a field has been set.
 `func (o *WebhookV1ClassificationJobFailedArguments) UnsetResource()`
 
 UnsetResource ensures that no value is present for Resource, not even an explicit nil
+### GetProcessingRegion
+
+`func (o *WebhookV1ClassificationJobFailedArguments) GetProcessingRegion() string`
+
+GetProcessingRegion returns the ProcessingRegion field if non-nil, zero value otherwise.
+
+### GetProcessingRegionOk
+
+`func (o *WebhookV1ClassificationJobFailedArguments) GetProcessingRegionOk() (*string, bool)`
+
+GetProcessingRegionOk returns a tuple with the ProcessingRegion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProcessingRegion
+
+`func (o *WebhookV1ClassificationJobFailedArguments) SetProcessingRegion(v string)`
+
+SetProcessingRegion sets ProcessingRegion field to given value.
+
+### HasProcessingRegion
+
+`func (o *WebhookV1ClassificationJobFailedArguments) HasProcessingRegion() bool`
+
+HasProcessingRegion returns a boolean if a field has been set.
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

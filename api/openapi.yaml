@@ -9876,7 +9876,7 @@ paths:
   /v1/projects/{projectId}/dashboard/daily-storage-summary:
     get:
       description: "Description: Retrieves a list of snapshot storage sizes per day\
-        \ for the given date range."
+        \ for the given date range. The range can span at most 10 years."
       operationId: getDailyStorageSummaries
       parameters:
       - description: |
@@ -11120,6 +11120,7 @@ components:
       - OKTA_RESOURCE
       - CHATGPT_ENTERPRISE_RESOURCE
       - GITHUB_RESOURCE
+      - SALESFORCE_RESOURCE
       - VSPHERE_VIRTUAL_MACHINE
       - NUTANIX_VIRTUAL_MACHINE
     ResourceTypeCondition:
@@ -11271,6 +11272,7 @@ components:
       - CHATGPT_ENTERPRISE
       - GITHUB
       - NUTANIX
+      - SALESFORCE
     CloudProviderCondition:
       example:
         cloudProviders:
@@ -14332,6 +14334,7 @@ components:
       - saas_mail.search
       - saas_contacts.search
       - saas_calendar.search
+      - ai_sessions.search
       - saas_user_drive.search
       - saas_group_data.search
       - saas_shared_drive.search
@@ -14353,6 +14356,8 @@ components:
       - saas_mail.export
       - saas_claude.export
       - saas_user_drive.export
+      - saas_salesforce.search
+      - saas_salesforce.restore
       - saas_shared_drive.export
       - threat_detection_center.view
       - threat_detection_exclusion.manage
@@ -14384,6 +14389,18 @@ components:
       - era_companies.manage
       - era_access.manage
       - threat_center_settings.manage
+      - identity_dashboard.view
+      - identity_inventory.view
+      - identity_jobs.view
+      - identity_source_accounts.view
+      - identity_backup_policies.view
+      - identity.search
+      - identity_snapshots.take
+      - identity_discovery.trigger
+      - identity_configuration.validate
+      - identity.restore
+      - identity_source_accounts.manage
+      - identity_backup_policies.manage
       example: inventory.view
       type: string
       x-extensible-enum: true
@@ -14419,6 +14436,7 @@ components:
       - saas_mail.search
       - saas_contacts.search
       - saas_calendar.search
+      - ai_sessions.search
       - saas_user_drive.search
       - saas_group_data.search
       - saas_shared_drive.search
@@ -14440,6 +14458,8 @@ components:
       - saas_mail.export
       - saas_claude.export
       - saas_user_drive.export
+      - saas_salesforce.search
+      - saas_salesforce.restore
       - saas_shared_drive.export
       - threat_detection_center.view
       - threat_detection_exclusion.manage
@@ -14468,6 +14488,18 @@ components:
       - era_companies.manage
       - era_access.manage
       - threat_center_settings.manage
+      - identity_dashboard.view
+      - identity_inventory.view
+      - identity_jobs.view
+      - identity_source_accounts.view
+      - identity_backup_policies.view
+      - identity.search
+      - identity_snapshots.take
+      - identity_discovery.trigger
+      - identity_configuration.validate
+      - identity.restore
+      - identity_source_accounts.manage
+      - identity_backup_policies.manage
     Permission:
       example:
         permissionType: inventory.view
@@ -20255,6 +20287,7 @@ components:
       - OKTA_BACKUP
       - CHATGPT_ENTERPRISE_BACKUP
       - GITHUB_BACKUP
+      - SALESFORCE_BACKUP
       - AWS_AGENTCORE_BACKUP
       - GCP_VERTEX_AI_BACKUP
       - AZURE_FOUNDRY_BACKUP
@@ -21154,6 +21187,7 @@ components:
       - GOOGLE_WORKSPACE_RESTORE
       - AZURE_ENTRA_ID_RESTORE
       - OKTA_RESTORE
+      - SALESFORCE_RESTORE
       - AWS_AGENTCORE_RESTORE
       - AZURE_ENTRA_ID_MICROSOFT_365_RESTORE
       - EXPORT_ACCESS_DENIED_ITEMS
@@ -21187,6 +21221,7 @@ components:
       - GOOGLE_WORKSPACE_RESTORE
       - AZURE_ENTRA_ID_RESTORE
       - OKTA_RESTORE
+      - SALESFORCE_RESTORE
       - AWS_AGENTCORE_RESTORE
       - GCP_VERTEX_AI_RESTORE
       - AZURE_FOUNDRY_RESTORE
@@ -22749,6 +22784,7 @@ components:
       - CLAUDE_ENTERPRISE
       - CHATGPT_ENTERPRISE
       - GITHUB
+      - SALESFORCE
       x-enum-varnames:
       - BACKUP_POLICY_TYPE_UNSPECIFIED
       - BACKUP_POLICY_TYPE_STANDARD
@@ -34068,6 +34104,7 @@ components:
       - GCP_VERTEX_AI_METERING_DIMENSION
       - AWS_AGENTCORE_METERING_DIMENSION
       - AZURE_FOUNDRY_METERING_DIMENSION
+      - AZURE_MYSQL_METERING_DIMENSION
       - GCP_CLOUD_SQL_POSTGRES_TO_AZURE_VAULT_METERING_DIMENSION
       - GCP_CLOUD_SQL_MYSQL_TO_AZURE_VAULT_METERING_DIMENSION
       - GCP_CLOUD_SQL_SQL_SERVER_TO_AZURE_VAULT_METERING_DIMENSION
@@ -36311,6 +36348,21 @@ components:
       type: object
       x-internal: false
       x-nullable: true
+    WebhookNotificationVault:
+      description: |
+        Vault the backup is stored in. For a restore job, the vault that holds the restored backup.
+        Omitted for backups that aren't stored in a vault.
+        Not sent to every account yet.
+      properties:
+        id:
+          description: Eon-assigned vault ID.
+          type: string
+        name:
+          description: Vault display name. Omitted when Eon couldn't read the vault.
+          type: string
+      type: object
+      x-internal: false
+      x-nullable: true
     WebhookV1BackupJobFailedArguments:
       description: Details of the `BACKUP_JOB_FAILED` notification.
       properties:
@@ -36321,10 +36373,27 @@ components:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
         endTime:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
+        userMessage:
+          description: |
+            Explanation of the job outcome.
+            Not sent to every account yet.
+          type: string
         details:
           $ref: '#/components/schemas/WebhookV1BackupJobDetails'
         resource:
           $ref: '#/components/schemas/WebhookNotificationResource'
+        vault:
+          $ref: '#/components/schemas/WebhookNotificationVault'
+        backupRegion:
+          description: |
+            Region the backup is stored in.
+            Not sent to every account yet.
+          type: string
+        processingRegion:
+          description: |
+            Region Eon processed the job in. Omitted when the job ended before Eon chose a region.
+            Not sent to every account yet.
+          type: string
       type: object
     WebhookV1StandardPayloadBackupJobFailed:
       description: Notification of a failed backup job.
@@ -36376,6 +36445,18 @@ components:
           $ref: '#/components/schemas/WebhookV1BackupJobDetails'
         resource:
           $ref: '#/components/schemas/WebhookNotificationResource'
+        vault:
+          $ref: '#/components/schemas/WebhookNotificationVault'
+        backupRegion:
+          description: |
+            Region the backup is stored in.
+            Not sent to every account yet.
+          type: string
+        processingRegion:
+          description: |
+            Region Eon processed the job in. Omitted when the job ended before Eon chose a region.
+            Not sent to every account yet.
+          type: string
       type: object
     WebhookV1StandardPayloadBackupJobSkipped:
       description: Notification of a skipped backup job.
@@ -36427,6 +36508,18 @@ components:
           $ref: '#/components/schemas/WebhookV1BackupJobDetails'
         resource:
           $ref: '#/components/schemas/WebhookNotificationResource'
+        vault:
+          $ref: '#/components/schemas/WebhookNotificationVault'
+        backupRegion:
+          description: |
+            Region the backup is stored in.
+            Not sent to every account yet.
+          type: string
+        processingRegion:
+          description: |
+            Region Eon processed the job in. Omitted when the job ended before Eon chose a region.
+            Not sent to every account yet.
+          type: string
       type: object
     WebhookV1StandardPayloadBackupJobRejected:
       description: Notification of a rejected backup job.
@@ -36475,6 +36568,26 @@ components:
           $ref: '#/components/schemas/WebhookV1BackupJobDetails'
         resource:
           $ref: '#/components/schemas/WebhookNotificationResource'
+        vault:
+          $ref: '#/components/schemas/WebhookNotificationVault'
+        backupRegion:
+          description: |
+            Region the backup is stored in.
+            Not sent to every account yet.
+          type: string
+        processingRegion:
+          description: |
+            Region Eon processed the job in. Omitted when the job ended before Eon chose a region.
+            Not sent to every account yet.
+          type: string
+        snapshotSizeBytes:
+          description: |
+            Data Eon stored for this backup, in bytes. For an incremental backup, only the changes.
+            Omitted when Eon doesn't measure it.
+            Not sent to every account yet.
+          format: int64
+          minimum: 0
+          type: integer
       type: object
     WebhookV1StandardPayloadBackupJobSucceeded:
       description: Notification of a successful backup job.
@@ -36526,6 +36639,26 @@ components:
           $ref: '#/components/schemas/WebhookV1BackupJobDetails'
         resource:
           $ref: '#/components/schemas/WebhookNotificationResource'
+        vault:
+          $ref: '#/components/schemas/WebhookNotificationVault'
+        backupRegion:
+          description: |
+            Region the backup is stored in.
+            Not sent to every account yet.
+          type: string
+        processingRegion:
+          description: |
+            Region Eon processed the job in. Omitted when the job ended before Eon chose a region.
+            Not sent to every account yet.
+          type: string
+        snapshotSizeBytes:
+          description: |
+            Data Eon stored for this backup, in bytes. For an incremental backup, only the changes.
+            Omitted when Eon doesn't measure it.
+            Not sent to every account yet.
+          format: int64
+          minimum: 0
+          type: integer
       type: object
     WebhookV1StandardPayloadBackupJobPartial:
       description: Notification of a partially successful backup job.
@@ -36572,6 +36705,18 @@ components:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
         resource:
           $ref: '#/components/schemas/WebhookNotificationResource'
+        vault:
+          $ref: '#/components/schemas/WebhookNotificationVault'
+        backupRegion:
+          description: |
+            Region the restored backup is stored in. Omitted when Eon couldn't read the vault.
+            Not sent to every account yet.
+          type: string
+        processingRegion:
+          description: |
+            Region Eon processed the job in. Omitted when the job ended before Eon chose a region.
+            Not sent to every account yet.
+          type: string
       type: object
     WebhookV1StandardPayloadRestoreJobSucceeded:
       description: Notification of a successful restore job.
@@ -36616,8 +36761,25 @@ components:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
         endTime:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
+        userMessage:
+          description: |
+            Explanation of the job outcome.
+            Not sent to every account yet.
+          type: string
         resource:
           $ref: '#/components/schemas/WebhookNotificationResource'
+        vault:
+          $ref: '#/components/schemas/WebhookNotificationVault'
+        backupRegion:
+          description: |
+            Region the restored backup is stored in. Omitted when Eon couldn't read the vault.
+            Not sent to every account yet.
+          type: string
+        processingRegion:
+          description: |
+            Region Eon processed the job in. Omitted when the job ended before Eon chose a region.
+            Not sent to every account yet.
+          type: string
       type: object
     WebhookV1StandardPayloadRestoreJobFailed:
       description: Notification of a failed restore job.
@@ -36667,6 +36829,18 @@ components:
           type: string
         resource:
           $ref: '#/components/schemas/WebhookNotificationResource'
+        vault:
+          $ref: '#/components/schemas/WebhookNotificationVault'
+        backupRegion:
+          description: |
+            Region the restored backup is stored in. Omitted when Eon couldn't read the vault.
+            Not sent to every account yet.
+          type: string
+        processingRegion:
+          description: |
+            Region Eon processed the job in. Omitted when the job ended before Eon chose a region.
+            Not sent to every account yet.
+          type: string
       type: object
     WebhookV1StandardPayloadRestoreJobRejected:
       description: Notification of a rejected restore job.
@@ -36711,8 +36885,18 @@ components:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
         endTime:
           $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
+        userMessage:
+          description: |
+            Explanation of the job outcome.
+            Not sent to every account yet.
+          type: string
         resource:
           $ref: '#/components/schemas/WebhookNotificationResource'
+        processingRegion:
+          description: |
+            Region Eon processed the job in. Omitted when the job ended before Eon chose a region.
+            Not sent to every account yet.
+          type: string
       type: object
     WebhookV1StandardPayloadClassificationJobFailed:
       description: Notification of a failed classification job.
@@ -36762,6 +36946,11 @@ components:
           type: string
         resource:
           $ref: '#/components/schemas/WebhookNotificationResource'
+        processingRegion:
+          description: |
+            Region Eon processed the job in. Omitted when the job ended before Eon chose a region.
+            Not sent to every account yet.
+          type: string
       type: object
     WebhookV1StandardPayloadClassificationJobSkipped:
       description: Notification of a skipped classification job.
@@ -36811,6 +37000,11 @@ components:
           type: string
         resource:
           $ref: '#/components/schemas/WebhookNotificationResource'
+        processingRegion:
+          description: |
+            Region Eon processed the job in. Omitted when the job ended before Eon chose a region.
+            Not sent to every account yet.
+          type: string
       type: object
     WebhookV1StandardPayloadClassificationJobRejected:
       description: Notification of a rejected classification job.
@@ -37851,6 +38045,18 @@ components:
         agreementId:
           description: Agreement ID.
           type: string
+        agreementStartTime:
+          allOf:
+          - $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
+          description: |
+            Start of the agreement. For refunded credits, the refund time.
+            Omitted when not set.
+        agreementEndTime:
+          allOf:
+          - $ref: '#/components/schemas/WebhookV1ProtobufTimestamp'
+          description: |
+            Last moment of the agreement. For refunded credits, the time they expire.
+            Omitted when not set.
       type: object
     WebhookV1StandardPayloadCreditsUsage:
       description: Notification of a crossed threshold of credit usage.
@@ -37888,7 +38094,9 @@ components:
       - type
       type: object
     WebhookV1CreditsMonthlyUsageNotificationArguments:
-      description: Details of the monthly credit usage notification.
+      description: |
+        Details of the monthly credit usage notification.
+        A monthly billing period runs from the 26th of one month to the 26th of the next, in UTC.
       properties:
         totalCredits:
           description: Total credits in the agreement.
@@ -37901,7 +38109,9 @@ components:
           minimum: 0
           type: integer
         actualMonthlyCredits:
-          description: Actual monthly credit usage.
+          description: |
+            Actual credit usage in the monthly billing period.
+            If an earlier period was billed late, its usage can be included too.
           format: int64
           minimum: 0
           type: integer
@@ -37916,6 +38126,13 @@ components:
           type: string
         thresholdPercentage:
           description: Usage threshold percentage that was crossed.
+          format: int64
+          maximum: 4294967295
+          minimum: 0
+          type: integer
+        usagePercentage:
+          description: Percentage of the expected monthly credits that's been used.
+            Can be more than 100.
           format: int64
           maximum: 4294967295
           minimum: 0

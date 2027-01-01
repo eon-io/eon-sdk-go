@@ -31,6 +31,10 @@ type WebhookV1CreditsNotificationArguments struct {
 	ThresholdPercentage *int64 `json:"thresholdPercentage,omitempty"`
 	// Agreement ID.
 	AgreementId *string `json:"agreementId,omitempty"`
+	// Start of the agreement. For refunded credits, the refund time. Omitted when not set. 
+	AgreementStartTime *WebhookV1ProtobufTimestamp `json:"agreementStartTime,omitempty"`
+	// Last moment of the agreement. For refunded credits, the time they expire. Omitted when not set. 
+	AgreementEndTime *WebhookV1ProtobufTimestamp `json:"agreementEndTime,omitempty"`
 }
 
 // NewWebhookV1CreditsNotificationArguments instantiates a new WebhookV1CreditsNotificationArguments object
@@ -242,6 +246,70 @@ func (o *WebhookV1CreditsNotificationArguments) SetAgreementId(v string) {
 	o.AgreementId = &v
 }
 
+// GetAgreementStartTime returns the AgreementStartTime field value if set, zero value otherwise.
+func (o *WebhookV1CreditsNotificationArguments) GetAgreementStartTime() WebhookV1ProtobufTimestamp {
+	if o == nil || IsNil(o.AgreementStartTime) {
+		var ret WebhookV1ProtobufTimestamp
+		return ret
+	}
+	return *o.AgreementStartTime
+}
+
+// GetAgreementStartTimeOk returns a tuple with the AgreementStartTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1CreditsNotificationArguments) GetAgreementStartTimeOk() (*WebhookV1ProtobufTimestamp, bool) {
+	if o == nil || IsNil(o.AgreementStartTime) {
+		return nil, false
+	}
+	return o.AgreementStartTime, true
+}
+
+// HasAgreementStartTime returns a boolean if a field has been set.
+func (o *WebhookV1CreditsNotificationArguments) HasAgreementStartTime() bool {
+	if o != nil && !IsNil(o.AgreementStartTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetAgreementStartTime gets a reference to the given WebhookV1ProtobufTimestamp and assigns it to the AgreementStartTime field.
+func (o *WebhookV1CreditsNotificationArguments) SetAgreementStartTime(v WebhookV1ProtobufTimestamp) {
+	o.AgreementStartTime = &v
+}
+
+// GetAgreementEndTime returns the AgreementEndTime field value if set, zero value otherwise.
+func (o *WebhookV1CreditsNotificationArguments) GetAgreementEndTime() WebhookV1ProtobufTimestamp {
+	if o == nil || IsNil(o.AgreementEndTime) {
+		var ret WebhookV1ProtobufTimestamp
+		return ret
+	}
+	return *o.AgreementEndTime
+}
+
+// GetAgreementEndTimeOk returns a tuple with the AgreementEndTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1CreditsNotificationArguments) GetAgreementEndTimeOk() (*WebhookV1ProtobufTimestamp, bool) {
+	if o == nil || IsNil(o.AgreementEndTime) {
+		return nil, false
+	}
+	return o.AgreementEndTime, true
+}
+
+// HasAgreementEndTime returns a boolean if a field has been set.
+func (o *WebhookV1CreditsNotificationArguments) HasAgreementEndTime() bool {
+	if o != nil && !IsNil(o.AgreementEndTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetAgreementEndTime gets a reference to the given WebhookV1ProtobufTimestamp and assigns it to the AgreementEndTime field.
+func (o *WebhookV1CreditsNotificationArguments) SetAgreementEndTime(v WebhookV1ProtobufTimestamp) {
+	o.AgreementEndTime = &v
+}
+
 func (o WebhookV1CreditsNotificationArguments) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -269,6 +337,12 @@ func (o WebhookV1CreditsNotificationArguments) ToMap() (map[string]interface{}, 
 	}
 	if !IsNil(o.AgreementId) {
 		toSerialize["agreementId"] = o.AgreementId
+	}
+	if !IsNil(o.AgreementStartTime) {
+		toSerialize["agreementStartTime"] = o.AgreementStartTime
+	}
+	if !IsNil(o.AgreementEndTime) {
+		toSerialize["agreementEndTime"] = o.AgreementEndTime
 	}
 	return toSerialize, nil
 }

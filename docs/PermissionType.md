@@ -151,6 +151,8 @@
 
 * `SAAS_CALENDAR_SEARCH` (value: `"saas_calendar.search"`)
 
+* `AI_SESSIONS_SEARCH` (value: `"ai_sessions.search"`)
+
 * `SAAS_USER_DRIVE_SEARCH` (value: `"saas_user_drive.search"`)
 
 * `SAAS_GROUP_DATA_SEARCH` (value: `"saas_group_data.search"`)
@@ -192,6 +194,10 @@
 * `SAAS_CLAUDE_EXPORT` (value: `"saas_claude.export"`)
 
 * `SAAS_USER_DRIVE_EXPORT` (value: `"saas_user_drive.export"`)
+
+* `SAAS_SALESFORCE_SEARCH` (value: `"saas_salesforce.search"`)
+
+* `SAAS_SALESFORCE_RESTORE` (value: `"saas_salesforce.restore"`)
 
 * `SAAS_SHARED_DRIVE_EXPORT` (value: `"saas_shared_drive.export"`)
 
@@ -254,6 +260,30 @@
 * `ERA_ACCESS_MANAGE` (value: `"era_access.manage"`)
 
 * `THREAT_CENTER_SETTINGS_MANAGE` (value: `"threat_center_settings.manage"`)
+
+* `IDENTITY_DASHBOARD_VIEW` (value: `"identity_dashboard.view"`)
+
+* `IDENTITY_INVENTORY_VIEW` (value: `"identity_inventory.view"`)
+
+* `IDENTITY_JOBS_VIEW` (value: `"identity_jobs.view"`)
+
+* `IDENTITY_SOURCE_ACCOUNTS_VIEW` (value: `"identity_source_accounts.view"`)
+
+* `IDENTITY_BACKUP_POLICIES_VIEW` (value: `"identity_backup_policies.view"`)
+
+* `IDENTITY_SEARCH` (value: `"identity.search"`)
+
+* `IDENTITY_SNAPSHOTS_TAKE` (value: `"identity_snapshots.take"`)
+
+* `IDENTITY_DISCOVERY_TRIGGER` (value: `"identity_discovery.trigger"`)
+
+* `IDENTITY_CONFIGURATION_VALIDATE` (value: `"identity_configuration.validate"`)
+
+* `IDENTITY_RESTORE` (value: `"identity.restore"`)
+
+* `IDENTITY_SOURCE_ACCOUNTS_MANAGE` (value: `"identity_source_accounts.manage"`)
+
+* `IDENTITY_BACKUP_POLICIES_MANAGE` (value: `"identity_backup_policies.manage"`)
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

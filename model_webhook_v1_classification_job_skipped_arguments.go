@@ -26,6 +26,8 @@ type WebhookV1ClassificationJobSkippedArguments struct {
 	// Explanation of the job outcome.
 	UserMessage *string `json:"userMessage,omitempty"`
 	Resource NullableWebhookNotificationResource `json:"resource,omitempty"`
+	// Region Eon processed the job in. Omitted when the job ended before Eon chose a region. Not sent to every account yet. 
+	ProcessingRegion *string `json:"processingRegion,omitempty"`
 }
 
 // NewWebhookV1ClassificationJobSkippedArguments instantiates a new WebhookV1ClassificationJobSkippedArguments object
@@ -215,6 +217,38 @@ func (o *WebhookV1ClassificationJobSkippedArguments) UnsetResource() {
 	o.Resource.Unset()
 }
 
+// GetProcessingRegion returns the ProcessingRegion field value if set, zero value otherwise.
+func (o *WebhookV1ClassificationJobSkippedArguments) GetProcessingRegion() string {
+	if o == nil || IsNil(o.ProcessingRegion) {
+		var ret string
+		return ret
+	}
+	return *o.ProcessingRegion
+}
+
+// GetProcessingRegionOk returns a tuple with the ProcessingRegion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1ClassificationJobSkippedArguments) GetProcessingRegionOk() (*string, bool) {
+	if o == nil || IsNil(o.ProcessingRegion) {
+		return nil, false
+	}
+	return o.ProcessingRegion, true
+}
+
+// HasProcessingRegion returns a boolean if a field has been set.
+func (o *WebhookV1ClassificationJobSkippedArguments) HasProcessingRegion() bool {
+	if o != nil && !IsNil(o.ProcessingRegion) {
+		return true
+	}
+
+	return false
+}
+
+// SetProcessingRegion gets a reference to the given string and assigns it to the ProcessingRegion field.
+func (o *WebhookV1ClassificationJobSkippedArguments) SetProcessingRegion(v string) {
+	o.ProcessingRegion = &v
+}
+
 func (o WebhookV1ClassificationJobSkippedArguments) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -239,6 +273,9 @@ func (o WebhookV1ClassificationJobSkippedArguments) ToMap() (map[string]interfac
 	}
 	if o.Resource.IsSet() {
 		toSerialize["resource"] = o.Resource.Get()
+	}
+	if !IsNil(o.ProcessingRegion) {
+		toSerialize["processingRegion"] = o.ProcessingRegion
 	}
 	return toSerialize, nil
 }

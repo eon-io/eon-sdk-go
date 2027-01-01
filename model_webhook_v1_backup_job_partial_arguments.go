@@ -27,6 +27,13 @@ type WebhookV1BackupJobPartialArguments struct {
 	UserMessage *string `json:"userMessage,omitempty"`
 	Details *WebhookV1BackupJobDetails `json:"details,omitempty"`
 	Resource NullableWebhookNotificationResource `json:"resource,omitempty"`
+	Vault NullableWebhookNotificationVault `json:"vault,omitempty"`
+	// Region the backup is stored in. Not sent to every account yet. 
+	BackupRegion *string `json:"backupRegion,omitempty"`
+	// Region Eon processed the job in. Omitted when the job ended before Eon chose a region. Not sent to every account yet. 
+	ProcessingRegion *string `json:"processingRegion,omitempty"`
+	// Data Eon stored for this backup, in bytes. For an incremental backup, only the changes. Omitted when Eon doesn't measure it. Not sent to every account yet. 
+	SnapshotSizeBytes *int64 `json:"snapshotSizeBytes,omitempty"`
 }
 
 // NewWebhookV1BackupJobPartialArguments instantiates a new WebhookV1BackupJobPartialArguments object
@@ -248,6 +255,144 @@ func (o *WebhookV1BackupJobPartialArguments) UnsetResource() {
 	o.Resource.Unset()
 }
 
+// GetVault returns the Vault field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WebhookV1BackupJobPartialArguments) GetVault() WebhookNotificationVault {
+	if o == nil || IsNil(o.Vault.Get()) {
+		var ret WebhookNotificationVault
+		return ret
+	}
+	return *o.Vault.Get()
+}
+
+// GetVaultOk returns a tuple with the Vault field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WebhookV1BackupJobPartialArguments) GetVaultOk() (*WebhookNotificationVault, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Vault.Get(), o.Vault.IsSet()
+}
+
+// HasVault returns a boolean if a field has been set.
+func (o *WebhookV1BackupJobPartialArguments) HasVault() bool {
+	if o != nil && o.Vault.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVault gets a reference to the given NullableWebhookNotificationVault and assigns it to the Vault field.
+func (o *WebhookV1BackupJobPartialArguments) SetVault(v WebhookNotificationVault) {
+	o.Vault.Set(&v)
+}
+// SetVaultNil sets the value for Vault to be an explicit nil
+func (o *WebhookV1BackupJobPartialArguments) SetVaultNil() {
+	o.Vault.Set(nil)
+}
+
+// UnsetVault ensures that no value is present for Vault, not even an explicit nil
+func (o *WebhookV1BackupJobPartialArguments) UnsetVault() {
+	o.Vault.Unset()
+}
+
+// GetBackupRegion returns the BackupRegion field value if set, zero value otherwise.
+func (o *WebhookV1BackupJobPartialArguments) GetBackupRegion() string {
+	if o == nil || IsNil(o.BackupRegion) {
+		var ret string
+		return ret
+	}
+	return *o.BackupRegion
+}
+
+// GetBackupRegionOk returns a tuple with the BackupRegion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1BackupJobPartialArguments) GetBackupRegionOk() (*string, bool) {
+	if o == nil || IsNil(o.BackupRegion) {
+		return nil, false
+	}
+	return o.BackupRegion, true
+}
+
+// HasBackupRegion returns a boolean if a field has been set.
+func (o *WebhookV1BackupJobPartialArguments) HasBackupRegion() bool {
+	if o != nil && !IsNil(o.BackupRegion) {
+		return true
+	}
+
+	return false
+}
+
+// SetBackupRegion gets a reference to the given string and assigns it to the BackupRegion field.
+func (o *WebhookV1BackupJobPartialArguments) SetBackupRegion(v string) {
+	o.BackupRegion = &v
+}
+
+// GetProcessingRegion returns the ProcessingRegion field value if set, zero value otherwise.
+func (o *WebhookV1BackupJobPartialArguments) GetProcessingRegion() string {
+	if o == nil || IsNil(o.ProcessingRegion) {
+		var ret string
+		return ret
+	}
+	return *o.ProcessingRegion
+}
+
+// GetProcessingRegionOk returns a tuple with the ProcessingRegion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1BackupJobPartialArguments) GetProcessingRegionOk() (*string, bool) {
+	if o == nil || IsNil(o.ProcessingRegion) {
+		return nil, false
+	}
+	return o.ProcessingRegion, true
+}
+
+// HasProcessingRegion returns a boolean if a field has been set.
+func (o *WebhookV1BackupJobPartialArguments) HasProcessingRegion() bool {
+	if o != nil && !IsNil(o.ProcessingRegion) {
+		return true
+	}
+
+	return false
+}
+
+// SetProcessingRegion gets a reference to the given string and assigns it to the ProcessingRegion field.
+func (o *WebhookV1BackupJobPartialArguments) SetProcessingRegion(v string) {
+	o.ProcessingRegion = &v
+}
+
+// GetSnapshotSizeBytes returns the SnapshotSizeBytes field value if set, zero value otherwise.
+func (o *WebhookV1BackupJobPartialArguments) GetSnapshotSizeBytes() int64 {
+	if o == nil || IsNil(o.SnapshotSizeBytes) {
+		var ret int64
+		return ret
+	}
+	return *o.SnapshotSizeBytes
+}
+
+// GetSnapshotSizeBytesOk returns a tuple with the SnapshotSizeBytes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1BackupJobPartialArguments) GetSnapshotSizeBytesOk() (*int64, bool) {
+	if o == nil || IsNil(o.SnapshotSizeBytes) {
+		return nil, false
+	}
+	return o.SnapshotSizeBytes, true
+}
+
+// HasSnapshotSizeBytes returns a boolean if a field has been set.
+func (o *WebhookV1BackupJobPartialArguments) HasSnapshotSizeBytes() bool {
+	if o != nil && !IsNil(o.SnapshotSizeBytes) {
+		return true
+	}
+
+	return false
+}
+
+// SetSnapshotSizeBytes gets a reference to the given int64 and assigns it to the SnapshotSizeBytes field.
+func (o *WebhookV1BackupJobPartialArguments) SetSnapshotSizeBytes(v int64) {
+	o.SnapshotSizeBytes = &v
+}
+
 func (o WebhookV1BackupJobPartialArguments) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -275,6 +420,18 @@ func (o WebhookV1BackupJobPartialArguments) ToMap() (map[string]interface{}, err
 	}
 	if o.Resource.IsSet() {
 		toSerialize["resource"] = o.Resource.Get()
+	}
+	if o.Vault.IsSet() {
+		toSerialize["vault"] = o.Vault.Get()
+	}
+	if !IsNil(o.BackupRegion) {
+		toSerialize["backupRegion"] = o.BackupRegion
+	}
+	if !IsNil(o.ProcessingRegion) {
+		toSerialize["processingRegion"] = o.ProcessingRegion
+	}
+	if !IsNil(o.SnapshotSizeBytes) {
+		toSerialize["snapshotSizeBytes"] = o.SnapshotSizeBytes
 	}
 	return toSerialize, nil
 }

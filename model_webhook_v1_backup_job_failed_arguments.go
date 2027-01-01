@@ -23,8 +23,15 @@ type WebhookV1BackupJobFailedArguments struct {
 	Id *string `json:"id,omitempty"`
 	StartTime *WebhookV1ProtobufTimestamp `json:"startTime,omitempty"`
 	EndTime *WebhookV1ProtobufTimestamp `json:"endTime,omitempty"`
+	// Explanation of the job outcome. Not sent to every account yet. 
+	UserMessage *string `json:"userMessage,omitempty"`
 	Details *WebhookV1BackupJobDetails `json:"details,omitempty"`
 	Resource NullableWebhookNotificationResource `json:"resource,omitempty"`
+	Vault NullableWebhookNotificationVault `json:"vault,omitempty"`
+	// Region the backup is stored in. Not sent to every account yet. 
+	BackupRegion *string `json:"backupRegion,omitempty"`
+	// Region Eon processed the job in. Omitted when the job ended before Eon chose a region. Not sent to every account yet. 
+	ProcessingRegion *string `json:"processingRegion,omitempty"`
 }
 
 // NewWebhookV1BackupJobFailedArguments instantiates a new WebhookV1BackupJobFailedArguments object
@@ -140,6 +147,38 @@ func (o *WebhookV1BackupJobFailedArguments) SetEndTime(v WebhookV1ProtobufTimest
 	o.EndTime = &v
 }
 
+// GetUserMessage returns the UserMessage field value if set, zero value otherwise.
+func (o *WebhookV1BackupJobFailedArguments) GetUserMessage() string {
+	if o == nil || IsNil(o.UserMessage) {
+		var ret string
+		return ret
+	}
+	return *o.UserMessage
+}
+
+// GetUserMessageOk returns a tuple with the UserMessage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1BackupJobFailedArguments) GetUserMessageOk() (*string, bool) {
+	if o == nil || IsNil(o.UserMessage) {
+		return nil, false
+	}
+	return o.UserMessage, true
+}
+
+// HasUserMessage returns a boolean if a field has been set.
+func (o *WebhookV1BackupJobFailedArguments) HasUserMessage() bool {
+	if o != nil && !IsNil(o.UserMessage) {
+		return true
+	}
+
+	return false
+}
+
+// SetUserMessage gets a reference to the given string and assigns it to the UserMessage field.
+func (o *WebhookV1BackupJobFailedArguments) SetUserMessage(v string) {
+	o.UserMessage = &v
+}
+
 // GetDetails returns the Details field value if set, zero value otherwise.
 func (o *WebhookV1BackupJobFailedArguments) GetDetails() WebhookV1BackupJobDetails {
 	if o == nil || IsNil(o.Details) {
@@ -214,6 +253,112 @@ func (o *WebhookV1BackupJobFailedArguments) UnsetResource() {
 	o.Resource.Unset()
 }
 
+// GetVault returns the Vault field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WebhookV1BackupJobFailedArguments) GetVault() WebhookNotificationVault {
+	if o == nil || IsNil(o.Vault.Get()) {
+		var ret WebhookNotificationVault
+		return ret
+	}
+	return *o.Vault.Get()
+}
+
+// GetVaultOk returns a tuple with the Vault field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WebhookV1BackupJobFailedArguments) GetVaultOk() (*WebhookNotificationVault, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Vault.Get(), o.Vault.IsSet()
+}
+
+// HasVault returns a boolean if a field has been set.
+func (o *WebhookV1BackupJobFailedArguments) HasVault() bool {
+	if o != nil && o.Vault.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVault gets a reference to the given NullableWebhookNotificationVault and assigns it to the Vault field.
+func (o *WebhookV1BackupJobFailedArguments) SetVault(v WebhookNotificationVault) {
+	o.Vault.Set(&v)
+}
+// SetVaultNil sets the value for Vault to be an explicit nil
+func (o *WebhookV1BackupJobFailedArguments) SetVaultNil() {
+	o.Vault.Set(nil)
+}
+
+// UnsetVault ensures that no value is present for Vault, not even an explicit nil
+func (o *WebhookV1BackupJobFailedArguments) UnsetVault() {
+	o.Vault.Unset()
+}
+
+// GetBackupRegion returns the BackupRegion field value if set, zero value otherwise.
+func (o *WebhookV1BackupJobFailedArguments) GetBackupRegion() string {
+	if o == nil || IsNil(o.BackupRegion) {
+		var ret string
+		return ret
+	}
+	return *o.BackupRegion
+}
+
+// GetBackupRegionOk returns a tuple with the BackupRegion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1BackupJobFailedArguments) GetBackupRegionOk() (*string, bool) {
+	if o == nil || IsNil(o.BackupRegion) {
+		return nil, false
+	}
+	return o.BackupRegion, true
+}
+
+// HasBackupRegion returns a boolean if a field has been set.
+func (o *WebhookV1BackupJobFailedArguments) HasBackupRegion() bool {
+	if o != nil && !IsNil(o.BackupRegion) {
+		return true
+	}
+
+	return false
+}
+
+// SetBackupRegion gets a reference to the given string and assigns it to the BackupRegion field.
+func (o *WebhookV1BackupJobFailedArguments) SetBackupRegion(v string) {
+	o.BackupRegion = &v
+}
+
+// GetProcessingRegion returns the ProcessingRegion field value if set, zero value otherwise.
+func (o *WebhookV1BackupJobFailedArguments) GetProcessingRegion() string {
+	if o == nil || IsNil(o.ProcessingRegion) {
+		var ret string
+		return ret
+	}
+	return *o.ProcessingRegion
+}
+
+// GetProcessingRegionOk returns a tuple with the ProcessingRegion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1BackupJobFailedArguments) GetProcessingRegionOk() (*string, bool) {
+	if o == nil || IsNil(o.ProcessingRegion) {
+		return nil, false
+	}
+	return o.ProcessingRegion, true
+}
+
+// HasProcessingRegion returns a boolean if a field has been set.
+func (o *WebhookV1BackupJobFailedArguments) HasProcessingRegion() bool {
+	if o != nil && !IsNil(o.ProcessingRegion) {
+		return true
+	}
+
+	return false
+}
+
+// SetProcessingRegion gets a reference to the given string and assigns it to the ProcessingRegion field.
+func (o *WebhookV1BackupJobFailedArguments) SetProcessingRegion(v string) {
+	o.ProcessingRegion = &v
+}
+
 func (o WebhookV1BackupJobFailedArguments) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -233,11 +378,23 @@ func (o WebhookV1BackupJobFailedArguments) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.EndTime) {
 		toSerialize["endTime"] = o.EndTime
 	}
+	if !IsNil(o.UserMessage) {
+		toSerialize["userMessage"] = o.UserMessage
+	}
 	if !IsNil(o.Details) {
 		toSerialize["details"] = o.Details
 	}
 	if o.Resource.IsSet() {
 		toSerialize["resource"] = o.Resource.Get()
+	}
+	if o.Vault.IsSet() {
+		toSerialize["vault"] = o.Vault.Get()
+	}
+	if !IsNil(o.BackupRegion) {
+		toSerialize["backupRegion"] = o.BackupRegion
+	}
+	if !IsNil(o.ProcessingRegion) {
+		toSerialize["processingRegion"] = o.ProcessingRegion
 	}
 	return toSerialize, nil
 }

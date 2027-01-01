@@ -27,6 +27,11 @@ type WebhookV1BackupJobSkippedArguments struct {
 	UserMessage *string `json:"userMessage,omitempty"`
 	Details *WebhookV1BackupJobDetails `json:"details,omitempty"`
 	Resource NullableWebhookNotificationResource `json:"resource,omitempty"`
+	Vault NullableWebhookNotificationVault `json:"vault,omitempty"`
+	// Region the backup is stored in. Not sent to every account yet. 
+	BackupRegion *string `json:"backupRegion,omitempty"`
+	// Region Eon processed the job in. Omitted when the job ended before Eon chose a region. Not sent to every account yet. 
+	ProcessingRegion *string `json:"processingRegion,omitempty"`
 }
 
 // NewWebhookV1BackupJobSkippedArguments instantiates a new WebhookV1BackupJobSkippedArguments object
@@ -248,6 +253,112 @@ func (o *WebhookV1BackupJobSkippedArguments) UnsetResource() {
 	o.Resource.Unset()
 }
 
+// GetVault returns the Vault field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WebhookV1BackupJobSkippedArguments) GetVault() WebhookNotificationVault {
+	if o == nil || IsNil(o.Vault.Get()) {
+		var ret WebhookNotificationVault
+		return ret
+	}
+	return *o.Vault.Get()
+}
+
+// GetVaultOk returns a tuple with the Vault field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WebhookV1BackupJobSkippedArguments) GetVaultOk() (*WebhookNotificationVault, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Vault.Get(), o.Vault.IsSet()
+}
+
+// HasVault returns a boolean if a field has been set.
+func (o *WebhookV1BackupJobSkippedArguments) HasVault() bool {
+	if o != nil && o.Vault.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVault gets a reference to the given NullableWebhookNotificationVault and assigns it to the Vault field.
+func (o *WebhookV1BackupJobSkippedArguments) SetVault(v WebhookNotificationVault) {
+	o.Vault.Set(&v)
+}
+// SetVaultNil sets the value for Vault to be an explicit nil
+func (o *WebhookV1BackupJobSkippedArguments) SetVaultNil() {
+	o.Vault.Set(nil)
+}
+
+// UnsetVault ensures that no value is present for Vault, not even an explicit nil
+func (o *WebhookV1BackupJobSkippedArguments) UnsetVault() {
+	o.Vault.Unset()
+}
+
+// GetBackupRegion returns the BackupRegion field value if set, zero value otherwise.
+func (o *WebhookV1BackupJobSkippedArguments) GetBackupRegion() string {
+	if o == nil || IsNil(o.BackupRegion) {
+		var ret string
+		return ret
+	}
+	return *o.BackupRegion
+}
+
+// GetBackupRegionOk returns a tuple with the BackupRegion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1BackupJobSkippedArguments) GetBackupRegionOk() (*string, bool) {
+	if o == nil || IsNil(o.BackupRegion) {
+		return nil, false
+	}
+	return o.BackupRegion, true
+}
+
+// HasBackupRegion returns a boolean if a field has been set.
+func (o *WebhookV1BackupJobSkippedArguments) HasBackupRegion() bool {
+	if o != nil && !IsNil(o.BackupRegion) {
+		return true
+	}
+
+	return false
+}
+
+// SetBackupRegion gets a reference to the given string and assigns it to the BackupRegion field.
+func (o *WebhookV1BackupJobSkippedArguments) SetBackupRegion(v string) {
+	o.BackupRegion = &v
+}
+
+// GetProcessingRegion returns the ProcessingRegion field value if set, zero value otherwise.
+func (o *WebhookV1BackupJobSkippedArguments) GetProcessingRegion() string {
+	if o == nil || IsNil(o.ProcessingRegion) {
+		var ret string
+		return ret
+	}
+	return *o.ProcessingRegion
+}
+
+// GetProcessingRegionOk returns a tuple with the ProcessingRegion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookV1BackupJobSkippedArguments) GetProcessingRegionOk() (*string, bool) {
+	if o == nil || IsNil(o.ProcessingRegion) {
+		return nil, false
+	}
+	return o.ProcessingRegion, true
+}
+
+// HasProcessingRegion returns a boolean if a field has been set.
+func (o *WebhookV1BackupJobSkippedArguments) HasProcessingRegion() bool {
+	if o != nil && !IsNil(o.ProcessingRegion) {
+		return true
+	}
+
+	return false
+}
+
+// SetProcessingRegion gets a reference to the given string and assigns it to the ProcessingRegion field.
+func (o *WebhookV1BackupJobSkippedArguments) SetProcessingRegion(v string) {
+	o.ProcessingRegion = &v
+}
+
 func (o WebhookV1BackupJobSkippedArguments) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -275,6 +386,15 @@ func (o WebhookV1BackupJobSkippedArguments) ToMap() (map[string]interface{}, err
 	}
 	if o.Resource.IsSet() {
 		toSerialize["resource"] = o.Resource.Get()
+	}
+	if o.Vault.IsSet() {
+		toSerialize["vault"] = o.Vault.Get()
+	}
+	if !IsNil(o.BackupRegion) {
+		toSerialize["backupRegion"] = o.BackupRegion
+	}
+	if !IsNil(o.ProcessingRegion) {
+		toSerialize["processingRegion"] = o.ProcessingRegion
 	}
 	return toSerialize, nil
 }

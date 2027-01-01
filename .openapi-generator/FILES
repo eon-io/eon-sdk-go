@@ -574,6 +574,7 @@ docs/VaultsFilterConditions.md
 docs/VolumeSettings.md
 docs/VpcCondition.md
 docs/WebhookNotificationResource.md
+docs/WebhookNotificationVault.md
 docs/WebhookResourceMetadata.md
 docs/WebhookV1AnomalyDataPoint.md
 docs/WebhookV1AnomalyGraphData.md
@@ -1207,6 +1208,7 @@ model_vaults_filter_conditions.go
 model_volume_settings.go
 model_vpc_condition.go
 model_webhook_notification_resource.go
+model_webhook_notification_vault.go
 model_webhook_resource_metadata.go
 model_webhook_v1_anomaly_data_point.go
 model_webhook_v1_anomaly_graph_data.go

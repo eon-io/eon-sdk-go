@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **UsagePercentage** | Pointer to **int64** | Percentage of the total credits that&#39;s been used. | [optional] 
 **ThresholdPercentage** | Pointer to **int64** | Usage threshold percentage that was crossed. | [optional] 
 **AgreementId** | Pointer to **string** | Agreement ID. | [optional] 
+**AgreementStartTime** | Pointer to [**WebhookV1ProtobufTimestamp**](WebhookV1ProtobufTimestamp.md) | Start of the agreement. For refunded credits, the refund time. Omitted when not set.  | [optional] 
+**AgreementEndTime** | Pointer to [**WebhookV1ProtobufTimestamp**](WebhookV1ProtobufTimestamp.md) | Last moment of the agreement. For refunded credits, the time they expire. Omitted when not set.  | [optional] 
 
 ## Methods
 
@@ -179,6 +181,56 @@ SetAgreementId sets AgreementId field to given value.
 `func (o *WebhookV1CreditsNotificationArguments) HasAgreementId() bool`
 
 HasAgreementId returns a boolean if a field has been set.
+
+### GetAgreementStartTime
+
+`func (o *WebhookV1CreditsNotificationArguments) GetAgreementStartTime() WebhookV1ProtobufTimestamp`
+
+GetAgreementStartTime returns the AgreementStartTime field if non-nil, zero value otherwise.
+
+### GetAgreementStartTimeOk
+
+`func (o *WebhookV1CreditsNotificationArguments) GetAgreementStartTimeOk() (*WebhookV1ProtobufTimestamp, bool)`
+
+GetAgreementStartTimeOk returns a tuple with the AgreementStartTime field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAgreementStartTime
+
+`func (o *WebhookV1CreditsNotificationArguments) SetAgreementStartTime(v WebhookV1ProtobufTimestamp)`
+
+SetAgreementStartTime sets AgreementStartTime field to given value.
+
+### HasAgreementStartTime
+
+`func (o *WebhookV1CreditsNotificationArguments) HasAgreementStartTime() bool`
+
+HasAgreementStartTime returns a boolean if a field has been set.
+
+### GetAgreementEndTime
+
+`func (o *WebhookV1CreditsNotificationArguments) GetAgreementEndTime() WebhookV1ProtobufTimestamp`
+
+GetAgreementEndTime returns the AgreementEndTime field if non-nil, zero value otherwise.
+
+### GetAgreementEndTimeOk
+
+`func (o *WebhookV1CreditsNotificationArguments) GetAgreementEndTimeOk() (*WebhookV1ProtobufTimestamp, bool)`
+
+GetAgreementEndTimeOk returns a tuple with the AgreementEndTime field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAgreementEndTime
+
+`func (o *WebhookV1CreditsNotificationArguments) SetAgreementEndTime(v WebhookV1ProtobufTimestamp)`
+
+SetAgreementEndTime sets AgreementEndTime field to given value.
+
+### HasAgreementEndTime
+
+`func (o *WebhookV1CreditsNotificationArguments) HasAgreementEndTime() bool`
+
+HasAgreementEndTime returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **EndTime** | Pointer to [**WebhookV1ProtobufTimestamp**](WebhookV1ProtobufTimestamp.md) |  | [optional] 
 **UserMessage** | Pointer to **string** | Explanation of the job outcome. | [optional] 
 **Resource** | Pointer to [**NullableWebhookNotificationResource**](WebhookNotificationResource.md) |  | [optional] 
+**ProcessingRegion** | Pointer to **string** | Region Eon processed the job in. Omitted when the job ended before Eon chose a region. Not sent to every account yet.  | [optional] 
 
 ## Methods
 
@@ -164,6 +165,31 @@ HasResource returns a boolean if a field has been set.
 `func (o *WebhookV1ClassificationJobRejectedArguments) UnsetResource()`
 
 UnsetResource ensures that no value is present for Resource, not even an explicit nil
+### GetProcessingRegion
+
+`func (o *WebhookV1ClassificationJobRejectedArguments) GetProcessingRegion() string`
+
+GetProcessingRegion returns the ProcessingRegion field if non-nil, zero value otherwise.
+
+### GetProcessingRegionOk
+
+`func (o *WebhookV1ClassificationJobRejectedArguments) GetProcessingRegionOk() (*string, bool)`
+
+GetProcessingRegionOk returns a tuple with the ProcessingRegion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProcessingRegion
+
+`func (o *WebhookV1ClassificationJobRejectedArguments) SetProcessingRegion(v string)`
+
+SetProcessingRegion sets ProcessingRegion field to given value.
+
+### HasProcessingRegion
+
+`func (o *WebhookV1ClassificationJobRejectedArguments) HasProcessingRegion() bool`
+
+HasProcessingRegion returns a boolean if a field has been set.
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
